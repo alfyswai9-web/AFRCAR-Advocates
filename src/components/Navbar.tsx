@@ -1,0 +1,73 @@
+import { useState } from "react";
+import { Menu, X, Phone, Mail } from "lucide-react";
+import scalesIcon from "@/assets/scales-icon.png";
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
+  const links = [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Practice Areas", href: "#services" },
+    { label: "Contact", href: "#contact" },
+  ];
+
+  return (
+    <>
+      {/* Top bar */}
+      <div className="bg-primary text-primary-foreground text-sm py-2">
+        <div className="container flex justify-between items-center">
+          <div className="flex items-center gap-6">
+            <a href="tel:0718412855" className="flex items-center gap-1.5 hover:text-gold transition-colors">
+              <Phone size={14} /> 0718 412 855
+            </a>
+            <a href="mailto:Alfredswai@yahoo.com" className="hidden sm:flex items-center gap-1.5 hover:text-gold transition-colors">
+              <Mail size={14} /> Alfredswai@yahoo.com
+            </a>
+          </div>
+          <span className="hidden md:block">Dar Es Salaam, Tanzania</span>
+        </div>
+      </div>
+
+      {/* Main nav */}
+      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+        <div className="container flex items-center justify-between py-4">
+          <a href="#home" className="flex items-center gap-3">
+            <img src={scalesIcon} alt="AFRCAR Advocates" width={40} height={40} />
+            <div>
+              <span className="font-serif text-xl font-bold tracking-wide text-primary">AFRCAR</span>
+              <span className="block text-[10px] font-sans uppercase tracking-[0.3em] text-muted-foreground">Advocates</span>
+            </div>
+          </a>
+
+          <div className="hidden md:flex items-center gap-8">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="font-sans text-sm font-medium text-foreground hover:text-gold transition-colors">
+                {l.label}
+              </a>
+            ))}
+            <a href="#contact" className="ml-2 px-5 py-2 bg-gold text-accent-foreground font-sans text-sm font-semibold rounded hover:brightness-110 transition">
+              Free Consultation
+            </a>
+          </div>
+
+          <button onClick={() => setOpen(!open)} className="md:hidden text-foreground">
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {open && (
+          <div className="md:hidden border-t border-border bg-background pb-4">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block px-6 py-3 font-sans text-sm text-foreground hover:bg-muted">
+                {l.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </nav>
+    </>
+  );
+};
+
+export default Navbar;
