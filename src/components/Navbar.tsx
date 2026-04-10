@@ -10,6 +10,7 @@ const Navbar = () => {
     { label: "About", href: "#about" },
     { label: "Practice Areas", href: "#services" },
     { label: "Our Team", href: "#team" },
+    { label: "Resources", href: "#resources" },
     { label: "Contact", href: "#contact" },
   ];
 
