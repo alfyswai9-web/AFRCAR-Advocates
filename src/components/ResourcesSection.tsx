@@ -116,6 +116,15 @@ const ResourcesSection = () => {
                       key={item.title}
                       className="group cursor-pointer hover:shadow-md transition-shadow border-border"
                       onClick={() => setSelected(item)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelected(item);
+                        }
+                      }}
+                      aria-label={`Read article: ${item.title}`}
                     >
                       <CardContent className="p-5">
                         <p className="text-xs font-sans text-muted-foreground mb-2">{item.date}</p>
