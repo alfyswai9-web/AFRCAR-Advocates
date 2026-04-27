@@ -6,6 +6,7 @@ import carolineImg from "@/assets/caroline-ngailo.jpg";
 const team = [
   {
     name: "Alfred Lawrence Swai",
+    slug: "alfred-lawrence-swai",
     role: "Managing Partner",
     image: alfredImg,
     specialties: ["Civil Litigation", "Corporate Law", "Land & Property"],
@@ -15,6 +16,7 @@ const team = [
   },
   {
     name: "Caroline Winfrid Ngailo",
+    slug: "caroline-winfrid-ngailo",
     role: "Partner",
     image: carolineImg,
     specialties: ["Family Law", "Employment Law", "Criminal Defence"],
