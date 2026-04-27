@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Newspaper, BookOpen, FileText, ArrowRight, X, Calendar } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -77,6 +77,22 @@ const resources = [
 
 const ResourcesSection = () => {
   const [selected, setSelected] = useState<ResourceItem | null>(null);
+  const triggerRef = useRef<HTMLDivElement | null>(null);
+
+  const openItem = (item: ResourceItem, el: HTMLDivElement | null) => {
+    triggerRef.current = el;
+    setSelected(item);
+  };
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      setSelected(null);
+      // Restore focus to the originating card after the dialog unmounts
+      requestAnimationFrame(() => {
+        triggerRef.current?.focus();
+      });
+    }
+  };
 
   return (
     <>
@@ -115,13 +131,13 @@ const ResourcesSection = () => {
                     <Card
                       key={item.title}
                       className="group cursor-pointer hover:shadow-md transition-shadow border-border"
-                      onClick={() => setSelected(item)}
+                      onClick={(e) => openItem(item, e.currentTarget as HTMLDivElement)}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
                           e.preventDefault();
-                          setSelected(item);
+                          openItem(item, e.currentTarget as HTMLDivElement);
                         }
                       }}
                       aria-label={`Read article: ${item.title}`}
@@ -145,8 +161,15 @@ const ResourcesSection = () => {
         </div>
       </section>
 
-      <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+      <Dialog open={!!selected} onOpenChange={handleOpenChange}>
+        <DialogContent
+          className="max-w-2xl max-h-[85vh] overflow-y-auto"
+          onCloseAutoFocus={(e) => {
+            // Prevent Radix's default focus restore so we can target the saved card explicitly
+            e.preventDefault();
+            triggerRef.current?.focus();
+          }}
+        >
           {selected && (
             <>
               <DialogHeader>
