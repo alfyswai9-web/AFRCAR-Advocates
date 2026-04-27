@@ -9,6 +9,7 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => (
   <div className="min-h-screen">
@@ -23,6 +24,7 @@ const Index = () => (
     <ContactSection />
     <Footer />
     <BackToTop />
+    <WhatsAppButton />
   </div>
 );
 
