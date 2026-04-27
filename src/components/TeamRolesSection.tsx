@@ -97,6 +97,25 @@ const TeamRolesSection = () => (
                       {m.slug ? (
                         <a
                           href={`#member-${m.slug}`}
+                          onClick={(e) => {
+                            const slug = m.slug;
+                            if (!slug) return;
+                            const el = document.getElementById(`member-${slug}`);
+                            if (!el) return;
+                            e.preventDefault();
+                            const prefersReducedMotion = window.matchMedia(
+                              "(prefers-reduced-motion: reduce)"
+                            ).matches;
+                            el.scrollIntoView({
+                              behavior: prefersReducedMotion ? "auto" : "smooth",
+                              block: "start",
+                            });
+                            history.pushState(null, "", `#member-${slug}`);
+                            // Move focus after scroll for accessibility
+                            window.setTimeout(() => {
+                              (el as HTMLElement).focus({ preventScroll: true });
+                            }, prefersReducedMotion ? 0 : 600);
+                          }}
                           className="group/link font-sans text-sm text-foreground flex items-center gap-2 hover:text-gold transition-colors"
                           aria-label={`View profile of ${m.name}`}
                         >
