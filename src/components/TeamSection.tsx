@@ -49,11 +49,13 @@ const TeamSection = () => (
         {team.map((member, i) => (
           <motion.div
             key={member.name}
+            id={`member-${member.slug}`}
+            tabIndex={-1}
+            className="bg-background rounded-xl shadow-lg overflow-hidden border border-border scroll-mt-24 focus:outline-none focus:ring-2 focus:ring-gold"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.15 }}
-            className="bg-background rounded-xl shadow-lg overflow-hidden border border-border"
           >
             <div className="aspect-[4/5] overflow-hidden">
               <img
