@@ -6,6 +6,7 @@ import carolineImg from "@/assets/caroline-ngailo.jpg";
 const team = [
   {
     name: "Alfred Lawrence Swai",
+    slug: "alfred-lawrence-swai",
     role: "Managing Partner",
     image: alfredImg,
     specialties: ["Civil Litigation", "Corporate Law", "Land & Property"],
@@ -15,6 +16,7 @@ const team = [
   },
   {
     name: "Caroline Winfrid Ngailo",
+    slug: "caroline-winfrid-ngailo",
     role: "Partner",
     image: carolineImg,
     specialties: ["Family Law", "Employment Law", "Criminal Defence"],
@@ -47,11 +49,13 @@ const TeamSection = () => (
         {team.map((member, i) => (
           <motion.div
             key={member.name}
+            id={`member-${member.slug}`}
+            tabIndex={-1}
+            className="bg-background rounded-xl shadow-lg overflow-hidden border border-border scroll-mt-24 focus:outline-none focus:ring-2 focus:ring-gold"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.15 }}
-            className="bg-background rounded-xl shadow-lg overflow-hidden border border-border"
           >
             <div className="aspect-[4/5] overflow-hidden">
               <img

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Crown, Scale, Gavel, Users, Briefcase } from "lucide-react";
+import { Crown, Scale, Gavel, Users, Briefcase, ArrowRight } from "lucide-react";
 
 const roles = [
   {
@@ -7,35 +7,35 @@ const roles = [
     icon: Crown,
     description:
       "Provides overall strategic leadership and oversees the firm's operations, growth, and client relations.",
-    members: ["Alfred Lawrence Swai"],
+    members: [{ name: "Alfred Lawrence Swai", slug: "alfred-lawrence-swai" }],
   },
   {
     title: "Legal Director",
     icon: Scale,
     description:
       "Directs the firm's legal strategy, ensures quality of legal output, and supervises complex matters.",
-    members: ["Alfred Lawrence Swai"],
+    members: [{ name: "Alfred Lawrence Swai", slug: "alfred-lawrence-swai" }],
   },
   {
     title: "Managing Partner",
     icon: Briefcase,
     description:
       "Leads day-to-day management of the partnership and coordinates practice areas across the firm.",
-    members: ["Alfred Lawrence Swai"],
+    members: [{ name: "Alfred Lawrence Swai", slug: "alfred-lawrence-swai" }],
   },
   {
     title: "Partner",
     icon: Gavel,
     description:
       "Senior advocates with ownership in the firm, leading practice groups and advising key clients.",
-    members: ["Caroline Winfrid Ngailo"],
+    members: [{ name: "Caroline Winfrid Ngailo", slug: "caroline-winfrid-ngailo" }],
   },
   {
     title: "Associates",
     icon: Users,
     description:
       "Qualified advocates supporting partners on litigation, advisory, and transactional matters.",
-    members: ["To be announced"],
+    members: [{ name: "To be announced", slug: null }],
   },
 ];
 
@@ -93,12 +93,28 @@ const TeamRolesSection = () => (
                 </p>
                 <ul className="space-y-1.5">
                   {role.members.map((m) => (
-                    <li
-                      key={m}
-                      className="font-sans text-sm text-foreground flex items-center gap-2"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                      {m}
+                    <li key={m.name}>
+                      {m.slug ? (
+                        <a
+                          href={`#member-${m.slug}`}
+                          className="group/link font-sans text-sm text-foreground flex items-center gap-2 hover:text-gold transition-colors"
+                          aria-label={`View profile of ${m.name}`}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+                          <span className="underline-offset-4 group-hover/link:underline">
+                            {m.name}
+                          </span>
+                          <ArrowRight
+                            size={14}
+                            className="opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all"
+                          />
+                        </a>
+                      ) : (
+                        <span className="font-sans text-sm text-muted-foreground italic flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50" />
+                          {m.name}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
