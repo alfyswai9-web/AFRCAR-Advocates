@@ -100,7 +100,13 @@ const TeamSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.15 }}
           >
-            <div className="aspect-[4/5] overflow-hidden">
+            <div className="aspect-[4/5] overflow-hidden relative">
+              {isActive && (
+                <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 text-[11px] font-sans font-semibold uppercase tracking-wider text-primary bg-gold px-2.5 py-1 rounded-full shadow-md">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                  Viewing now
+                </span>
+              )}
               <img
                 src={member.image}
                 alt={member.name}
