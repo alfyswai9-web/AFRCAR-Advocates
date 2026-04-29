@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Crown, Scale, Gavel, Users, Briefcase, ArrowRight } from "lucide-react";
 
 const roles = [
@@ -39,7 +40,51 @@ const roles = [
   },
 ];
 
-const TeamRolesSection = () => (
+const TeamRolesSection = () => {
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    const slugs = Array.from(
+      new Set(
+        roles
+          .flatMap((r) => r.members.map((m) => m.slug))
+          .filter((s): s is string => Boolean(s))
+      )
+    );
+    const elements = slugs
+      .map((slug) => document.getElementById(`member-${slug}`))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const visibility = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id.replace(/^member-/, "");
+          visibility.set(id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        let bestSlug: string | null = null;
+        let bestRatio = 0;
+        visibility.forEach((ratio, slug) => {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestSlug = slug;
+          }
+        });
+        setActiveSlug(bestRatio > 0 ? bestSlug : null);
+      },
+      {
+        rootMargin: "-20% 0px -40% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
   <section id="team-roles" className="py-20 bg-background">
     <div className="container">
       <motion.div
@@ -97,6 +142,7 @@ const TeamRolesSection = () => (
                       {m.slug ? (
                         <a
                           href={`#member-${m.slug}`}
+                          aria-current={activeSlug === m.slug ? "true" : undefined}
                           onClick={(e) => {
                             const slug = m.slug;
                             if (!slug) return;
@@ -116,16 +162,32 @@ const TeamRolesSection = () => (
                               (el as HTMLElement).focus({ preventScroll: true });
                             }, prefersReducedMotion ? 0 : 600);
                           }}
-                          className="group/link font-sans text-sm text-foreground flex items-center gap-2 hover:text-gold transition-colors"
+                          className={`group/link font-sans text-sm flex items-center gap-2 hover:text-gold transition-colors rounded-md -mx-2 px-2 py-1 ${
+                            activeSlug === m.slug
+                              ? "text-gold bg-gold/10 font-semibold"
+                              : "text-foreground"
+                          }`}
                           aria-label={`View profile of ${m.name}`}
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                          <span className="underline-offset-4 group-hover/link:underline">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full bg-gold transition-transform ${
+                              activeSlug === m.slug ? "scale-150" : ""
+                            }`}
+                          />
+                          <span
+                            className={`underline-offset-4 group-hover/link:underline ${
+                              activeSlug === m.slug ? "underline" : ""
+                            }`}
+                          >
                             {m.name}
                           </span>
                           <ArrowRight
                             size={14}
-                            className="opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all"
+                            className={`transition-all ${
+                              activeSlug === m.slug
+                                ? "opacity-100 translate-x-0"
+                                : "opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0"
+                            }`}
                           />
                         </a>
                       ) : (
@@ -144,6 +206,7 @@ const TeamRolesSection = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default TeamRolesSection;
