@@ -189,6 +189,12 @@ const TeamRolesSection = () => {
                                 : "opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0"
                             }`}
                           />
+                          {activeSlug === m.slug && (
+                            <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-sans font-semibold uppercase tracking-wider text-gold bg-gold/15 px-2 py-0.5 rounded-full">
+                              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+                              Viewing
+                            </span>
+                          )}
                         </a>
                       ) : (
                         <span className="font-sans text-sm text-muted-foreground italic flex items-center gap-2">
