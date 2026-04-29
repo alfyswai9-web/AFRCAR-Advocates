@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Mail, Phone, Briefcase } from "lucide-react";
 import alfredImg from "@/assets/alfred-swai.jpg";
 import carolineImg from "@/assets/caroline-ngailo.jpg";
@@ -26,7 +27,43 @@ const team = [
   },
 ];
 
-const TeamSection = () => (
+const TeamSection = () => {
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    const elements = team
+      .map((m) => document.getElementById(`member-${m.slug}`))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const visibility = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id.replace(/^member-/, "");
+          visibility.set(id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        let bestSlug: string | null = null;
+        let bestRatio = 0;
+        visibility.forEach((ratio, slug) => {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestSlug = slug;
+          }
+        });
+        setActiveSlug(bestRatio > 0 ? bestSlug : null);
+      },
+      {
+        rootMargin: "-20% 0px -40% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
   <section id="team" className="py-20 bg-muted/30">
     <div className="container">
       <motion.div
@@ -46,12 +83,18 @@ const TeamSection = () => (
       </motion.div>
 
       <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-        {team.map((member, i) => (
+        {team.map((member, i) => {
+          const isActive = activeSlug === member.slug;
+          return (
           <motion.div
             key={member.name}
             id={`member-${member.slug}`}
             tabIndex={-1}
-            className="bg-background rounded-xl shadow-lg overflow-hidden border border-border scroll-mt-24 focus:outline-none focus:ring-2 focus:ring-gold"
+            className={`bg-background rounded-xl shadow-lg overflow-hidden border scroll-mt-24 focus:outline-none focus:ring-2 focus:ring-gold transition-all duration-300 ${
+              isActive
+                ? "border-gold ring-2 ring-gold/40 shadow-2xl -translate-y-1"
+                : "border-border"
+            }`}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -107,10 +150,12 @@ const TeamSection = () => (
               </div>
             </div>
           </motion.div>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default TeamSection;
