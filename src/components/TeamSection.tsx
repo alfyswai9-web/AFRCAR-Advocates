@@ -22,8 +22,8 @@ const team = [
     image: carolineImg,
     specialties: ["Family Law", "Employment Law", "Criminal Defence"],
     bio: "Caroline is a distinguished advocate specialising in family law, employment disputes, and criminal defence. Her dedication to justice and client-centred approach make her an invaluable pillar of the firm.",
-    email: "Alfredswai@yahoo.com",
-    phone: "0718 412 855",
+    email: "carolinengailo90@gmail.com",
+    phone: "+255 699 116 322",
   },
 ];
 
