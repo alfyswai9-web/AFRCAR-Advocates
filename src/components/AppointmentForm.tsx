@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CalendarIcon, Send } from "lucide-react";
+import { CalendarIcon, Send, Phone } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { sectors } from "@/data/sectors";
@@ -31,35 +31,78 @@ const timeSlots = [
 const AppointmentForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [sector, setSector] = useState("");
   const [date, setDate] = useState<Date>();
   const [time, setTime] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const formatPhone = (raw: string) => {
+    const digits = raw.replace(/\D/g, "").slice(0, 12);
+    if (digits.startsWith("255")) {
+      const rest = digits.slice(3);
+      return `+255 ${rest.slice(0, 3)} ${rest.slice(3, 6)} ${rest.slice(6)}`.trim();
+    }
+    if (digits.startsWith("0")) {
+      const rest = digits.slice(1);
+      return `0${rest.slice(0, 3)} ${rest.slice(3, 6)} ${rest.slice(6)}`.trim();
+    }
+    return digits;
+  };
+
+  const validatePhone = (val: string) => {
+    const digits = val.replace(/\D/g, "");
+    // Accept TZ numbers: 0XXXXXXXXX (10) or 255XXXXXXXXX (12)
+    return /^(0\d{9}|255\d{9})$/.test(digits);
+  };
+
+  const validateEmail = (val: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !sector || !date || !time) {
-      toast.error("Please fill in all required fields.");
+    const newErrors: Record<string, string> = {};
+
+    if (!name.trim()) newErrors.name = "Full name is required.";
+    if (!email.trim()) {
+      newErrors.email = "Email is required.";
+    } else if (!validateEmail(email)) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+    if (phone.trim() && !validatePhone(phone)) {
+      newErrors.phone = "Enter a valid Tanzanian number (e.g. 0718 412 855).";
+    }
+    if (!sector) newErrors.sector = "Please select a sector.";
+    if (!date) newErrors.date = "Please pick a date.";
+    if (!time) newErrors.time = "Please select a time.";
+
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) {
+      toast.error("Please fix the highlighted fields.");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
+
     setSubmitting(true);
-    // Simulate submission
     setTimeout(() => {
       toast.success("Appointment request submitted! We'll confirm shortly.");
       setName("");
       setEmail("");
+      setPhone("");
       setSector("");
       setDate(undefined);
       setTime("");
       setMessage("");
       setSubmitting(false);
+      setErrors({});
     }, 1000);
   };
+
+  const fieldError = (key: string) =>
+    errors[key] ? (
+      <p className="text-destructive text-xs mt-1">{errors[key]}</p>
+    ) : null;
 
   return (
     <section id="appointment" className="py-24 bg-muted/40">
@@ -101,9 +144,11 @@ const AppointmentForm = () => {
               id="appt-name"
               placeholder="e.g. John Mwamba"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => { setName(e.target.value); setErrors((p) => ({ ...p, name: "" })); }}
               maxLength={100}
+              className={errors.name ? "border-destructive" : ""}
             />
+            {fieldError("name")}
           </div>
 
           {/* Email */}
@@ -116,9 +161,34 @@ const AppointmentForm = () => {
               type="email"
               placeholder="john@example.com"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: "" })); }}
               maxLength={255}
+              className={errors.email ? "border-destructive" : ""}
             />
+            {fieldError("email")}
+          </div>
+
+          {/* Phone */}
+          <div className="space-y-2">
+            <Label htmlFor="appt-phone" className="font-sans text-sm font-medium">
+              Phone Number
+            </Label>
+            <div className="relative">
+              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                id="appt-phone"
+                type="tel"
+                placeholder="0718 412 855"
+                value={phone}
+                onChange={(e) => {
+                  setPhone(formatPhone(e.target.value));
+                  setErrors((p) => ({ ...p, phone: "" }));
+                }}
+                maxLength={16}
+                className={`pl-9 ${errors.phone ? "border-destructive" : ""}`}
+              />
+            </div>
+            {fieldError("phone")}
           </div>
 
           {/* Sector */}
@@ -126,7 +196,7 @@ const AppointmentForm = () => {
             <Label className="font-sans text-sm font-medium">
               Sector of Interest <span className="text-destructive">*</span>
             </Label>
-            <Select value={sector} onValueChange={setSector}>
+            <Select value={sector} onValueChange={(v) => { setSector(v); setErrors((p) => ({ ...p, sector: "" })); }}>
               <SelectTrigger>
                 <SelectValue placeholder="Select a sector" />
               </SelectTrigger>
@@ -139,6 +209,7 @@ const AppointmentForm = () => {
                 <SelectItem value="general">General Inquiry</SelectItem>
               </SelectContent>
             </Select>
+            {fieldError("sector")}
           </div>
 
           {/* Preferred Date & Time */}
@@ -175,6 +246,7 @@ const AppointmentForm = () => {
                   />
                 </PopoverContent>
               </Popover>
+              {fieldError("date")}
             </div>
 
             <div className="space-y-2">
@@ -193,6 +265,7 @@ const AppointmentForm = () => {
                   ))}
                 </SelectContent>
               </Select>
+              {fieldError("time")}
             </div>
           </div>
 
