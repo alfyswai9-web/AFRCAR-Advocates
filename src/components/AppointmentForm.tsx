@@ -77,6 +77,7 @@ const AppointmentForm = () => {
     if (!sector) newErrors.sector = "Please select a sector.";
     if (!date) newErrors.date = "Please pick a date.";
     if (!time) newErrors.time = "Please select a time.";
+    if (!message.trim()) newErrors.message = "Please describe your legal matter.";
 
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) {
@@ -273,15 +274,19 @@ const AppointmentForm = () => {
           <div className="space-y-2">
             <Label htmlFor="appt-msg" className="font-sans text-sm font-medium">
               Additional Details
+              <span className="text-destructive">*</span>
             </Label>
             <Textarea
               id="appt-msg"
               placeholder="Briefly describe your legal matter…"
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: "" })); }}
+              className={errors.message ? "border-destructive" : ""}
               maxLength={1000}
               rows={3}
             />
+            <p className="text-muted-foreground text-xs mt-1">{message.length}/1,000 characters</p>
+            {fieldError("message")}
           </div>
 
           <Button
