@@ -1,4 +1,5 @@
 import { Phone, Mail, MapPin } from "lucide-react";
+import { Clock } from "lucide-react";
 
 const ContactSection = () => (
   <section id="contact" className="py-24 bg-background">
@@ -14,6 +15,7 @@ const ContactSection = () => (
           { icon: Phone, label: "Call Us", value: "0718 412 855", href: "tel:0718412855" },
           { icon: Mail, label: "Email Us", value: "Alfredswai@yahoo.com", href: "mailto:Alfredswai@yahoo.com" },
           { icon: MapPin, label: "Visit Us", value: "Dar Es Salaam, Tanzania", href: undefined },
+          { icon: Clock, label: "Working Hours", value: "Mon – Fri: 8:00 AM – 5:00 PM", href: undefined },
         ].map((c) => (
           <div key={c.label} className="text-center p-8 bg-card rounded-lg border border-border hover:border-gold/40 transition">
             <c.icon className="mx-auto text-gold mb-4" size={28} />
