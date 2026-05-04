@@ -12,8 +12,8 @@ const ContactSection = () => (
 
       <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
         {[
-          { icon: Phone, label: "Call Us", value: "0718 412 855", href: "tel:0718412855" },
-          { icon: Mail, label: "Email Us", value: "Alfredswai@yahoo.com", href: "mailto:Alfredswai@yahoo.com" },
+          { icon: Phone, label: "Call Us", value: "+255 718 412 855", href: "tel:+255718412855" },
+          { icon: Mail, label: "Email Us", value: "Alfredswai@yahoo.com", href: "mailto:Alfredswai@yahoo.com", lowercase: true },
           { icon: MapPin, label: "Visit Us", value: "Dar Es Salaam, Tanzania", href: undefined },
           { icon: Clock, label: "Working Hours", value: "Mon – Fri: 8:00 AM – 5:00 PM", href: undefined },
         ].map((c) => (
@@ -21,7 +21,7 @@ const ContactSection = () => (
             <c.icon className="mx-auto text-gold mb-4" size={28} />
             <h3 className="font-serif text-lg font-semibold text-foreground">{c.label}</h3>
             {c.href ? (
-              <a href={c.href} className="mt-2 block font-sans text-sm text-muted-foreground hover:text-gold transition-colors break-all">
+              <a href={c.href} className={`mt-2 block font-sans text-sm text-muted-foreground hover:text-gold transition-colors break-all ${(c as any).lowercase ? "lowercase" : ""}`}>
                 {c.value}
               </a>
             ) : (
