@@ -6,6 +6,7 @@ import SectorsSection from "@/components/SectorsSection";
 import TeamSection from "@/components/TeamSection";
 import TeamRolesSection from "@/components/TeamRolesSection";
 import ContactSection from "@/components/ContactSection";
+import AppointmentForm from "@/components/AppointmentForm";
 import ResourcesSection from "@/components/ResourcesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
@@ -26,6 +27,7 @@ const Index = () => (
     <TestimonialsSection />
     <FaqSection />
     <ContactSection />
+    <AppointmentForm />
     <Footer />
     <BackToTop />
     <WhatsAppButton />
