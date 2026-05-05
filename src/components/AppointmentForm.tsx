@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CalendarIcon, Send, Phone } from "lucide-react";
+import { CalendarIcon, Send, Phone, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { sectors } from "@/data/sectors";
@@ -136,6 +136,7 @@ const AppointmentForm = () => {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="bg-card border border-border rounded-lg p-8 space-y-6 shadow-sm"
         >
+          <fieldset disabled={submitting} className="space-y-6">
           {/* Name */}
           <div className="space-y-2">
             <Label htmlFor="appt-name" className="font-sans text-sm font-medium">
@@ -289,12 +290,18 @@ const AppointmentForm = () => {
             {fieldError("message")}
           </div>
 
+          </fieldset>
+
           <Button
             type="submit"
             disabled={submitting}
             className="w-full bg-gold text-accent-foreground hover:brightness-110 font-sans font-semibold"
           >
-            {submitting ? "Submitting…" : (
+            {submitting ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submitting…
+              </>
+            ) : (
               <>
                 <Send className="mr-2 h-4 w-4" /> Submit Request
               </>
