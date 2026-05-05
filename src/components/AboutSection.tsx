@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Shield, Award, Users } from "lucide-react";
+import { Shield, Award, Users, Target, Eye } from "lucide-react";
 
 const stats = [
   { icon: Shield, label: "Cases Won", value: "500+" },
@@ -44,6 +44,39 @@ const AboutSection = () => (
               <span className="block mt-1 font-sans text-xs text-muted-foreground uppercase tracking-wider">{s.label}</span>
             </div>
           ))}
+        </motion.div>
+      </div>
+
+      {/* Mission & Vision */}
+      <div className="grid md:grid-cols-2 gap-10 mt-20">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="bg-card border border-border rounded-lg p-8"
+        >
+          <Target className="text-gold mb-4" size={32} />
+          <h3 className="font-serif text-2xl font-bold text-foreground mb-3">Our Mission</h3>
+          <div className="w-10 h-0.5 bg-gold mb-4" />
+          <p className="font-sans text-muted-foreground leading-relaxed">
+            To deliver accessible, ethical, and results-driven legal services that empower individuals, businesses, and communities across Tanzania. We are dedicated to upholding the rule of law, protecting our clients' rights, and advancing justice through diligent advocacy and a deep commitment to the legal profession.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="bg-card border border-border rounded-lg p-8"
+        >
+          <Eye className="text-gold mb-4" size={32} />
+          <h3 className="font-serif text-2xl font-bold text-foreground mb-3">Our Vision</h3>
+          <div className="w-10 h-0.5 bg-gold mb-4" />
+          <p className="font-sans text-muted-foreground leading-relaxed">
+            To be a leading law firm in East Africa recognised for excellence, integrity, and innovation in legal practice. We envision a society where every person and enterprise has equal access to justice, and we strive to set the standard for client-centred legal service in Tanzania and beyond.
+          </p>
         </motion.div>
       </div>
     </div>
