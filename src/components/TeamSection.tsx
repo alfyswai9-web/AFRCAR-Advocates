@@ -131,6 +131,14 @@ const TeamSection = () => {
                   <Phone size={14} /> {member.phone}
                 </a>
               </div>
+
+              <Link
+                to={`/team/${member.slug}`}
+                className="inline-flex items-center gap-2 mt-5 text-sm font-sans font-semibold text-gold hover:text-gold-light transition-colors group"
+              >
+                View Full Profile
+                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           </motion.div>
           );
