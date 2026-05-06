@@ -1,31 +1,8 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Mail, Phone, Briefcase } from "lucide-react";
-import alfredImg from "@/assets/alfred-swai.jpg";
-import carolineImg from "@/assets/caroline-ngailo.jpg";
-
-const team = [
-  {
-    name: "Alfred Lawrence Swai",
-    slug: "alfred-lawrence-swai",
-    role: "Managing Partner",
-    image: alfredImg,
-    specialties: ["Civil Litigation", "Corporate Law", "Land & Property"],
-    bio: "Alfred is the founding partner of AFRCAR Advocates with extensive experience in civil litigation, corporate advisory, and property law. He is committed to delivering practical legal solutions to individuals, businesses, and institutions across Tanzania.",
-    email: "Alfredswai@yahoo.com",
-    phone: "0718 412 855",
-  },
-  {
-    name: "Caroline Winfrid Ngailo",
-    slug: "caroline-winfrid-ngailo",
-    role: "Partner",
-    image: carolineImg,
-    specialties: ["Family Law", "Employment Law", "Criminal Defence"],
-    bio: "Caroline is a distinguished advocate specialising in family law, employment disputes, and criminal defence. Her dedication to justice and client-centred approach make her an invaluable pillar of the firm.",
-    email: "carolinengailo90@gmail.com",
-    phone: "+255 699 116 322",
-  },
-];
+import { Mail, Phone, Briefcase, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { team } from "@/data/team";
 
 const TeamSection = () => {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
