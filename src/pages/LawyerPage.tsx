@@ -1,7 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Mail, Phone, Briefcase, GraduationCap, Scale, Globe, ArrowLeft, Calendar } from "lucide-react";
+import { Mail, Phone, Briefcase, GraduationCap, Scale, Globe, ArrowLeft, Calendar, Download } from "lucide-react";
 import { team } from "@/data/team";
+import { generateProfilePdf } from "@/utils/generateProfilePdf";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
@@ -107,6 +108,12 @@ const LawyerPage = () => {
                 >
                   <Calendar size={16} /> Book Appointment
                 </Link>
+                <button
+                  onClick={() => generateProfilePdf(member)}
+                  className="inline-flex items-center gap-2 border border-primary-foreground/30 text-primary-foreground font-sans text-sm font-semibold px-5 py-2.5 rounded-lg hover:border-gold hover:text-gold transition-colors"
+                >
+                  <Download size={16} /> Download Profile
+                </button>
               </div>
             </motion.div>
           </div>
