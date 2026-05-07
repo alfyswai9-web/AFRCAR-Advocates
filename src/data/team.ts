@@ -26,6 +26,7 @@ export const team: TeamMember[] = [
     bio: "Alfred is the founding partner of AFRCAR Advocates with extensive experience in civil litigation, corporate advisory, and property law.",
     fullBio: [
       "Alfred Lawrence Swai is the founding and managing partner of AFRCAR Advocates, bringing over 15 years of distinguished legal practice to the firm. His career spans a wide spectrum of civil litigation, corporate advisory, and property law matters across Tanzania.",
+      "Alfred holds a Bachelor of Laws (LL.B) from St. Augustine University of Tanzania and a Postgraduate Diploma in Legal Practice from the Law School of Tanzania. His academic foundation, combined with years of hands-on courtroom and advisory experience, underpins his practical and strategic approach to complex legal matters.",
       "Throughout his career, Alfred has represented individuals, businesses, and government institutions in complex commercial disputes, land acquisition matters, and regulatory compliance issues. He is recognised for his strategic approach to litigation and his ability to deliver practical, results-oriented legal solutions.",
       "Alfred is deeply committed to advancing the rule of law in Tanzania and regularly contributes to legal discourse through seminars and professional engagements. His leadership has been instrumental in establishing AFRCAR Advocates as a trusted legal partner in Dar Es Salaam.",
     ],
