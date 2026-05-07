@@ -148,13 +148,19 @@ const LawyerPage = () => {
                   <GraduationCap className="text-gold" size={22} />
                   <h3 className="font-serif text-xl font-bold text-foreground">Education</h3>
                 </div>
-                <ul className="space-y-4">
+                <ul className="space-y-5">
                   {member.education.map((edu, i) => (
-                    <li key={i}>
-                      <p className="font-sans text-sm font-semibold text-foreground">{edu.degree}</p>
-                      <p className="font-sans text-sm text-muted-foreground">{edu.institution}</p>
+                    <li key={i} className="pl-4 border-l-2 border-gold">
+                      <p className="font-sans text-sm font-semibold text-foreground leading-snug">
+                        {edu.degree}
+                      </p>
+                      <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-snug">
+                        {edu.institution}
+                      </p>
                       {edu.year && (
-                        <p className="font-sans text-xs text-muted-foreground mt-0.5">{edu.year}</p>
+                        <p className="font-sans text-xs text-muted-foreground/70 mt-1">
+                          {edu.year}
+                        </p>
                       )}
                     </li>
                   ))}
