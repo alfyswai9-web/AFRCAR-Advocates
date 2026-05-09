@@ -10,31 +10,37 @@ const practices = [
   {
     image: realEstate,
     title: "Real Estate",
+    alt: "Modern commercial buildings in Dar es Salaam at sunset, representing real estate legal services.",
     desc: "Land acquisition, conveyancing, derivative titles, leasing, and property dispute resolution across Tanzania.",
   },
   {
     image: adr,
     title: "Alternative Dispute Resolution",
+    alt: "Two lawyers shaking hands in a professional office, symbolising successful mediation and dispute resolution.",
     desc: "Mediation, negotiation, and arbitration before TIArb, NCC, and ad-hoc tribunals — resolving disputes efficiently.",
   },
   {
     image: corporate,
     title: "Corporate & Commercial",
+    alt: "Executives reviewing contracts around a boardroom table, illustrating corporate legal counsel.",
     desc: "Company formation, M&A, shareholder agreements, joint ventures, and day-to-day commercial counsel.",
   },
   {
     image: banking,
     title: "Banking & Finance",
+    alt: "Facade of a modern bank building with glass windows, representing banking and finance legal services.",
     desc: "Lending transactions, security documentation, debt recovery, and BoT regulatory advisory.",
   },
   {
     image: employment,
     title: "Employment & Immigration",
+    alt: "HR manager and legal advisor discussing employment contracts in a bright modern office.",
     desc: "Workplace disputes, employment contracts, work permits, residence permits, and expatriate mobility.",
   },
   {
     image: regulatory,
     title: "Regulatory & Compliance",
+    alt: "Compliance officer reviewing regulatory documents on a computer screen in a corporate setting.",
     desc: "Sector licensing, AML/CFT, data protection, and compliance programmes across regulated industries.",
   },
 ];
