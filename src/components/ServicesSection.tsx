@@ -1,13 +1,42 @@
 import { motion } from "framer-motion";
-import { Scale, Building2, FileText, Briefcase, Gavel, HandCoins } from "lucide-react";
+import realEstate from "@/assets/practice-real-estate.jpg";
+import adr from "@/assets/practice-adr.jpg";
+import corporate from "@/assets/practice-corporate.jpg";
+import banking from "@/assets/practice-banking.jpg";
+import employment from "@/assets/practice-employment.jpg";
+import regulatory from "@/assets/practice-regulatory.jpg";
 
-const services = [
-  { icon: Scale, title: "Civil Litigation", desc: "Expert representation in civil disputes, contract enforcement, and tort claims." },
-  { icon: Building2, title: "Corporate Law", desc: "Company formation, mergers & acquisitions, and regulatory compliance." },
-  { icon: FileText, title: "Land & Property", desc: "Land disputes, title registration, conveyancing, and real estate transactions." },
-  { icon: Briefcase, title: "Employment Law", desc: "Workplace disputes, employment contracts, and labour rights protection." },
-  { icon: Gavel, title: "Criminal Defence", desc: "Robust criminal defence across all courts in Tanzania." },
-  { icon: HandCoins, title: "Banking & Finance", desc: "Debt recovery, financial regulations, and banking disputes." },
+const practices = [
+  {
+    image: realEstate,
+    title: "Real Estate",
+    desc: "Land acquisition, conveyancing, derivative titles, leasing, and property dispute resolution across Tanzania.",
+  },
+  {
+    image: adr,
+    title: "Alternative Dispute Resolution",
+    desc: "Mediation, negotiation, and arbitration before TIArb, NCC, and ad-hoc tribunals — resolving disputes efficiently.",
+  },
+  {
+    image: corporate,
+    title: "Corporate & Commercial",
+    desc: "Company formation, M&A, shareholder agreements, joint ventures, and day-to-day commercial counsel.",
+  },
+  {
+    image: banking,
+    title: "Banking & Finance",
+    desc: "Lending transactions, security documentation, debt recovery, and BoT regulatory advisory.",
+  },
+  {
+    image: employment,
+    title: "Employment & Immigration",
+    desc: "Workplace disputes, employment contracts, work permits, residence permits, and expatriate mobility.",
+  },
+  {
+    image: regulatory,
+    title: "Regulatory & Compliance",
+    desc: "Sector licensing, AML/CFT, data protection, and compliance programmes across regulated industries.",
+  },
 ];
 
 const ServicesSection = () => (
@@ -20,19 +49,31 @@ const ServicesSection = () => (
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {services.map((s, i) => (
-          <motion.div
-            key={s.title}
+        {practices.map((p, i) => (
+          <motion.article
+            key={p.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="group p-8 rounded-lg border border-primary-foreground/10 hover:border-gold/40 bg-primary-foreground/5 hover:bg-primary-foreground/10 transition-all"
+            transition={{ duration: 0.5, delay: i * 0.08 }}
+            className="group rounded-lg overflow-hidden border border-primary-foreground/10 hover:border-gold/50 bg-primary-foreground/5 hover:bg-primary-foreground/10 transition-all"
           >
-            <s.icon className="text-gold mb-4" size={32} />
-            <h3 className="font-serif text-xl font-semibold mb-2">{s.title}</h3>
-            <p className="font-sans text-sm text-primary-foreground/70 leading-relaxed">{s.desc}</p>
-          </motion.div>
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <img
+                src={p.image}
+                alt={`${p.title} practice at AFRCAR Advocates`}
+                loading="lazy"
+                width={1024}
+                height={768}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
+            </div>
+            <div className="p-6">
+              <h3 className="font-serif text-xl font-semibold mb-2">{p.title}</h3>
+              <p className="font-sans text-sm text-primary-foreground/75 leading-relaxed">{p.desc}</p>
+            </div>
+          </motion.article>
         ))}
       </div>
     </div>
