@@ -50,7 +50,7 @@ const ServicesSection = () => (
     <div className="container">
       <div className="text-center mb-16">
         <span className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-gold">Practice Areas</span>
-        <h2 className="mt-3 font-serif text-4xl font-bold">Our Legal Expertise</h2>
+        <h2 id="practice-areas-heading" className="mt-3 font-serif text-4xl font-bold">Our Legal Expertise</h2>
         <div className="w-12 h-0.5 bg-gold mx-auto mt-4" />
       </div>
 
@@ -58,6 +58,7 @@ const ServicesSection = () => (
         {practices.map((p, i) => (
           <motion.article
             key={p.title}
+            aria-labelledby={`practice-title-${i}`}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -67,7 +68,7 @@ const ServicesSection = () => (
             <div className="relative aspect-[4/3] overflow-hidden">
               <img
                 src={p.image}
-                alt={`${p.title} practice at AFRCAR Advocates`}
+                alt={p.alt}
                 loading="lazy"
                 width={1024}
                 height={768}
@@ -76,7 +77,7 @@ const ServicesSection = () => (
               <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
             </div>
             <div className="p-6">
-              <h3 className="font-serif text-xl font-semibold mb-2">{p.title}</h3>
+              <h3 id={`practice-title-${i}`} className="font-serif text-xl font-semibold mb-2">{p.title}</h3>
               <p className="font-sans text-sm text-primary-foreground/75 leading-relaxed">{p.desc}</p>
             </div>
           </motion.article>
