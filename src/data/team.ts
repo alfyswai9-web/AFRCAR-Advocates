@@ -31,7 +31,7 @@ export const team: TeamMember[] = [
       "Alfred is deeply committed to advancing the rule of law in Tanzania and regularly contributes to legal discourse through seminars and professional engagements. His leadership has been instrumental in establishing AFRCAR Advocates as a trusted legal partner in Dar Es Salaam.",
     ],
     education: [
-      { degree: "Bachelor of Laws (LL.B)", institution: "St. Augustin University of Tanzania" },
+      { degree: "Bachelor of Laws (LL.B)", institution: "St. Augustine University of Tanzania" },
       { degree: "Postgraduate Diploma in Legal Practice", institution: "Law School of Tanzania" },
     ],
     barAdmissions: [
