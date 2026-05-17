@@ -1,44 +1,65 @@
 import { motion } from "framer-motion";
-import realEstate from "@/assets/practice-real-estate.jpg";
-import adr from "@/assets/practice-adr.jpg";
-import corporate from "@/assets/practice-corporate.jpg";
-import banking from "@/assets/practice-banking.jpg";
-import employment from "@/assets/practice-employment.jpg";
-import regulatory from "@/assets/practice-regulatory.jpg";
+
+// Responsive WebP srcsets generated at build time via vite-imagetools
+import realEstateSrcset from "@/assets/practice-real-estate.jpg?w=400;800;1024&format=webp&as=srcset";
+import realEstateFallback from "@/assets/practice-real-estate.jpg?w=800";
+
+import adrSrcset from "@/assets/practice-adr.jpg?w=400;800;1024&format=webp&as=srcset";
+import adrFallback from "@/assets/practice-adr.jpg?w=800";
+
+import corporateSrcset from "@/assets/practice-corporate.jpg?w=400;800;1024&format=webp&as=srcset";
+import corporateFallback from "@/assets/practice-corporate.jpg?w=800";
+
+import bankingSrcset from "@/assets/practice-banking.jpg?w=400;800;1024&format=webp&as=srcset";
+import bankingFallback from "@/assets/practice-banking.jpg?w=800";
+
+import employmentSrcset from "@/assets/practice-employment.jpg?w=400;800;1024&format=webp&as=srcset";
+import employmentFallback from "@/assets/practice-employment.jpg?w=800";
+
+import regulatorySrcset from "@/assets/practice-regulatory.jpg?w=400;800;1024&format=webp&as=srcset";
+import regulatoryFallback from "@/assets/practice-regulatory.jpg?w=800";
+
+const sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw";
 
 const practices = [
   {
-    image: realEstate,
+    webpSrcset: realEstateSrcset,
+    fallback: realEstateFallback,
     title: "Real Estate",
     alt: "Modern commercial buildings in Dar es Salaam at sunset, representing real estate legal services.",
     desc: "Land acquisition, conveyancing, derivative titles, leasing, and property dispute resolution across Tanzania.",
   },
   {
-    image: adr,
+    webpSrcset: adrSrcset,
+    fallback: adrFallback,
     title: "Alternative Dispute Resolution",
     alt: "Two lawyers shaking hands in a professional office, symbolising successful mediation and dispute resolution.",
     desc: "Mediation, negotiation, and arbitration before TIArb, NCC, and ad-hoc tribunals — resolving disputes efficiently.",
   },
   {
-    image: corporate,
+    webpSrcset: corporateSrcset,
+    fallback: corporateFallback,
     title: "Corporate & Commercial",
     alt: "Executives reviewing contracts around a boardroom table, illustrating corporate legal counsel.",
     desc: "Company formation, M&A, shareholder agreements, joint ventures, and day-to-day commercial counsel.",
   },
   {
-    image: banking,
+    webpSrcset: bankingSrcset,
+    fallback: bankingFallback,
     title: "Banking & Finance",
     alt: "Facade of a modern bank building with glass windows, representing banking and finance legal services.",
     desc: "Lending transactions, security documentation, debt recovery, and BoT regulatory advisory.",
   },
   {
-    image: employment,
+    webpSrcset: employmentSrcset,
+    fallback: employmentFallback,
     title: "Employment & Immigration",
     alt: "HR manager and legal advisor discussing employment contracts in a bright modern office.",
     desc: "Workplace disputes, employment contracts, work permits, residence permits, and expatriate mobility.",
   },
   {
-    image: regulatory,
+    webpSrcset: regulatorySrcset,
+    fallback: regulatoryFallback,
     title: "Regulatory & Compliance",
     alt: "Compliance officer reviewing regulatory documents on a computer screen in a corporate setting.",
     desc: "Sector licensing, AML/CFT, data protection, and compliance programmes across regulated industries.",
@@ -66,15 +87,19 @@ const ServicesSection = () => (
             className="group rounded-lg overflow-hidden border border-primary-foreground/10 hover:border-gold/50 bg-primary-foreground/5 hover:bg-primary-foreground/10 transition-all"
           >
             <div className="relative aspect-[4/3] overflow-hidden">
-              <img
-                src={p.image}
-                alt={p.alt}
-                loading="lazy"
-                width={1024}
-                height={768}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
+              <picture>
+                <source srcSet={p.webpSrcset} type="image/webp" sizes={sizes} />
+                <img
+                  src={p.fallback}
+                  alt={p.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={1024}
+                  height={768}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </picture>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent pointer-events-none" />
             </div>
             <div className="p-6">
               <h3 id={`practice-title-${i}`} className="font-serif text-xl font-semibold mb-2">{p.title}</h3>
