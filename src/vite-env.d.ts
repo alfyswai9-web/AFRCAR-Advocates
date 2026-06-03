@@ -9,3 +9,8 @@ declare module "*?w=800" {
   const src: string;
   export default src;
 }
+
+declare module "*?w=24&format=webp&blur=8&as=dataurl" {
+  const dataUrl: string;
+  export default dataUrl;
+}
