@@ -422,35 +422,136 @@ const GlobalReachSection = () => {
         </motion.ul>
       </div>
 
-      {/* CTA for international clients */}
+      {/* Multilingual CTA + International Client form */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="mt-20 bg-card border border-gold/40 rounded-lg p-8 md:p-12 text-center"
+        dir={t.dir}
+        className="mt-20 bg-card border border-gold/40 rounded-lg p-8 md:p-12"
       >
-        <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
-          Seeking Counsel on a Cross‑Border Matter?
-        </h3>
-        <p className="mt-4 font-sans text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          Whether you are an investor entering Tanzania, a diaspora client managing local assets,
-          or an international firm needing local counsel, we welcome the opportunity to discuss
-          how AFRCAR Advocates can support your objectives.
-        </p>
-        <a
-          href="#appointment"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById("appointment")?.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="inline-block mt-8 px-8 py-3.5 rounded-md bg-gold text-accent-foreground font-sans font-semibold text-sm hover:brightness-110 transition"
-        >
-          Request a Consultation
-        </a>
+        {/* Language switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8" dir="ltr">
+          <div className="flex items-center gap-2 text-gold">
+            <Languages size={18} />
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.2em]">
+              {t.preferredLang}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {langOrder.map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                className={`font-sans text-xs px-3 py-1.5 rounded-full border transition ${
+                  lang === code
+                    ? "bg-gold text-accent-foreground border-gold"
+                    : "border-gold/30 text-foreground hover:border-gold/60"
+                }`}
+                aria-pressed={lang === code}
+              >
+                {translations[code].label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-10 items-start">
+          <div className={t.dir === "rtl" ? "text-right" : ""}>
+            <span className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+              {t.eyebrow}
+            </span>
+            <h3 className="mt-3 font-serif text-2xl md:text-3xl font-bold text-foreground">
+              {t.heading}
+            </h3>
+            <div className={`w-10 h-0.5 bg-gold mt-4 mb-6 ${t.dir === "rtl" ? "ml-auto" : ""}`} />
+            <p className="font-sans text-muted-foreground leading-relaxed">{t.body}</p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#appointment"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("appointment")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="font-sans text-sm text-gold underline-offset-4 hover:underline"
+              >
+                {t.scheduleCta}
+              </a>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="grid gap-4" dir={t.dir}>
+            <div>
+              <Label htmlFor="ir-name" className="font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                {t.name}
+              </Label>
+              <Input
+                id="ir-name"
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder={t.namePh}
+                className="mt-2 bg-background"
+              />
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="ir-email" className="font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                  {t.email}
+                </Label>
+                <Input
+                  id="ir-email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder={t.emailPh}
+                  className="mt-2 bg-background"
+                />
+              </div>
+              <div>
+                <Label htmlFor="ir-country" className="font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                  {t.country}
+                </Label>
+                <Input
+                  id="ir-country"
+                  required
+                  value={form.country}
+                  onChange={(e) => setForm({ ...form, country: e.target.value })}
+                  placeholder={t.countryPh}
+                  className="mt-2 bg-background"
+                />
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="ir-matter" className="font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                {t.matter}
+              </Label>
+              <Textarea
+                id="ir-matter"
+                required
+                rows={4}
+                value={form.matter}
+                onChange={(e) => setForm({ ...form, matter: e.target.value })}
+                placeholder={t.matterPh}
+                className="mt-2 bg-background"
+              />
+            </div>
+            <button
+              type="submit"
+              className="mt-2 px-8 py-3.5 rounded-md bg-gold text-accent-foreground font-sans font-semibold text-sm hover:brightness-110 transition"
+            >
+              {t.submit}
+            </button>
+          </form>
+        </div>
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 export default GlobalReachSection;
