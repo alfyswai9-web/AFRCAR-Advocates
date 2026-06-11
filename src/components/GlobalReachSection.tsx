@@ -92,7 +92,124 @@ const stats = [
   { value: "ICSID • ICC • UNCITRAL", label: "Arbitral fora" },
 ];
 
-const GlobalReachSection = () => (
+type LangCode = "en" | "sw" | "fr" | "ar";
+
+const translations: Record<LangCode, {
+  label: string;
+  dir: "ltr" | "rtl";
+  eyebrow: string;
+  heading: string;
+  body: string;
+  name: string;
+  namePh: string;
+  email: string;
+  emailPh: string;
+  country: string;
+  countryPh: string;
+  matter: string;
+  matterPh: string;
+  preferredLang: string;
+  submit: string;
+  or: string;
+  scheduleCta: string;
+  success: string;
+}> = {
+  en: {
+    label: "English",
+    dir: "ltr",
+    eyebrow: "International Client Enquiry",
+    heading: "Seeking Counsel on a Cross‑Border Matter?",
+    body: "Whether you are an investor entering Tanzania, a diaspora client managing local assets, or an international firm needing local counsel, we welcome the opportunity to discuss how AFRCAR Advocates can support your objectives.",
+    name: "Full name",
+    namePh: "Your full name",
+    email: "Email address",
+    emailPh: "you@company.com",
+    country: "Country / jurisdiction",
+    countryPh: "e.g. United Kingdom",
+    matter: "Brief description of your matter",
+    matterPh: "Tell us a little about your enquiry…",
+    preferredLang: "Preferred working language",
+    submit: "Request a Consultation",
+    or: "or",
+    scheduleCta: "Book an appointment instead",
+    success: "Thank you. Our international desk will be in touch shortly.",
+  },
+  sw: {
+    label: "Kiswahili",
+    dir: "ltr",
+    eyebrow: "Maombi ya Mteja wa Kimataifa",
+    heading: "Unahitaji Ushauri wa Kisheria wa Kuvuka Mipaka?",
+    body: "Iwe wewe ni mwekezaji unayeingia Tanzania, mwananchi wa diaspora anayesimamia mali zake nchini, au kampuni ya kimataifa inayohitaji mshauri wa ndani, tunakaribisha fursa ya kujadili jinsi AFRCAR Advocates wanavyoweza kukusaidia.",
+    name: "Jina kamili",
+    namePh: "Andika jina lako kamili",
+    email: "Barua pepe",
+    emailPh: "wewe@kampuni.com",
+    country: "Nchi / mamlaka",
+    countryPh: "mfano, Uingereza",
+    matter: "Maelezo mafupi kuhusu suala lako",
+    matterPh: "Tueleze kidogo kuhusu ombi lako…",
+    preferredLang: "Lugha unayopendelea kufanyia kazi",
+    submit: "Omba Mashauriano",
+    or: "au",
+    scheduleCta: "Au panga miadi",
+    success: "Asante. Dawati letu la kimataifa litawasiliana nawe hivi karibuni.",
+  },
+  fr: {
+    label: "Français",
+    dir: "ltr",
+    eyebrow: "Demande Client International",
+    heading: "Besoin d'un conseil sur une affaire transfrontalière ?",
+    body: "Que vous soyez un investisseur entrant en Tanzanie, un client de la diaspora gérant des actifs locaux, ou un cabinet international ayant besoin d'un conseil local, nous serions ravis de discuter de la manière dont AFRCAR Advocates peut soutenir vos objectifs.",
+    name: "Nom complet",
+    namePh: "Votre nom complet",
+    email: "Adresse e‑mail",
+    emailPh: "vous@entreprise.com",
+    country: "Pays / juridiction",
+    countryPh: "p. ex. France",
+    matter: "Brève description de votre dossier",
+    matterPh: "Décrivez brièvement votre demande…",
+    preferredLang: "Langue de travail préférée",
+    submit: "Demander une consultation",
+    or: "ou",
+    scheduleCta: "Prendre rendez‑vous",
+    success: "Merci. Notre desk international vous recontactera très prochainement.",
+  },
+  ar: {
+    label: "العربية",
+    dir: "rtl",
+    eyebrow: "استفسار عميل دولي",
+    heading: "هل تبحث عن استشارة في قضية عابرة للحدود؟",
+    body: "سواء كنت مستثمراً يدخل السوق التنزانية، أو من أبناء المهجر تدير أصولاً محلية، أو شركة محاماة دولية تحتاج إلى مستشار محلي، يسعدنا مناقشة كيف يمكن لمكتب AFRCAR Advocates دعم أهدافك.",
+    name: "الاسم الكامل",
+    namePh: "اكتب اسمك الكامل",
+    email: "البريد الإلكتروني",
+    emailPh: "you@company.com",
+    country: "الدولة / الاختصاص القضائي",
+    countryPh: "مثال: الإمارات العربية المتحدة",
+    matter: "وصف موجز لقضيتك",
+    matterPh: "أخبرنا قليلاً عن استفسارك…",
+    preferredLang: "لغة العمل المفضلة",
+    submit: "اطلب استشارة",
+    or: "أو",
+    scheduleCta: "حجز موعد",
+    success: "شكراً لك. سيتواصل معك مكتبنا الدولي قريباً.",
+  },
+};
+
+const langOrder: LangCode[] = ["en", "sw", "fr", "ar"];
+
+const GlobalReachSection = () => {
+  const [lang, setLang] = useState<LangCode>("en");
+  const t = translations[lang];
+  const [form, setForm] = useState({ name: "", email: "", country: "", matter: "" });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success(t.success);
+    setForm({ name: "", email: "", country: "", matter: "" });
+  };
+
+  return (
   <section id="global-reach" className="py-24 bg-card/40">
     <div className="container">
       <motion.div
