@@ -1,5 +1,16 @@
 import { motion } from "framer-motion";
-import { Globe2, History, Scale, Plane, Building2, Handshake } from "lucide-react";
+import {
+  Globe2,
+  History,
+  Scale,
+  Plane,
+  Building2,
+  Handshake,
+  MapPin,
+  Languages,
+  Network,
+  Briefcase,
+} from "lucide-react";
 
 const milestones = [
   {
@@ -29,6 +40,14 @@ const milestones = [
   },
 ];
 
+const jurisdictions = [
+  { region: "East African Community", countries: ["Tanzania", "Kenya", "Uganda", "Rwanda", "Burundi", "South Sudan", "DRC"] },
+  { region: "SADC Corridor", countries: ["Zambia", "Malawi", "Mozambique", "South Africa", "Zimbabwe"] },
+  { region: "Investor Origin Markets", countries: ["UK", "UAE", "India", "China", "Türkiye", "Mauritius", "Netherlands", "USA"] },
+];
+
+const languages = ["English", "Kiswahili", "French (working)", "Arabic (working)"];
+
 const internationalServices = [
   {
     icon: Building2,
@@ -53,12 +72,19 @@ const internationalServices = [
 ];
 
 const clientTypes = [
-  "Multinational corporations entering East Africa",
-  "Development finance institutions and DFIs",
-  "Foreign embassies and diplomatic missions",
-  "Diaspora Tanzanians managing local assets",
-  "International law firms seeking Tanzanian counsel",
-  "NGOs and donor-funded programme implementers",
+  { icon: Building2, label: "Multinationals entering East Africa" },
+  { icon: Briefcase, label: "Development finance institutions (DFIs)" },
+  { icon: Globe2, label: "Embassies & diplomatic missions" },
+  { icon: Plane, label: "Diaspora Tanzanians managing local assets" },
+  { icon: Network, label: "International law firms seeking local counsel" },
+  { icon: Handshake, label: "NGOs & donor-funded programmes" },
+];
+
+const stats = [
+  { value: "18+", label: "Years advising cross-border clients" },
+  { value: "20+", label: "Jurisdictions covered via counsel network" },
+  { value: "4", label: "Working languages" },
+  { value: "ICSID • ICC • UNCITRAL", label: "Arbitral fora" },
 ];
 
 const GlobalReachSection = () => (
