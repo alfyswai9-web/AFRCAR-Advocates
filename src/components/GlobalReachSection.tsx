@@ -190,6 +190,77 @@ const GlobalReachSection = () => (
         </div>
       </motion.div>
 
+      {/* Jurisdictions & languages */}
+      <div className="mt-20">
+        <div className="flex items-center gap-3 mb-8">
+          <MapPin className="text-gold" size={22} />
+          <h3 className="font-serif text-2xl font-bold text-foreground">
+            Jurisdictions We Cover
+          </h3>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {jurisdictions.map((j, i) => (
+            <motion.div
+              key={j.region}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="bg-card border border-border rounded-lg p-6"
+            >
+              <h4 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                {j.region}
+              </h4>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {j.countries.map((c) => (
+                  <span
+                    key={c}
+                    className="font-sans text-xs px-3 py-1 rounded-full border border-gold/30 text-foreground bg-background"
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mt-6 flex flex-wrap items-center gap-3 bg-card border border-border rounded-lg p-5"
+        >
+          <Languages className="text-gold" size={20} />
+          <span className="font-sans text-sm font-semibold text-foreground">
+            Working languages:
+          </span>
+          {languages.map((l) => (
+            <span
+              key={l}
+              className="font-sans text-sm text-muted-foreground after:content-['•'] after:ml-3 after:text-gold/50 last:after:hidden"
+            >
+              {l}
+            </span>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Stats strip */}
+      <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-lg overflow-hidden border border-border">
+        {stats.map((s) => (
+          <div key={s.label} className="bg-background p-6 text-center">
+            <div className="font-serif text-2xl md:text-3xl font-bold text-gold">
+              {s.value}
+            </div>
+            <div className="mt-2 font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+              {s.label}
+            </div>
+          </div>
+        ))}
+      </div>
+
       {/* International clients we serve */}
       <div className="mt-20 grid md:grid-cols-2 gap-10 items-start">
         <motion.div
@@ -219,11 +290,11 @@ const GlobalReachSection = () => (
         >
           {clientTypes.map((c) => (
             <li
-              key={c}
-              className="flex items-start gap-3 bg-card border border-border rounded-md p-4"
+              key={c.label}
+              className="flex items-start gap-3 bg-card border border-border rounded-md p-4 hover:border-gold/50 transition-colors"
             >
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold flex-shrink-0" />
-              <span className="font-sans text-sm text-foreground">{c}</span>
+              <c.icon className="text-gold flex-shrink-0 mt-0.5" size={18} />
+              <span className="font-sans text-sm text-foreground">{c.label}</span>
             </li>
           ))}
         </motion.ul>
