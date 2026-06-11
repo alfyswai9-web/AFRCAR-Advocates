@@ -299,6 +299,34 @@ const GlobalReachSection = () => (
           ))}
         </motion.ul>
       </div>
+
+      {/* CTA for international clients */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="mt-20 bg-card border border-gold/40 rounded-lg p-8 md:p-12 text-center"
+      >
+        <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
+          Seeking Counsel on a Cross‑Border Matter?
+        </h3>
+        <p className="mt-4 font-sans text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          Whether you are an investor entering Tanzania, a diaspora client managing local assets,
+          or an international firm needing local counsel, we welcome the opportunity to discuss
+          how AFRCAR Advocates can support your objectives.
+        </p>
+        <a
+          href="#appointment"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById("appointment")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="inline-block mt-8 px-8 py-3.5 rounded-md bg-gold text-accent-foreground font-sans font-semibold text-sm hover:brightness-110 transition"
+        >
+          Request a Consultation
+        </a>
+      </motion.div>
     </div>
   </section>
 );
