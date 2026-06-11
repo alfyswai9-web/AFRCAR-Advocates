@@ -11,6 +11,11 @@ import {
   Network,
   Briefcase,
 } from "lucide-react";
+import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 const milestones = [
   {
@@ -87,7 +92,124 @@ const stats = [
   { value: "ICSID • ICC • UNCITRAL", label: "Arbitral fora" },
 ];
 
-const GlobalReachSection = () => (
+type LangCode = "en" | "sw" | "fr" | "ar";
+
+const translations: Record<LangCode, {
+  label: string;
+  dir: "ltr" | "rtl";
+  eyebrow: string;
+  heading: string;
+  body: string;
+  name: string;
+  namePh: string;
+  email: string;
+  emailPh: string;
+  country: string;
+  countryPh: string;
+  matter: string;
+  matterPh: string;
+  preferredLang: string;
+  submit: string;
+  or: string;
+  scheduleCta: string;
+  success: string;
+}> = {
+  en: {
+    label: "English",
+    dir: "ltr",
+    eyebrow: "International Client Enquiry",
+    heading: "Seeking Counsel on a Cross‑Border Matter?",
+    body: "Whether you are an investor entering Tanzania, a diaspora client managing local assets, or an international firm needing local counsel, we welcome the opportunity to discuss how AFRCAR Advocates can support your objectives.",
+    name: "Full name",
+    namePh: "Your full name",
+    email: "Email address",
+    emailPh: "you@company.com",
+    country: "Country / jurisdiction",
+    countryPh: "e.g. United Kingdom",
+    matter: "Brief description of your matter",
+    matterPh: "Tell us a little about your enquiry…",
+    preferredLang: "Preferred working language",
+    submit: "Request a Consultation",
+    or: "or",
+    scheduleCta: "Book an appointment instead",
+    success: "Thank you. Our international desk will be in touch shortly.",
+  },
+  sw: {
+    label: "Kiswahili",
+    dir: "ltr",
+    eyebrow: "Maombi ya Mteja wa Kimataifa",
+    heading: "Unahitaji Ushauri wa Kisheria wa Kuvuka Mipaka?",
+    body: "Iwe wewe ni mwekezaji unayeingia Tanzania, mwananchi wa diaspora anayesimamia mali zake nchini, au kampuni ya kimataifa inayohitaji mshauri wa ndani, tunakaribisha fursa ya kujadili jinsi AFRCAR Advocates wanavyoweza kukusaidia.",
+    name: "Jina kamili",
+    namePh: "Andika jina lako kamili",
+    email: "Barua pepe",
+    emailPh: "wewe@kampuni.com",
+    country: "Nchi / mamlaka",
+    countryPh: "mfano, Uingereza",
+    matter: "Maelezo mafupi kuhusu suala lako",
+    matterPh: "Tueleze kidogo kuhusu ombi lako…",
+    preferredLang: "Lugha unayopendelea kufanyia kazi",
+    submit: "Omba Mashauriano",
+    or: "au",
+    scheduleCta: "Au panga miadi",
+    success: "Asante. Dawati letu la kimataifa litawasiliana nawe hivi karibuni.",
+  },
+  fr: {
+    label: "Français",
+    dir: "ltr",
+    eyebrow: "Demande Client International",
+    heading: "Besoin d'un conseil sur une affaire transfrontalière ?",
+    body: "Que vous soyez un investisseur entrant en Tanzanie, un client de la diaspora gérant des actifs locaux, ou un cabinet international ayant besoin d'un conseil local, nous serions ravis de discuter de la manière dont AFRCAR Advocates peut soutenir vos objectifs.",
+    name: "Nom complet",
+    namePh: "Votre nom complet",
+    email: "Adresse e‑mail",
+    emailPh: "vous@entreprise.com",
+    country: "Pays / juridiction",
+    countryPh: "p. ex. France",
+    matter: "Brève description de votre dossier",
+    matterPh: "Décrivez brièvement votre demande…",
+    preferredLang: "Langue de travail préférée",
+    submit: "Demander une consultation",
+    or: "ou",
+    scheduleCta: "Prendre rendez‑vous",
+    success: "Merci. Notre desk international vous recontactera très prochainement.",
+  },
+  ar: {
+    label: "العربية",
+    dir: "rtl",
+    eyebrow: "استفسار عميل دولي",
+    heading: "هل تبحث عن استشارة في قضية عابرة للحدود؟",
+    body: "سواء كنت مستثمراً يدخل السوق التنزانية، أو من أبناء المهجر تدير أصولاً محلية، أو شركة محاماة دولية تحتاج إلى مستشار محلي، يسعدنا مناقشة كيف يمكن لمكتب AFRCAR Advocates دعم أهدافك.",
+    name: "الاسم الكامل",
+    namePh: "اكتب اسمك الكامل",
+    email: "البريد الإلكتروني",
+    emailPh: "you@company.com",
+    country: "الدولة / الاختصاص القضائي",
+    countryPh: "مثال: الإمارات العربية المتحدة",
+    matter: "وصف موجز لقضيتك",
+    matterPh: "أخبرنا قليلاً عن استفسارك…",
+    preferredLang: "لغة العمل المفضلة",
+    submit: "اطلب استشارة",
+    or: "أو",
+    scheduleCta: "حجز موعد",
+    success: "شكراً لك. سيتواصل معك مكتبنا الدولي قريباً.",
+  },
+};
+
+const langOrder: LangCode[] = ["en", "sw", "fr", "ar"];
+
+const GlobalReachSection = () => {
+  const [lang, setLang] = useState<LangCode>("en");
+  const t = translations[lang];
+  const [form, setForm] = useState({ name: "", email: "", country: "", matter: "" });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success(t.success);
+    setForm({ name: "", email: "", country: "", matter: "" });
+  };
+
+  return (
   <section id="global-reach" className="py-24 bg-card/40">
     <div className="container">
       <motion.div
@@ -300,35 +422,136 @@ const GlobalReachSection = () => (
         </motion.ul>
       </div>
 
-      {/* CTA for international clients */}
+      {/* Multilingual CTA + International Client form */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="mt-20 bg-card border border-gold/40 rounded-lg p-8 md:p-12 text-center"
+        dir={t.dir}
+        className="mt-20 bg-card border border-gold/40 rounded-lg p-8 md:p-12"
       >
-        <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
-          Seeking Counsel on a Cross‑Border Matter?
-        </h3>
-        <p className="mt-4 font-sans text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          Whether you are an investor entering Tanzania, a diaspora client managing local assets,
-          or an international firm needing local counsel, we welcome the opportunity to discuss
-          how AFRCAR Advocates can support your objectives.
-        </p>
-        <a
-          href="#appointment"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById("appointment")?.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="inline-block mt-8 px-8 py-3.5 rounded-md bg-gold text-accent-foreground font-sans font-semibold text-sm hover:brightness-110 transition"
-        >
-          Request a Consultation
-        </a>
+        {/* Language switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8" dir="ltr">
+          <div className="flex items-center gap-2 text-gold">
+            <Languages size={18} />
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.2em]">
+              {t.preferredLang}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {langOrder.map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                className={`font-sans text-xs px-3 py-1.5 rounded-full border transition ${
+                  lang === code
+                    ? "bg-gold text-accent-foreground border-gold"
+                    : "border-gold/30 text-foreground hover:border-gold/60"
+                }`}
+                aria-pressed={lang === code}
+              >
+                {translations[code].label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-10 items-start">
+          <div className={t.dir === "rtl" ? "text-right" : ""}>
+            <span className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+              {t.eyebrow}
+            </span>
+            <h3 className="mt-3 font-serif text-2xl md:text-3xl font-bold text-foreground">
+              {t.heading}
+            </h3>
+            <div className={`w-10 h-0.5 bg-gold mt-4 mb-6 ${t.dir === "rtl" ? "ml-auto" : ""}`} />
+            <p className="font-sans text-muted-foreground leading-relaxed">{t.body}</p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#appointment"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("appointment")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="font-sans text-sm text-gold underline-offset-4 hover:underline"
+              >
+                {t.scheduleCta}
+              </a>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="grid gap-4" dir={t.dir}>
+            <div>
+              <Label htmlFor="ir-name" className="font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                {t.name}
+              </Label>
+              <Input
+                id="ir-name"
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder={t.namePh}
+                className="mt-2 bg-background"
+              />
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="ir-email" className="font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                  {t.email}
+                </Label>
+                <Input
+                  id="ir-email"
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder={t.emailPh}
+                  className="mt-2 bg-background"
+                />
+              </div>
+              <div>
+                <Label htmlFor="ir-country" className="font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                  {t.country}
+                </Label>
+                <Input
+                  id="ir-country"
+                  required
+                  value={form.country}
+                  onChange={(e) => setForm({ ...form, country: e.target.value })}
+                  placeholder={t.countryPh}
+                  className="mt-2 bg-background"
+                />
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="ir-matter" className="font-sans text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                {t.matter}
+              </Label>
+              <Textarea
+                id="ir-matter"
+                required
+                rows={4}
+                value={form.matter}
+                onChange={(e) => setForm({ ...form, matter: e.target.value })}
+                placeholder={t.matterPh}
+                className="mt-2 bg-background"
+              />
+            </div>
+            <button
+              type="submit"
+              className="mt-2 px-8 py-3.5 rounded-md bg-gold text-accent-foreground font-sans font-semibold text-sm hover:brightness-110 transition"
+            >
+              {t.submit}
+            </button>
+          </form>
+        </div>
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 export default GlobalReachSection;
