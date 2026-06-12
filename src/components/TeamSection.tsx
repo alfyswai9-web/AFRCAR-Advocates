@@ -41,7 +41,7 @@ const TeamSection = () => {
   }, []);
 
   return (
-  <section id="team" className="py-20 bg-muted/30">
+  <section id="team" aria-labelledby="team-heading" className="py-20 bg-muted/30">
     <div className="container">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -53,7 +53,7 @@ const TeamSection = () => {
         <span className="text-gold font-sans text-sm font-semibold uppercase tracking-[0.2em]">
           Our Attorneys
         </span>
-        <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mt-2">
+        <h2 id="team-heading" className="font-serif text-3xl md:text-4xl font-bold text-primary mt-2">
           Meet the Team
         </h2>
         <div className="w-16 h-1 bg-gold mx-auto mt-4 rounded-full" />
@@ -67,6 +67,8 @@ const TeamSection = () => {
             key={member.name}
             id={`member-${member.slug}`}
             tabIndex={-1}
+            role="article"
+            aria-labelledby={`member-${member.slug}-name`}
             className={`bg-background rounded-xl shadow-lg overflow-hidden border scroll-mt-24 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-background transition-all duration-300 ${
               isActive
                 ? "border-gold ring-2 ring-gold/40 shadow-2xl -translate-y-1"
@@ -79,7 +81,10 @@ const TeamSection = () => {
           >
             <div className="aspect-[4/5] overflow-hidden relative">
               {isActive && (
-                <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 text-[11px] font-sans font-semibold uppercase tracking-wider text-primary bg-gold px-2.5 py-1 rounded-full shadow-md">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 text-[11px] font-sans font-semibold uppercase tracking-wider text-primary bg-gold px-2.5 py-1 rounded-full shadow-md"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                   Viewing now
                 </span>
@@ -95,7 +100,7 @@ const TeamSection = () => {
             </div>
 
             <div className="p-6">
-              <h3 className="font-serif text-2xl font-bold text-primary">
+              <h3 id={`member-${member.slug}-name`} className="font-serif text-2xl font-bold text-primary">
                 {member.name}
               </h3>
               <p className="text-gold font-sans text-sm font-semibold uppercase tracking-wider mt-1">
@@ -112,7 +117,7 @@ const TeamSection = () => {
                     key={s}
                     className="flex items-center gap-1 text-xs font-sans font-medium bg-primary/10 text-primary px-3 py-1 rounded-full"
                   >
-                    <Briefcase size={12} /> {s}
+                    <Briefcase size={12} aria-hidden="true" /> {s}
                   </span>
                 ))}
               </div>
@@ -120,24 +125,27 @@ const TeamSection = () => {
               <div className="flex flex-col sm:flex-row gap-3 mt-5 pt-5 border-t border-border">
                 <a
                   href={`mailto:${member.email}`}
-                  className="flex items-center gap-2 text-sm font-sans text-muted-foreground hover:text-gold transition-colors"
+                  aria-label={`Email ${member.name} at ${member.email}`}
+                  className="flex items-center gap-2 text-sm font-sans text-foreground/80 hover:text-gold transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  <Mail size={14} /> {member.email}
+                  <Mail size={14} aria-hidden="true" /> {member.email}
                 </a>
                 <a
                   href={`tel:${member.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-2 text-sm font-sans text-muted-foreground hover:text-gold transition-colors"
+                  aria-label={`Call ${member.name} at ${member.phone}`}
+                  className="flex items-center gap-2 text-sm font-sans text-foreground/80 hover:text-gold transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  <Phone size={14} /> {member.phone}
+                  <Phone size={14} aria-hidden="true" /> {member.phone}
                 </a>
               </div>
 
               <Link
                 to={`/team/${member.slug}`}
-                className="inline-flex items-center gap-2 mt-5 text-sm font-sans font-semibold text-gold hover:text-gold-light transition-colors group"
+                aria-label={`View full profile of ${member.name}`}
+                className="inline-flex items-center gap-2 mt-5 text-sm font-sans font-semibold text-gold hover:text-gold-light transition-colors group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 View Full Profile
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                <ArrowRight size={14} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </motion.div>

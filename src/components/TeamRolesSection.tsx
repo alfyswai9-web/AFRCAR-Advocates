@@ -85,7 +85,7 @@ const TeamRolesSection = () => {
   }, []);
 
   return (
-  <section id="team-roles" className="py-20 bg-background">
+  <section id="team-roles" aria-labelledby="team-roles-heading" className="py-20 bg-background">
     <div className="container">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -97,7 +97,7 @@ const TeamRolesSection = () => {
         <span className="text-gold font-sans text-sm font-semibold uppercase tracking-[0.2em]">
           Firm Structure
         </span>
-        <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mt-2">
+        <h2 id="team-roles-heading" className="font-serif text-3xl md:text-4xl font-bold text-primary mt-2">
           Team Roles & Members
         </h2>
         <div className="w-16 h-1 bg-gold mx-auto mt-4 rounded-full" />
@@ -120,7 +120,7 @@ const TeamRolesSection = () => {
               className="group bg-muted/30 rounded-xl p-6 border border-border hover:border-gold hover:shadow-lg transition-all duration-300"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:bg-gold group-hover:text-primary-foreground transition-colors">
+                <div aria-hidden="true" className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:bg-gold group-hover:text-primary-foreground transition-colors">
                   <Icon size={20} />
                 </div>
                 <h3 className="font-serif text-xl font-bold text-primary">
@@ -170,6 +170,7 @@ const TeamRolesSection = () => {
                           aria-label={`View profile of ${m.name}`}
                         >
                           <span
+                            aria-hidden="true"
                             className={`w-1.5 h-1.5 rounded-full bg-gold transition-transform ${
                               activeSlug === m.slug ? "scale-150" : ""
                             }`}
@@ -183,6 +184,7 @@ const TeamRolesSection = () => {
                           </span>
                           <ArrowRight
                             size={14}
+                            aria-hidden="true"
                             className={`transition-all ${
                               activeSlug === m.slug
                                 ? "opacity-100 translate-x-0"
@@ -190,15 +192,15 @@ const TeamRolesSection = () => {
                             }`}
                           />
                           {activeSlug === m.slug && (
-                            <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-sans font-semibold uppercase tracking-wider text-gold bg-gold/15 px-2 py-0.5 rounded-full">
+                            <span aria-hidden="true" className="ml-auto inline-flex items-center gap-1 text-[10px] font-sans font-semibold uppercase tracking-wider text-gold bg-gold/15 px-2 py-0.5 rounded-full">
                               <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
                               Viewing
                             </span>
                           )}
                         </a>
                       ) : (
-                        <span className="font-sans text-sm text-muted-foreground italic flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50" />
+                        <span className="font-sans text-sm text-foreground/70 italic flex items-center gap-2">
+                          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-foreground/40" />
                           {m.name}
                         </span>
                       )}
