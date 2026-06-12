@@ -162,7 +162,7 @@ const TeamRolesSection = () => {
                               (el as HTMLElement).focus({ preventScroll: true });
                             }, prefersReducedMotion ? 0 : 600);
                           }}
-                          className={`group/link font-sans text-sm flex items-center gap-2 hover:text-gold transition-colors rounded-md -mx-2 px-2 py-1 ${
+                          className={`group/link font-sans text-sm flex items-center gap-2 hover:text-gold transition-colors rounded-md -mx-2 px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                             activeSlug === m.slug
                               ? "text-gold bg-gold/10 font-semibold"
                               : "text-foreground"

@@ -67,7 +67,7 @@ const TeamSection = () => {
             key={member.name}
             id={`member-${member.slug}`}
             tabIndex={-1}
-            className={`bg-background rounded-xl shadow-lg overflow-hidden border scroll-mt-24 focus:outline-none focus:ring-2 focus:ring-gold transition-all duration-300 ${
+            className={`bg-background rounded-xl shadow-lg overflow-hidden border scroll-mt-24 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-background transition-all duration-300 ${
               isActive
                 ? "border-gold ring-2 ring-gold/40 shadow-2xl -translate-y-1"
                 : "border-border"
