@@ -30,6 +30,12 @@ const categories: Category[] = [
     emptyTitle: "No firm news published yet",
     emptyBody:
       "Updates about new hires, partner appointments, awards and firm milestones will appear here.",
+    items: [
+      { date: "2024", title: "Leading Firm in Civil Litigation – Tanzania", source: "Champion.co" },
+      { date: "2024", title: "Top 10 Law Firms in East Africa", source: "Legal 500" },
+      { date: "2023", title: "Excellence in Corporate Advisory Award", source: "Tanganyika Law Society" },
+      { date: "2022", title: "Rising Star in Land & Property Law", source: "Chambers Global" },
+    ],
   },
   {
     key: "deals",
