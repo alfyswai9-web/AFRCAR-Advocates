@@ -5,6 +5,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 type CategoryKey = "news" | "deals" | "sector";
 
+type NewsItem = {
+  date: string;
+  title: string;
+  source: string;
+};
+
 type Category = {
   key: CategoryKey;
   label: string;
