@@ -116,24 +116,45 @@ const NewsDealsSection = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="border border-border bg-card rounded-lg p-10 md:p-14 text-center"
+                className="border border-border bg-card rounded-lg p-10 md:p-14"
               >
-                <p className="text-xs uppercase tracking-[0.25em] text-gold mb-3">{c.label}</p>
-                <p className="text-foreground/70 max-w-xl mx-auto mb-10 text-sm leading-relaxed">
+                <p className="text-xs uppercase tracking-[0.25em] text-gold mb-3 text-center">{c.label}</p>
+                <p className="text-foreground/70 max-w-xl mx-auto mb-10 text-sm leading-relaxed text-center">
                   {c.description}
                 </p>
-                <div className="flex flex-col items-center">
-                  <div
-                    className="w-14 h-14 rounded-full bg-muted flex items-center justify-center mb-4"
-                    aria-hidden="true"
-                  >
-                    <Inbox className="w-6 h-6 text-foreground/60" />
+                {c.items && c.items.length > 0 ? (
+                  <ul className="space-y-6 max-w-2xl mx-auto">
+                    {c.items.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 border-b border-border pb-6 last:border-0 last:pb-0"
+                      >
+                        <span className="text-xs font-medium text-gold uppercase tracking-wider w-16 shrink-0">
+                          {item.date}
+                        </span>
+                        <div className="flex-1">
+                          <p className="text-primary font-serif text-base md:text-lg leading-snug">
+                            {item.title}
+                          </p>
+                          <p className="text-foreground/60 text-xs mt-1">{item.source}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="flex flex-col items-center text-center">
+                    <div
+                      className="w-14 h-14 rounded-full bg-muted flex items-center justify-center mb-4"
+                      aria-hidden="true"
+                    >
+                      <Inbox className="w-6 h-6 text-foreground/60" />
+                    </div>
+                    <h3 className="text-xl font-serif text-primary mb-2">{c.emptyTitle}</h3>
+                    <p className="text-foreground/70 max-w-md text-sm leading-relaxed">
+                      {c.emptyBody}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-serif text-primary mb-2">{c.emptyTitle}</h3>
-                  <p className="text-foreground/70 max-w-md text-sm leading-relaxed">
-                    {c.emptyBody}
-                  </p>
-                </div>
+                )}
               </motion.div>
             </TabsContent>
           ))}
