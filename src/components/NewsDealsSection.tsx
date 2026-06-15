@@ -1,0 +1,133 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Newspaper, Handshake, Scale, Inbox } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+
+type CategoryKey = "news" | "deals" | "sector";
+
+type Category = {
+  key: CategoryKey;
+  label: string;
+  icon: typeof Newspaper;
+  description: string;
+  emptyTitle: string;
+  emptyBody: string;
+};
+
+const categories: Category[] = [
+  {
+    key: "news",
+    label: "Firm News",
+    icon: Newspaper,
+    description: "Announcements, awards, appointments and milestones from AFRCAR ADVOCATES.",
+    emptyTitle: "No firm news published yet",
+    emptyBody:
+      "Updates about new hires, partner appointments, awards and firm milestones will appear here.",
+  },
+  {
+    key: "deals",
+    label: "Notable Deals",
+    icon: Handshake,
+    description: "Selected mandates, transactions and advisory work across our practice areas.",
+    emptyTitle: "No deals listed yet",
+    emptyBody:
+      "Representative transactions, financings and advisory engagements will be featured in this space.",
+  },
+  {
+    key: "sector",
+    label: "Legal Sector News",
+    icon: Scale,
+    description: "Curated regulatory and legal developments shaping practice in Tanzania.",
+    emptyTitle: "No sector updates yet",
+    emptyBody:
+      "Commentary on new legislation, case law and regulatory changes in Tanzania will be posted here.",
+  },
+];
+
+const NewsDealsSection = () => {
+  const [active, setActive] = useState<CategoryKey>("news");
+
+  return (
+    <section
+      id="news-deals"
+      aria-labelledby="news-deals-heading"
+      className="py-20 bg-background"
+    >
+      <div className="container">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-12"
+        >
+          <p className="text-gold uppercase tracking-[0.3em] text-xs mb-3">Newsroom</p>
+          <h2
+            id="news-deals-heading"
+            className="text-4xl md:text-5xl font-serif text-primary mb-4"
+          >
+            News &amp; Deals
+          </h2>
+          <div className="w-16 h-px bg-gold mx-auto mb-6" />
+          <p className="text-foreground/80 leading-relaxed">
+            Stay informed on the firm&apos;s latest work, market-moving transactions and the
+            legal developments shaping business in Tanzania.
+          </p>
+        </motion.div>
+
+        <Tabs
+          value={active}
+          onValueChange={(v) => setActive(v as CategoryKey)}
+          className="max-w-4xl mx-auto"
+        >
+          <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto bg-muted/40 p-1 rounded-lg gap-1">
+            {categories.map((c) => {
+              const Icon = c.icon;
+              return (
+                <TabsTrigger
+                  key={c.key}
+                  value={c.key}
+                  className="flex items-center justify-center gap-2 py-3 text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                  {c.label}
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+
+          {categories.map((c) => (
+            <TabsContent key={c.key} value={c.key} className="mt-8 focus-visible:outline-none">
+              <motion.div
+                key={c.key}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="border border-border bg-card rounded-lg p-10 md:p-14 text-center"
+              >
+                <p className="text-xs uppercase tracking-[0.25em] text-gold mb-3">{c.label}</p>
+                <p className="text-foreground/70 max-w-xl mx-auto mb-10 text-sm leading-relaxed">
+                  {c.description}
+                </p>
+                <div className="flex flex-col items-center">
+                  <div
+                    className="w-14 h-14 rounded-full bg-muted flex items-center justify-center mb-4"
+                    aria-hidden="true"
+                  >
+                    <Inbox className="w-6 h-6 text-foreground/60" />
+                  </div>
+                  <h3 className="text-xl font-serif text-primary mb-2">{c.emptyTitle}</h3>
+                  <p className="text-foreground/70 max-w-md text-sm leading-relaxed">
+                    {c.emptyBody}
+                  </p>
+                </div>
+              </motion.div>
+            </TabsContent>
+          ))}
+        </Tabs>
+      </div>
+    </section>
+  );
+};
+
+export default NewsDealsSection;
