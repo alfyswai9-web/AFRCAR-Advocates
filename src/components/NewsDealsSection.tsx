@@ -45,6 +45,33 @@ const categories: Category[] = [
     emptyTitle: "No deals listed yet",
     emptyBody:
       "Representative transactions, financings and advisory engagements will be featured in this space.",
+    items: [
+      {
+        date: "2024",
+        title: "Advised a leading East African cement manufacturer on the $42M acquisition of a Tanzanian limestone mining concession and processing assets",
+        source: "M&A — Mining & Natural Resources",
+      },
+      {
+        date: "2023",
+        title: "Represented a multinational telecom operator in regulatory negotiations and 5G spectrum licensing with the Tanzania Communications Regulatory Authority",
+        source: "Regulatory — Telecommunications",
+      },
+      {
+        date: "2023",
+        title: "Acted as Tanzanian counsel to an international development finance institution on a $28M senior debt facility to a renewable-energy independent power producer",
+        source: "Finance — Energy & Infrastructure",
+      },
+      {
+        date: "2022",
+        title: "Secured a favorable High Court judgment in a complex land-use dispute between a Dar es Salaam property developer and a state utility over compensation and rights of way",
+        source: "Litigation — Land & Property",
+      },
+      {
+        date: "2022",
+        title: "Advised a European hospitality group on land acquisition, lease structuring and joint-venture agreements for a luxury resort development in the Zanzibar archipelago",
+        source: "Corporate — Real Estate & Hospitality",
+      },
+    ],
   },
   {
     key: "sector",
