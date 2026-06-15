@@ -11,6 +11,7 @@ import AppointmentForm from "@/components/AppointmentForm";
 import ResourcesSection from "@/components/ResourcesSection";
 import LegalInsightsSection from "@/components/LegalInsightsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import NewsDealsSection from "@/components/NewsDealsSection";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
@@ -29,6 +30,7 @@ const Index = () => (
     <ResourcesSection />
       <LegalInsightsSection />
     <TestimonialsSection />
+    <NewsDealsSection />
     <FaqSection />
     <ContactSection />
     <AppointmentForm />
