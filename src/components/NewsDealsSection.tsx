@@ -18,6 +18,7 @@ type Category = {
   description: string;
   emptyTitle: string;
   emptyBody: string;
+  items?: NewsItem[];
 };
 
 const categories: Category[] = [
