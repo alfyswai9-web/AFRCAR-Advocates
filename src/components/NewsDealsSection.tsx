@@ -228,7 +228,7 @@ const NewsDealsSection = () => {
                     {c.items.map((item, idx) => (
                       <li
                         key={idx}
-                        className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 border-b border-border pb-6 last:border-0 last:pb-0"
+                        className={`flex flex-col gap-1 sm:gap-4 border-b border-border pb-6 last:border-0 last:pb-0 ${item.outcome ? "" : "sm:flex-row sm:items-center"}`}
                       >
                         <span className="text-xs font-medium text-gold uppercase tracking-wider w-16 shrink-0">
                           {item.date}
@@ -237,7 +237,12 @@ const NewsDealsSection = () => {
                           <p className="text-primary font-serif text-base md:text-lg leading-snug">
                             {item.title}
                           </p>
-                          <p className="text-foreground/60 text-xs mt-1">{item.source}</p>
+                          {item.outcome ? (
+                            <p className="text-foreground/80 text-sm mt-2 leading-relaxed">
+                              {item.outcome}
+                            </p>
+                          ) : null}
+                          <p className="text-foreground/60 text-xs mt-2">{item.source}</p>
                         </div>
                       </li>
                     ))}
