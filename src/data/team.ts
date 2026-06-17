@@ -48,7 +48,7 @@ export const team: TeamMember[] = [
     role: "Partner",
     image: carolineImg,
     specialties: ["Family Law", "Employment Law", "Criminal Defence"],
-    bio: "Caroline is a distinguished advocate specialising in family law, employment disputes, and criminal defence.",
+    bio: "Caroline is a distinguished advocate specialising in family law, employment disputes, criminal defence, and local content in the oil and gas sector.",
     fullBio: [
       "Caroline Winfrid Ngailo is a partner at AFRCAR Advocates, where she leads the firm's family law, employment, and criminal defence practice areas. Her passion for justice and unwavering dedication to her clients have earned her a reputation as one of the most diligent advocates in her field.",
       "Caroline has successfully represented clients in high-stakes family disputes, complex employment litigation, and serious criminal proceedings before the High Court and subordinate courts of Tanzania. She is known for her empathetic yet tenacious approach, ensuring that every client receives personalised and effective legal representation.",
