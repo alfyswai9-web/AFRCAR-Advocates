@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Newspaper, Handshake, Scale, Inbox } from "lucide-react";
+import { Newspaper, Handshake, Scale, BookOpen, Inbox } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
-type CategoryKey = "news" | "deals" | "sector";
+type CategoryKey = "news" | "deals" | "sector" | "case-studies";
 
 type NewsItem = {
   date: string;
   title: string;
   source: string;
+  outcome?: string;
 };
 
 type Category = {
