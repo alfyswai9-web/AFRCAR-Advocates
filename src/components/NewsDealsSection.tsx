@@ -194,7 +194,7 @@ const NewsDealsSection = () => {
           onValueChange={(v) => setActive(v as CategoryKey)}
           className="max-w-4xl mx-auto"
         >
-          <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto bg-muted/40 p-1 rounded-lg gap-1">
+          <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 h-auto bg-muted/40 p-1 rounded-lg gap-1">
             {categories.map((c) => {
               const Icon = c.icon;
               return (
