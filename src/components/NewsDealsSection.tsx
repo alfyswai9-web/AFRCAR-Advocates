@@ -110,6 +110,52 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    key: "case-studies",
+    label: "Case Studies",
+    icon: BookOpen,
+    description: "Outcome-focused summaries of selected matters and transactions handled by the firm.",
+    emptyTitle: "No case studies published yet",
+    emptyBody:
+      "Detailed outcomes and results from notable engagements will be shared in this section.",
+    items: [
+      {
+        date: "2024",
+        title: "$42M mining concession acquisition — East African cement manufacturer",
+        source: "M&A — Mining & Natural Resources",
+        outcome:
+          "Closed the transaction within regulatory timelines, secured all ministerial approvals and local-content clearances, and enabled the client to integrate the quarry assets into its regional supply chain without operational disruption.",
+      },
+      {
+        date: "2023",
+        title: "5G spectrum licensing — multinational telecom operator",
+        source: "Regulatory — Telecommunications",
+        outcome:
+          "Negotiated favourable licence terms and roll-out conditions with the Tanzania Communications Regulatory Authority, allowing the client to launch next-generation services while preserving existing spectrum rights.",
+      },
+      {
+        date: "2023",
+        title: "$28M renewable-energy project financing — development finance institution",
+        source: "Finance — Energy & Infrastructure",
+        outcome:
+          "Documented a senior debt facility enforceable under Tanzanian law, satisfied lender security requirements and enabled financial close so the IPP could begin construction on schedule.",
+      },
+      {
+        date: "2022",
+        title: "High Court land-use dispute — Dar es Salaam property developer",
+        source: "Litigation — Land & Property",
+        outcome:
+          "Obtained a favourable judgment on compensation and rights of way, protecting the developer's title and allowing the mixed-use project to proceed to construction.",
+      },
+      {
+        date: "2022",
+        title: "Luxury Zanzibar resort development — European hospitality group",
+        source: "Corporate — Real Estate & Hospitality",
+        outcome:
+          "Structured the land acquisition, long-term lease and joint venture to secure investor control, comply with Zanzibar land tenure rules and attract subsequent project financing.",
+      },
+    ],
+  },
 ];
 
 const NewsDealsSection = () => {
