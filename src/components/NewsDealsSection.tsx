@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Newspaper, Handshake, Scale, Inbox } from "lucide-react";
+import { Newspaper, Handshake, Scale, BookOpen, Inbox } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
-type CategoryKey = "news" | "deals" | "sector";
+type CategoryKey = "news" | "deals" | "sector" | "case-studies";
 
 type NewsItem = {
   date: string;
   title: string;
   source: string;
+  outcome?: string;
 };
 
 type Category = {
@@ -109,6 +110,52 @@ const categories: Category[] = [
       },
     ],
   },
+  {
+    key: "case-studies",
+    label: "Case Studies",
+    icon: BookOpen,
+    description: "Outcome-focused summaries of selected matters and transactions handled by the firm.",
+    emptyTitle: "No case studies published yet",
+    emptyBody:
+      "Detailed outcomes and results from notable engagements will be shared in this section.",
+    items: [
+      {
+        date: "2024",
+        title: "$42M mining concession acquisition — East African cement manufacturer",
+        source: "M&A — Mining & Natural Resources",
+        outcome:
+          "Closed the transaction within regulatory timelines, secured all ministerial approvals and local-content clearances, and enabled the client to integrate the quarry assets into its regional supply chain without operational disruption.",
+      },
+      {
+        date: "2023",
+        title: "5G spectrum licensing — multinational telecom operator",
+        source: "Regulatory — Telecommunications",
+        outcome:
+          "Negotiated favourable licence terms and roll-out conditions with the Tanzania Communications Regulatory Authority, allowing the client to launch next-generation services while preserving existing spectrum rights.",
+      },
+      {
+        date: "2023",
+        title: "$28M renewable-energy project financing — development finance institution",
+        source: "Finance — Energy & Infrastructure",
+        outcome:
+          "Documented a senior debt facility enforceable under Tanzanian law, satisfied lender security requirements and enabled financial close so the IPP could begin construction on schedule.",
+      },
+      {
+        date: "2022",
+        title: "High Court land-use dispute — Dar es Salaam property developer",
+        source: "Litigation — Land & Property",
+        outcome:
+          "Obtained a favourable judgment on compensation and rights of way, protecting the developer's title and allowing the mixed-use project to proceed to construction.",
+      },
+      {
+        date: "2022",
+        title: "Luxury Zanzibar resort development — European hospitality group",
+        source: "Corporate — Real Estate & Hospitality",
+        outcome:
+          "Structured the land acquisition, long-term lease and joint venture to secure investor control, comply with Zanzibar land tenure rules and attract subsequent project financing.",
+      },
+    ],
+  },
 ];
 
 const NewsDealsSection = () => {
@@ -147,7 +194,7 @@ const NewsDealsSection = () => {
           onValueChange={(v) => setActive(v as CategoryKey)}
           className="max-w-4xl mx-auto"
         >
-          <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto bg-muted/40 p-1 rounded-lg gap-1">
+          <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 h-auto bg-muted/40 p-1 rounded-lg gap-1">
             {categories.map((c) => {
               const Icon = c.icon;
               return (
@@ -181,7 +228,7 @@ const NewsDealsSection = () => {
                     {c.items.map((item, idx) => (
                       <li
                         key={idx}
-                        className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 border-b border-border pb-6 last:border-0 last:pb-0"
+                        className={`flex flex-col gap-1 sm:gap-4 border-b border-border pb-6 last:border-0 last:pb-0 ${item.outcome ? "" : "sm:flex-row sm:items-center"}`}
                       >
                         <span className="text-xs font-medium text-gold uppercase tracking-wider w-16 shrink-0">
                           {item.date}
@@ -190,7 +237,12 @@ const NewsDealsSection = () => {
                           <p className="text-primary font-serif text-base md:text-lg leading-snug">
                             {item.title}
                           </p>
-                          <p className="text-foreground/60 text-xs mt-1">{item.source}</p>
+                          {item.outcome ? (
+                            <p className="text-foreground/80 text-sm mt-2 leading-relaxed">
+                              {item.outcome}
+                            </p>
+                          ) : null}
+                          <p className="text-foreground/60 text-xs mt-2">{item.source}</p>
                         </div>
                       </li>
                     ))}
