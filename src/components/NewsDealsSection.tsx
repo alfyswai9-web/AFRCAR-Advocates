@@ -81,6 +81,33 @@ const categories: Category[] = [
     emptyTitle: "No sector updates yet",
     emptyBody:
       "Commentary on new legislation, case law and regulatory changes in Tanzania will be posted here.",
+    items: [
+      {
+        date: "2024",
+        title: "Tanzania enacts revised Mining Regulations strengthening local content and beneficiation requirements",
+        source: "New Legislation — Mining & Natural Resources",
+      },
+      {
+        date: "2024",
+        title: "Court of Appeal clarifies standard for piercing the corporate veil in shareholder liability disputes",
+        source: "Case Law — Commercial Litigation",
+      },
+      {
+        date: "2023",
+        title: "Capital Markets and Securities Authority issues updated disclosure rules for listed entities and IPOs",
+        source: "Regulatory Change — Capital Markets",
+      },
+      {
+        date: "2023",
+        title: "New Data Protection Regulation guidance published on cross-border transfers and data controller registration",
+        source: "Regulatory Change — Data Privacy",
+      },
+      {
+        date: "2022",
+        title: "High Court ruling reaffirms statutory timelines for land compensation and due process in compulsory acquisitions",
+        source: "Case Law — Land & Property",
+      },
+    ],
   },
 ];
 
