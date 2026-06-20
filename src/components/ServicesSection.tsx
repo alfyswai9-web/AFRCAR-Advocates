@@ -25,6 +25,18 @@ import regulatorySrcset from "@/assets/practice-regulatory.jpg?w=400;800;1024&fo
 import regulatoryFallback from "@/assets/practice-regulatory.jpg?w=800";
 import regulatoryPlaceholder from "@/assets/practice-regulatory.jpg?w=24&format=webp&blur=8&as=dataurl";
 
+import energySrcset from "@/assets/practice-energy.jpg?w=400;800;1024&format=webp&as=srcset";
+import energyFallback from "@/assets/practice-energy.jpg?w=800";
+import energyPlaceholder from "@/assets/practice-energy.jpg?w=24&format=webp&blur=8&as=dataurl";
+
+import litigationSrcset from "@/assets/practice-litigation.jpg?w=400;800;1024&format=webp&as=srcset";
+import litigationFallback from "@/assets/practice-litigation.jpg?w=800";
+import litigationPlaceholder from "@/assets/practice-litigation.jpg?w=24&format=webp&blur=8&as=dataurl";
+
+import ipSrcset from "@/assets/practice-ip.jpg?w=400;800;1024&format=webp&as=srcset";
+import ipFallback from "@/assets/practice-ip.jpg?w=800";
+import ipPlaceholder from "@/assets/practice-ip.jpg?w=24&format=webp&blur=8&as=dataurl";
+
 import { useState } from "react";
 
 const sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw";
@@ -77,6 +89,30 @@ const practices = [
     title: "Regulatory & Compliance",
     alt: "Compliance officer reviewing regulatory documents on a computer screen in a corporate setting.",
     desc: "Sector licensing, AML/CFT, data protection, and compliance programmes across regulated industries.",
+  },
+  {
+    webpSrcset: energySrcset,
+    fallback: energyFallback,
+    placeholder: energyPlaceholder,
+    title: "Energy & Natural Resources",
+    alt: "Industrial mining and energy infrastructure in Tanzania, representing energy and natural resources legal services.",
+    desc: "Mining licences, PSAs, power purchase agreements, local content compliance, and renewable energy projects.",
+  },
+  {
+    webpSrcset: litigationSrcset,
+    fallback: litigationFallback,
+    placeholder: litigationPlaceholder,
+    title: "Civil Litigation",
+    alt: "Interior of a Tanzanian courtroom, symbolising civil litigation and dispute resolution services.",
+    desc: "Commercial disputes, debt recovery, land litigation, and representation before the High Court and subordinate courts.",
+  },
+  {
+    webpSrcset: ipSrcset,
+    fallback: ipFallback,
+    placeholder: ipPlaceholder,
+    title: "Intellectual Property",
+    alt: "Legal documents and technology on a desk, representing intellectual property legal services.",
+    desc: "Trademark registration with BRELA, copyright protection, anti-counterfeit enforcement, and IP licensing.",
   },
 ];
 
