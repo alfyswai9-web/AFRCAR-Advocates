@@ -150,6 +150,25 @@ const practices: Practice[] = [
 const ALL_INDUSTRIES = Array.from(new Set(practices.flatMap((p) => p.industries))).sort();
 const ALL_SERVICE_TYPES = Array.from(new Set(practices.flatMap((p) => p.serviceTypes))).sort();
 
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const highlight = (text: string, q: string) => {
+  if (!q) return text;
+  const parts = text.split(new RegExp(`(${escapeRegExp(q)})`, "ig"));
+  return parts.map((part, i) =>
+    part.toLowerCase() === q.toLowerCase() ? (
+      <mark key={i} className="bg-gold/40 text-primary-foreground rounded px-0.5">
+        {part}
+      </mark>
+    ) : (
+      <span key={i}>{part}</span>
+    ),
+  );
+};
+
+const tagMatches = (tag: string, q: string, activeFilter: string) =>
+  activeFilter === tag || (!!q && tag.toLowerCase().includes(q.toLowerCase()));
+
 const PracticeImage = ({ p }: { p: (typeof practices)[number] }) => {
   const [loaded, setLoaded] = useState(false);
   return (
@@ -283,19 +302,39 @@ const ServicesSection = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent pointer-events-none" />
             </div>
             <div className="p-6">
-              <h3 id={`practice-title-${i}`} className="font-serif text-xl font-semibold mb-2">{p.title}</h3>
-              <p className="font-sans text-sm text-primary-foreground/75 leading-relaxed">{p.desc}</p>
+              <h3 id={`practice-title-${i}`} className="font-serif text-xl font-semibold mb-2">{highlight(p.title, q)}</h3>
+              <p className="font-sans text-sm text-primary-foreground/75 leading-relaxed">{highlight(p.desc, q)}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
-                {p.industries.map((tag) => (
-                  <span key={tag} className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">
-                    {tag}
-                  </span>
-                ))}
-                {p.serviceTypes.map((tag) => (
-                  <span key={tag} className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-foreground/10 text-primary-foreground/80 border border-primary-foreground/20">
-                    {tag}
-                  </span>
-                ))}
+                {p.industries.map((tag) => {
+                  const active = tagMatches(tag, q, industry);
+                  return (
+                    <span
+                      key={tag}
+                      className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border transition-colors ${
+                        active
+                          ? "bg-gold text-primary border-gold ring-1 ring-gold/60"
+                          : "bg-gold/15 text-gold border-gold/30"
+                      }`}
+                    >
+                      {highlight(tag, q)}
+                    </span>
+                  );
+                })}
+                {p.serviceTypes.map((tag) => {
+                  const active = tagMatches(tag, q, serviceType);
+                  return (
+                    <span
+                      key={tag}
+                      className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border transition-colors ${
+                        active
+                          ? "bg-primary-foreground text-primary border-primary-foreground ring-1 ring-primary-foreground/60"
+                          : "bg-primary-foreground/10 text-primary-foreground/80 border-primary-foreground/20"
+                      }`}
+                    >
+                      {highlight(tag, q)}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           </motion.article>
