@@ -38,10 +38,23 @@ import ipFallback from "@/assets/practice-ip.jpg?w=800";
 import ipPlaceholder from "@/assets/practice-ip.jpg?w=24&format=webp&blur=8&as=dataurl";
 
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
 
 const sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw";
 
-const practices = [
+type Practice = {
+  webpSrcset: string;
+  fallback: string;
+  placeholder: string;
+  title: string;
+  alt: string;
+  desc: string;
+  industries: string[];
+  serviceTypes: string[];
+};
+
+const practices: Practice[] = [
   {
     webpSrcset: realEstateSrcset,
     fallback: realEstateFallback,
@@ -49,6 +62,8 @@ const practices = [
     title: "Real Estate",
     alt: "Modern commercial buildings in Dar es Salaam at sunset, representing real estate legal services.",
     desc: "Land acquisition, conveyancing, derivative titles, leasing, and property dispute resolution across Tanzania.",
+    industries: ["Real Estate & Hospitality", "Construction"],
+    serviceTypes: ["Transactional", "Litigation"],
   },
   {
     webpSrcset: adrSrcset,
@@ -57,6 +72,8 @@ const practices = [
     title: "Alternative Dispute Resolution",
     alt: "Two lawyers shaking hands in a professional office, symbolising successful mediation and dispute resolution.",
     desc: "Mediation, negotiation, and arbitration before TIArb, NCC, and ad-hoc tribunals — resolving disputes efficiently.",
+    industries: ["Cross-Sector"],
+    serviceTypes: ["Dispute Resolution"],
   },
   {
     webpSrcset: corporateSrcset,
@@ -65,6 +82,8 @@ const practices = [
     title: "Corporate & Commercial",
     alt: "Executives reviewing contracts around a boardroom table, illustrating corporate legal counsel.",
     desc: "Company formation, M&A, shareholder agreements, joint ventures, and day-to-day commercial counsel.",
+    industries: ["Cross-Sector", "Financial Services"],
+    serviceTypes: ["Transactional", "Advisory"],
   },
   {
     webpSrcset: bankingSrcset,
@@ -73,6 +92,8 @@ const practices = [
     title: "Banking & Finance",
     alt: "Facade of a modern bank building with glass windows, representing banking and finance legal services.",
     desc: "Lending transactions, security documentation, debt recovery, and BoT regulatory advisory.",
+    industries: ["Financial Services"],
+    serviceTypes: ["Transactional", "Regulatory"],
   },
   {
     webpSrcset: employmentSrcset,
@@ -81,6 +102,8 @@ const practices = [
     title: "Employment & Immigration",
     alt: "HR manager and legal advisor discussing employment contracts in a bright modern office.",
     desc: "Workplace disputes, employment contracts, work permits, residence permits, and expatriate mobility.",
+    industries: ["Cross-Sector"],
+    serviceTypes: ["Advisory", "Litigation"],
   },
   {
     webpSrcset: regulatorySrcset,
@@ -89,6 +112,8 @@ const practices = [
     title: "Regulatory & Compliance",
     alt: "Compliance officer reviewing regulatory documents on a computer screen in a corporate setting.",
     desc: "Sector licensing, AML/CFT, data protection, and compliance programmes across regulated industries.",
+    industries: ["Financial Services", "Technology", "Cross-Sector"],
+    serviceTypes: ["Regulatory", "Advisory"],
   },
   {
     webpSrcset: energySrcset,
@@ -97,6 +122,8 @@ const practices = [
     title: "Energy & Natural Resources",
     alt: "Industrial mining and energy infrastructure in Tanzania, representing energy and natural resources legal services.",
     desc: "Mining licences, PSAs, power purchase agreements, local content compliance, and renewable energy projects.",
+    industries: ["Energy & Natural Resources"],
+    serviceTypes: ["Transactional", "Regulatory"],
   },
   {
     webpSrcset: litigationSrcset,
@@ -105,6 +132,8 @@ const practices = [
     title: "Civil Litigation",
     alt: "Interior of a Tanzanian courtroom, symbolising civil litigation and dispute resolution services.",
     desc: "Commercial disputes, debt recovery, land litigation, and representation before the High Court and subordinate courts.",
+    industries: ["Cross-Sector"],
+    serviceTypes: ["Litigation", "Dispute Resolution"],
   },
   {
     webpSrcset: ipSrcset,
@@ -113,8 +142,13 @@ const practices = [
     title: "Intellectual Property",
     alt: "Legal documents and technology on a desk, representing intellectual property legal services.",
     desc: "Trademark registration with BRELA, copyright protection, anti-counterfeit enforcement, and IP licensing.",
+    industries: ["Technology", "Consumer Goods & Retail"],
+    serviceTypes: ["Transactional", "Regulatory"],
   },
 ];
+
+const ALL_INDUSTRIES = Array.from(new Set(practices.flatMap((p) => p.industries))).sort();
+const ALL_SERVICE_TYPES = Array.from(new Set(practices.flatMap((p) => p.serviceTypes))).sort();
 
 const PracticeImage = ({ p }: { p: (typeof practices)[number] }) => {
   const [loaded, setLoaded] = useState(false);
@@ -142,8 +176,26 @@ const PracticeImage = ({ p }: { p: (typeof practices)[number] }) => {
   );
 };
 
-const ServicesSection = () => (
-  <section id="services" className="py-24 bg-primary text-primary-foreground">
+const ServicesSection = () => {
+  const [query, setQuery] = useState("");
+  const [industry, setIndustry] = useState<string>("All");
+  const [serviceType, setServiceType] = useState<string>("All");
+
+  const q = query.trim().toLowerCase();
+  const filtered = practices.filter((p) => {
+    const matchesQuery =
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q) ||
+      p.industries.some((i) => i.toLowerCase().includes(q)) ||
+      p.serviceTypes.some((s) => s.toLowerCase().includes(q));
+    const matchesIndustry = industry === "All" || p.industries.includes(industry);
+    const matchesService = serviceType === "All" || p.serviceTypes.includes(serviceType);
+    return matchesQuery && matchesIndustry && matchesService;
+  });
+
+  return (
+    <section id="services" className="py-24 bg-primary text-primary-foreground">
     <div className="container">
       <div className="text-center mb-16">
         <span className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-gold">Practice Areas</span>
@@ -151,8 +203,72 @@ const ServicesSection = () => (
         <div className="w-12 h-0.5 bg-gold mx-auto mt-4" />
       </div>
 
+      <div className="mb-10 grid gap-4 md:grid-cols-[1fr_auto_auto] md:items-end max-w-5xl mx-auto">
+        <label className="block">
+          <span className="sr-only">Search practice areas</span>
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary-foreground/60" aria-hidden />
+            <Input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search practice areas, services, or keywords..."
+              className="pl-9 bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/50 focus-visible:ring-gold"
+              aria-label="Search practice areas"
+            />
+          </div>
+        </label>
+        <label className="block">
+          <span className="sr-only">Filter by industry</span>
+          <select
+            value={industry}
+            onChange={(e) => setIndustry(e.target.value)}
+            aria-label="Filter by industry"
+            className="h-10 w-full md:w-56 rounded-md border border-primary-foreground/20 bg-primary-foreground/10 px-3 text-sm text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <option value="All" className="text-primary">All industries</option>
+            {ALL_INDUSTRIES.map((i) => (
+              <option key={i} value={i} className="text-primary">{i}</option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="sr-only">Filter by service type</span>
+          <select
+            value={serviceType}
+            onChange={(e) => setServiceType(e.target.value)}
+            aria-label="Filter by service type"
+            className="h-10 w-full md:w-52 rounded-md border border-primary-foreground/20 bg-primary-foreground/10 px-3 text-sm text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <option value="All" className="text-primary">All service types</option>
+            {ALL_SERVICE_TYPES.map((s) => (
+              <option key={s} value={s} className="text-primary">{s}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="mb-6 text-center text-sm text-primary-foreground/70" aria-live="polite">
+        Showing {filtered.length} of {practices.length} practice areas
+        {(query || industry !== "All" || serviceType !== "All") && (
+          <button
+            type="button"
+            onClick={() => { setQuery(""); setIndustry("All"); setServiceType("All"); }}
+            className="ml-3 underline text-gold hover:text-gold/80"
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="text-center py-16 border border-dashed border-primary-foreground/20 rounded-lg">
+          <p className="font-serif text-xl mb-2">No practice areas match your filters</p>
+          <p className="text-sm text-primary-foreground/70">Try a different keyword or clear the filters.</p>
+        </div>
+      ) : (
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {practices.map((p, i) => (
+        {filtered.map((p, i) => (
           <motion.article
             key={p.title}
             aria-labelledby={`practice-title-${i}`}
@@ -169,12 +285,26 @@ const ServicesSection = () => (
             <div className="p-6">
               <h3 id={`practice-title-${i}`} className="font-serif text-xl font-semibold mb-2">{p.title}</h3>
               <p className="font-sans text-sm text-primary-foreground/75 leading-relaxed">{p.desc}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {p.industries.map((tag) => (
+                  <span key={tag} className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">
+                    {tag}
+                  </span>
+                ))}
+                {p.serviceTypes.map((tag) => (
+                  <span key={tag} className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary-foreground/10 text-primary-foreground/80 border border-primary-foreground/20">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.article>
         ))}
       </div>
+      )}
     </div>
   </section>
-);
+  );
+};
 
 export default ServicesSection;
