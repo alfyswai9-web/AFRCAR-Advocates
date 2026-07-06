@@ -150,6 +150,25 @@ const practices: Practice[] = [
 const ALL_INDUSTRIES = Array.from(new Set(practices.flatMap((p) => p.industries))).sort();
 const ALL_SERVICE_TYPES = Array.from(new Set(practices.flatMap((p) => p.serviceTypes))).sort();
 
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const highlight = (text: string, q: string) => {
+  if (!q) return text;
+  const parts = text.split(new RegExp(`(${escapeRegExp(q)})`, "ig"));
+  return parts.map((part, i) =>
+    part.toLowerCase() === q.toLowerCase() ? (
+      <mark key={i} className="bg-gold/40 text-primary-foreground rounded px-0.5">
+        {part}
+      </mark>
+    ) : (
+      <span key={i}>{part}</span>
+    ),
+  );
+};
+
+const tagMatches = (tag: string, q: string, activeFilter: string) =>
+  activeFilter === tag || (!!q && tag.toLowerCase().includes(q.toLowerCase()));
+
 const PracticeImage = ({ p }: { p: (typeof practices)[number] }) => {
   const [loaded, setLoaded] = useState(false);
   return (
