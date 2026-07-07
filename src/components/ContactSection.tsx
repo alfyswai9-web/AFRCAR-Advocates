@@ -12,8 +12,8 @@ const ContactSection = () => (
 
       <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
         {[
-          { icon: Phone, label: "Call Us", value: "+255 718 412 855", href: "tel:+255718412855" },
-          { icon: Mail, label: "Email Us", value: "Alfredswai@yahoo.com", href: "mailto:Alfredswai@yahoo.com", lowercase: true },
+          { icon: Phone, label: "Call Us", value: "+255 625 807 831", href: "tel:+255625807831" },
+          { icon: Mail, label: "Email Us", value: "info@Afrcaradvocates.com", href: "mailto:info@Afrcaradvocates.com", lowercase: true },
           { icon: MapPin, label: "Visit Us", value: "Dar Es Salaam, Tanzania", href: undefined },
           { icon: Clock, label: "Working Hours", value: "Mon – Fri: 8:00 AM – 5:00 PM", href: undefined },
         ].map((c) => (

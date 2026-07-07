@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "How do I schedule a consultation?",
-    a: "You can schedule a free initial consultation by calling us at 0718 412 855, emailing Alfredswai@yahoo.com, or filling out the contact form on our website. We typically respond within 24 hours.",
+    a: "You can schedule a free initial consultation by calling us at 0625 807 831, emailing info@Afrcaradvocates.com, or filling out the contact form on our website. We typically respond within 24 hours.",
   },
   {
     q: "What should I bring to my first meeting with a lawyer?",
