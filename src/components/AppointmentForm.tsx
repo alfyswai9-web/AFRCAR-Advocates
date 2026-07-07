@@ -72,7 +72,7 @@ const AppointmentForm = () => {
       newErrors.email = "Please enter a valid email address.";
     }
     if (phone.trim() && !validatePhone(phone)) {
-      newErrors.phone = "Enter a valid Tanzanian number (e.g. 0718 412 855).";
+      newErrors.phone = "Enter a valid Tanzanian number (e.g. 0625 807 831).";
     }
     if (!sector) newErrors.sector = "Please select a sector.";
     if (!date) newErrors.date = "Please pick a date.";
@@ -180,7 +180,7 @@ const AppointmentForm = () => {
               <Input
                 id="appt-phone"
                 type="tel"
-                placeholder="0718 412 855"
+                placeholder="0625 807 831"
                 value={phone}
                 onChange={(e) => {
                   setPhone(formatPhone(e.target.value));

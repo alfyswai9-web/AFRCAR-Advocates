@@ -20,11 +20,11 @@ const Navbar = () => {
       <div className="bg-primary text-primary-foreground text-sm py-2">
         <div className="container flex justify-between items-center">
           <div className="flex items-center gap-6">
-            <a href="tel:0718412855" className="flex items-center gap-1.5 hover:text-gold transition-colors">
-              <Phone size={14} /> 0718 412 855
+            <a href="tel:0625807831" className="flex items-center gap-1.5 hover:text-gold transition-colors">
+              <Phone size={14} /> 0625 807 831
             </a>
-            <a href="mailto:Alfredswai@yahoo.com" className="hidden sm:flex items-center gap-1.5 hover:text-gold transition-colors">
-              <Mail size={14} /> Alfredswai@yahoo.com
+            <a href="mailto:info@Afrcaradvocates.com" className="hidden sm:flex items-center gap-1.5 hover:text-gold transition-colors">
+              <Mail size={14} /> info@Afrcaradvocates.com
             </a>
           </div>
           <span className="hidden md:block">Dar Es Salaam, Tanzania</span>

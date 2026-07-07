@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 
 // AFRCAR ADVOCATES — Tanzanian phone number in international format (no leading 0)
-const PHONE = "255718412855";
+const PHONE = "255625807831";
 const MESSAGE = "Hello AFRCAR Advocates, I'd like to make an enquiry.";
 
 const WhatsAppButton = () => {
