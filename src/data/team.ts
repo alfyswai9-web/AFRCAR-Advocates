@@ -39,8 +39,8 @@ export const team: TeamMember[] = [
       "Member, Tanganyika Law Society (TLS)",
     ],
     languages: ["English", "Swahili"],
-    email: "Alfredswai@yahoo.com",
-    phone: "0718 412 855",
+    email: "alfredswai@yahoo.com",
+    phone: "0718412855",
   },
   {
     name: "Caroline Winfrid Ngailo",
