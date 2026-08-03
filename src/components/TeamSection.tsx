@@ -132,16 +132,16 @@ const TeamSection = () => {
               <div className="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-border">
                 <a
                   href={`tel:${member.phone.replace(/\s/g, "")}`}
-                  aria-label={`Call ${member.name} at ${member.phone}`}
-                  title={member.phone}
+                  aria-label={`Call ${member.name} on ${member.phone}`}
+                  title={`Call ${member.name} on ${member.phone}`}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-gold text-primary font-sans text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <Phone size={16} aria-hidden="true" /> Call
                 </a>
                 <a
                   href={`mailto:${member.email}`}
-                  aria-label={`Email ${member.name} at ${member.email}`}
-                  title={member.email}
+                  aria-label={`Send an email to ${member.name} at ${member.email}`}
+                  title={`Send an email to ${member.name} at ${member.email}`}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-gold/60 text-primary font-sans text-sm font-semibold hover:bg-gold/10 hover:border-gold active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <Mail size={16} aria-hidden="true" /> Email
@@ -152,8 +152,8 @@ const TeamSection = () => {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Chat with ${member.name} on WhatsApp`}
-                  title={`Chat with ${member.name} on WhatsApp`}
+                  aria-label={`Start a WhatsApp chat with ${member.name}`}
+                  title={`Start a WhatsApp chat with ${member.name}`}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-primary font-sans text-sm font-semibold active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   style={{ backgroundColor: "#25D366", borderColor: "#25D366" }}
                 >
