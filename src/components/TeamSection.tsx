@@ -1,8 +1,15 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Mail, Phone, Briefcase, ArrowRight } from "lucide-react";
+import { Mail, Phone, Briefcase, ArrowRight, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { team } from "@/data/team";
+
+const whatsappNumber = (phone: string) => {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("0")) return `255${digits.slice(1)}`;
+  if (digits.startsWith("255")) return digits;
+  return digits;
+};
 
 const TeamSection = () => {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -122,7 +129,7 @@ const TeamSection = () => {
                 ))}
               </div>
 
-              <div className="grid grid-cols-2 gap-3 mt-5 pt-5 border-t border-border">
+              <div className="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-border">
                 <a
                   href={`tel:${member.phone.replace(/\s/g, "")}`}
                   aria-label={`Call ${member.name} at ${member.phone}`}
@@ -138,6 +145,19 @@ const TeamSection = () => {
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-gold/60 text-primary font-sans text-sm font-semibold hover:bg-gold/10 hover:border-gold active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <Mail size={16} aria-hidden="true" /> Email
+                </a>
+                <a
+                  href={`https://wa.me/${whatsappNumber(member.phone)}?text=${encodeURIComponent(
+                    `Hello ${member.name}, I'd like to make an enquiry.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Chat with ${member.name} on WhatsApp`}
+                  title={`Chat with ${member.name} on WhatsApp`}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-primary font-sans text-sm font-semibold active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  style={{ backgroundColor: "#25D366", borderColor: "#25D366" }}
+                >
+                  <MessageCircle size={16} aria-hidden="true" /> WhatsApp
                 </a>
               </div>
 
