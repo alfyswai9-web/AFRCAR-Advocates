@@ -37,6 +37,22 @@ import ipSrcset from "@/assets/practice-ip.jpg?w=400;800;1024&format=webp&as=src
 import ipFallback from "@/assets/practice-ip.jpg?w=800";
 import ipPlaceholder from "@/assets/practice-ip.jpg?w=24&format=webp&blur=8&as=dataurl";
 
+import taxSrcset from "@/assets/practice-tax.jpg?w=400;800;1024&format=webp&as=srcset";
+import taxFallback from "@/assets/practice-tax.jpg?w=800";
+import taxPlaceholder from "@/assets/practice-tax.jpg?w=24&format=webp&blur=8&as=dataurl";
+
+import familySrcset from "@/assets/practice-family.jpg?w=400;800;1024&format=webp&as=srcset";
+import familyFallback from "@/assets/practice-family.jpg?w=800";
+import familyPlaceholder from "@/assets/practice-family.jpg?w=24&format=webp&blur=8&as=dataurl";
+
+import environmentSrcset from "@/assets/practice-environment.jpg?w=400;800;1024&format=webp&as=srcset";
+import environmentFallback from "@/assets/practice-environment.jpg?w=800";
+import environmentPlaceholder from "@/assets/practice-environment.jpg?w=24&format=webp&blur=8&as=dataurl";
+
+import telecomSrcset from "@/assets/practice-telecom.jpg?w=400;800;1024&format=webp&as=srcset";
+import telecomFallback from "@/assets/practice-telecom.jpg?w=800";
+import telecomPlaceholder from "@/assets/practice-telecom.jpg?w=24&format=webp&blur=8&as=dataurl";
+
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
