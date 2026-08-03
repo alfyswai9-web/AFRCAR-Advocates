@@ -37,6 +37,22 @@ import ipSrcset from "@/assets/practice-ip.jpg?w=400;800;1024&format=webp&as=src
 import ipFallback from "@/assets/practice-ip.jpg?w=800";
 import ipPlaceholder from "@/assets/practice-ip.jpg?w=24&format=webp&blur=8&as=dataurl";
 
+import taxSrcset from "@/assets/practice-tax.jpg?w=400;800;1024&format=webp&as=srcset";
+import taxFallback from "@/assets/practice-tax.jpg?w=800";
+import taxPlaceholder from "@/assets/practice-tax.jpg?w=24&format=webp&blur=8&as=dataurl";
+
+import familySrcset from "@/assets/practice-family.jpg?w=400;800;1024&format=webp&as=srcset";
+import familyFallback from "@/assets/practice-family.jpg?w=800";
+import familyPlaceholder from "@/assets/practice-family.jpg?w=24&format=webp&blur=8&as=dataurl";
+
+import environmentSrcset from "@/assets/practice-environment.jpg?w=400;800;1024&format=webp&as=srcset";
+import environmentFallback from "@/assets/practice-environment.jpg?w=800";
+import environmentPlaceholder from "@/assets/practice-environment.jpg?w=24&format=webp&blur=8&as=dataurl";
+
+import telecomSrcset from "@/assets/practice-telecom.jpg?w=400;800;1024&format=webp&as=srcset";
+import telecomFallback from "@/assets/practice-telecom.jpg?w=800";
+import telecomPlaceholder from "@/assets/practice-telecom.jpg?w=24&format=webp&blur=8&as=dataurl";
+
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
@@ -144,6 +160,46 @@ const practices: Practice[] = [
     desc: "Trademark registration with BRELA, copyright protection, anti-counterfeit enforcement, and IP licensing.",
     industries: ["Technology", "Consumer Goods & Retail"],
     serviceTypes: ["Transactional", "Regulatory"],
+  },
+  {
+    webpSrcset: taxSrcset,
+    fallback: taxFallback,
+    placeholder: taxPlaceholder,
+    title: "Tax Law",
+    alt: "A tax professional reviewing financial documents and a calculator in a modern law office.",
+    desc: "Tax planning, TRA dispute resolution, tax compliance advisory, and transfer pricing for businesses and individuals.",
+    industries: ["Financial Services", "Cross-Sector"],
+    serviceTypes: ["Advisory", "Dispute Resolution"],
+  },
+  {
+    webpSrcset: familySrcset,
+    fallback: familyFallback,
+    placeholder: familyPlaceholder,
+    title: "Family Law",
+    alt: "A family lawyer meeting with a client in a bright, professional law office.",
+    desc: "Marriage and divorce, child custody and maintenance, estate planning, and succession matters under Tanzanian law.",
+    industries: ["Individuals"],
+    serviceTypes: ["Advisory", "Litigation"],
+  },
+  {
+    webpSrcset: environmentSrcset,
+    fallback: environmentFallback,
+    placeholder: environmentPlaceholder,
+    title: "Environmental Law",
+    alt: "Renewable energy landscape with solar panels and wind turbines, representing environmental legal services.",
+    desc: "Environmental impact assessments, licensing and compliance, climate finance, and dispute resolution for green projects.",
+    industries: ["Energy & Natural Resources", "Construction"],
+    serviceTypes: ["Regulatory", "Advisory"],
+  },
+  {
+    webpSrcset: telecomSrcset,
+    fallback: telecomFallback,
+    placeholder: telecomPlaceholder,
+    title: "Telecommunications & Technology",
+    alt: "Telecommunications tower and modern technology devices in a corporate office setting.",
+    desc: "TCRA licensing, fintech regulation, data protection, telecom infrastructure agreements, and technology transactions.",
+    industries: ["Technology", "Financial Services"],
+    serviceTypes: ["Regulatory", "Transactional"],
   },
 ];
 
