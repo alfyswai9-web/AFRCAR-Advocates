@@ -1,8 +1,15 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Mail, Phone, Briefcase, ArrowRight } from "lucide-react";
+import { Mail, Phone, Briefcase, ArrowRight, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { team } from "@/data/team";
+
+const whatsappNumber = (phone: string) => {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("0")) return `255${digits.slice(1)}`;
+  if (digits.startsWith("255")) return digits;
+  return digits;
+};
 
 const TeamSection = () => {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
