@@ -362,33 +362,41 @@ const ServicesSection = () => {
               <p className="font-sans text-sm text-primary-foreground/75 leading-relaxed">{highlight(p.desc, q)}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {p.industries.map((tag) => {
-                  const active = tagMatches(tag, q, industry);
+                  const active = industry === tag;
                   return (
-                    <span
+                    <button
                       key={tag}
-                      className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border transition-colors ${
-                        active
+                      type="button"
+                      onClick={() => setIndustry(active ? "All" : tag)}
+                      aria-pressed={active}
+                      aria-label={`Filter by industry: ${tag}`}
+                      className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border transition-colors cursor-pointer hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
+                        active || tagMatches(tag, q, industry)
                           ? "bg-gold text-primary border-gold ring-1 ring-gold/60"
                           : "bg-gold/15 text-gold border-gold/30"
                       }`}
                     >
                       {highlight(tag, q)}
-                    </span>
+                    </button>
                   );
                 })}
                 {p.serviceTypes.map((tag) => {
-                  const active = tagMatches(tag, q, serviceType);
+                  const active = serviceType === tag;
                   return (
-                    <span
+                    <button
                       key={tag}
-                      className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border transition-colors ${
-                        active
+                      type="button"
+                      onClick={() => setServiceType(active ? "All" : tag)}
+                      aria-pressed={active}
+                      aria-label={`Filter by service type: ${tag}`}
+                      className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border transition-colors cursor-pointer hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
+                        active || tagMatches(tag, q, serviceType)
                           ? "bg-primary-foreground text-primary border-primary-foreground ring-1 ring-primary-foreground/60"
                           : "bg-primary-foreground/10 text-primary-foreground/80 border-primary-foreground/20"
                       }`}
                     >
                       {highlight(tag, q)}
-                    </span>
+                    </button>
                   );
                 })}
               </div>
