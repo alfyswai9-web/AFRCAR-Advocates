@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Quote, Star, Send, X } from "lucide-react";
+import { Quote, Star, Send, X, MapPin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
@@ -18,6 +18,7 @@ const testimonials = [
   {
     name: "Grace Mwakasege",
     role: "Business Owner",
+    city: "Dar es Salaam",
     category: "Commercial Disputes",
     quote:
       "AFRCAR Advocates guided us through a complex commercial dispute with professionalism and deep expertise. Their strategic approach saved our company significant resources and led to a favorable outcome.",
@@ -26,6 +27,7 @@ const testimonials = [
   {
     name: "Joseph Kimaro",
     role: "Property Developer",
+    city: "Arusha",
     category: "Land & Property",
     quote:
       "I was facing a challenging land ownership dispute that had been ongoing for years. The team at AFRCAR resolved the matter efficiently and kept me informed at every stage. Truly outstanding service.",
@@ -34,6 +36,7 @@ const testimonials = [
   {
     name: "Amina Hassan",
     role: "HR Director, TanzaCorp Ltd",
+    city: "Mwanza",
     category: "Employment Law",
     quote:
       "Their employment law expertise is unmatched. AFRCAR helped us restructure our HR policies and handled several labor disputes with remarkable skill. I highly recommend their services.",
@@ -42,6 +45,7 @@ const testimonials = [
   {
     name: "David Mushi",
     role: "Family Client",
+    city: "Dodoma",
     category: "Family Law",
     quote:
       "During a very difficult family matter, the attorneys at AFRCAR were compassionate, understanding, and fiercely protective of my interests. They made a stressful process manageable.",
@@ -58,6 +62,7 @@ const TestimonialsSection = () => {
     name: "",
     email: "",
     role: "",
+    city: "",
     category: categories[1],
     rating: 5,
     story: "",
@@ -75,6 +80,7 @@ const TestimonialsSection = () => {
     const name = formData.name.trim();
     const email = formData.email.trim();
     const role = formData.role.trim();
+    const city = formData.city.trim();
     const story = formData.story.trim();
 
     if (!name || name.length < 2 || name.length > 100) {
@@ -85,6 +91,9 @@ const TestimonialsSection = () => {
     }
     if (!role || role.length < 2 || role.length > 100) {
       next.role = "Please enter your role or company (2–100 characters).";
+    }
+    if (city.length > 100) {
+      next.city = "City must be 100 characters or fewer.";
     }
     if (!story || story.length < 20 || story.length > 1000) {
       next.story = "Please share your story (20–1,000 characters).";
@@ -100,7 +109,7 @@ const TestimonialsSection = () => {
 
     const subject = encodeURIComponent(`Client testimonial from ${formData.name.trim()}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nRole/Company: ${formData.role.trim()}\nPractice Area: ${formData.category}\nRating: ${formData.rating} out of 5\n\nStory:\n${formData.story.trim()}`
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nRole/Company: ${formData.role.trim()}\nCity: ${formData.city.trim() || "Not provided"}\nPractice Area: ${formData.category}\nRating: ${formData.rating} out of 5\n\nStory:\n${formData.story.trim()}`
     );
 
     window.location.href = `mailto:${FIRM_EMAIL}?subject=${subject}&body=${body}`;
@@ -115,6 +124,7 @@ const TestimonialsSection = () => {
       name: "",
       email: "",
       role: "",
+      city: "",
       category: categories[1],
       rating: 5,
       story: "",
@@ -205,6 +215,12 @@ const TestimonialsSection = () => {
                       {t.name}
                     </p>
                     <p className="text-sm text-gold font-sans">{t.role}</p>
+                    {t.city && (
+                      <p className="flex items-center gap-1 text-xs text-primary-foreground/70 font-sans mt-1">
+                        <MapPin size={12} aria-hidden="true" />
+                        {t.city}
+                      </p>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
@@ -335,23 +351,44 @@ const TestimonialsSection = () => {
                       )}
                     </div>
 
-                    <div>
-                      <label htmlFor="testimonial-role" className="block text-sm font-medium mb-1.5">
-                        Role / Company
-                      </label>
-                      <Input
-                        id="testimonial-role"
-                        type="text"
-                        value={formData.role}
-                        onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                        placeholder="e.g. Managing Director, Acme Ltd"
-                        aria-invalid={!!errors.role}
-                        aria-describedby={errors.role ? "role-error" : undefined}
-                        className="bg-muted/50"
-                      />
-                      {errors.role && (
-                        <p id="role-error" className="text-red-500 text-xs mt-1.5">{errors.role}</p>
-                      )}
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="testimonial-role" className="block text-sm font-medium mb-1.5">
+                          Role / Company
+                        </label>
+                        <Input
+                          id="testimonial-role"
+                          type="text"
+                          value={formData.role}
+                          onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                          placeholder="e.g. Managing Director, Acme Ltd"
+                          aria-invalid={!!errors.role}
+                          aria-describedby={errors.role ? "role-error" : undefined}
+                          className="bg-muted/50"
+                        />
+                        {errors.role && (
+                          <p id="role-error" className="text-red-500 text-xs mt-1.5">{errors.role}</p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label htmlFor="testimonial-city" className="block text-sm font-medium mb-1.5">
+                          City <span className="text-muted-foreground font-normal">(optional)</span>
+                        </label>
+                        <Input
+                          id="testimonial-city"
+                          type="text"
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          placeholder="e.g. Dar es Salaam"
+                          aria-invalid={!!errors.city}
+                          aria-describedby={errors.city ? "city-error" : undefined}
+                          className="bg-muted/50"
+                        />
+                        {errors.city && (
+                          <p id="city-error" className="text-red-500 text-xs mt-1.5">{errors.city}</p>
+                        )}
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
