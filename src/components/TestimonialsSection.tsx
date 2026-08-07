@@ -182,7 +182,7 @@ const TestimonialsSection = () => {
 
     const subject = encodeURIComponent(`Client testimonial from ${formData.name.trim()}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nRole/Company: ${formData.role.trim()}\nCity: ${formData.city.trim() || "Not provided"}\nPractice Area: ${formData.category}\nRating: ${formData.rating} out of 5\n\nStory:\n${formData.story.trim()}`
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nRole/Company: ${formData.role.trim()}\nCity: ${formData.city.trim() || "Not provided"}\nPractice Area: ${formData.category}\nRating: ${formData.rating} out of 5\n\nConsent: I confirm I have permission to share this review and that the information is accurate.\n\nStory:\n${formData.story.trim()}`
     );
 
     window.location.href = `mailto:${FIRM_EMAIL}?subject=${subject}&body=${body}`;
