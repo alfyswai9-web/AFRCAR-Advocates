@@ -85,6 +85,7 @@ const TestimonialsSection = () => {
     category: categories[1],
     rating: 5,
     story: "",
+    consent: false,
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -142,6 +143,10 @@ const TestimonialsSection = () => {
       next.name = next.name ?? "Links are not allowed in this field.";
     }
 
+    if (!formData.consent) {
+      next.consent = "Please confirm you have permission to share this review.";
+    }
+
     if (Number(captchaInput.trim()) !== challenge.answer) {
       next.captcha = "Incorrect answer. Please try the sum again.";
     }
@@ -177,7 +182,7 @@ const TestimonialsSection = () => {
 
     const subject = encodeURIComponent(`Client testimonial from ${formData.name.trim()}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nRole/Company: ${formData.role.trim()}\nCity: ${formData.city.trim() || "Not provided"}\nPractice Area: ${formData.category}\nRating: ${formData.rating} out of 5\n\nStory:\n${formData.story.trim()}`
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nRole/Company: ${formData.role.trim()}\nCity: ${formData.city.trim() || "Not provided"}\nPractice Area: ${formData.category}\nRating: ${formData.rating} out of 5\n\nConsent: I confirm I have permission to share this review and that the information is accurate.\n\nStory:\n${formData.story.trim()}`
     );
 
     window.location.href = `mailto:${FIRM_EMAIL}?subject=${subject}&body=${body}`;
@@ -200,6 +205,7 @@ const TestimonialsSection = () => {
       category: categories[1],
       rating: 5,
       story: "",
+      consent: false,
     });
   };
 
@@ -556,6 +562,29 @@ const TestimonialsSection = () => {
                       {errors.captcha && (
                         <p id="captcha-error" role="alert" className="text-red-500 text-xs mt-1.5">{errors.captcha}</p>
                       )}
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <input
+                        id="testimonial-consent"
+                        type="checkbox"
+                        checked={formData.consent}
+                        onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                        aria-invalid={!!errors.consent}
+                        aria-describedby={errors.consent ? "consent-error" : "consent-description"}
+                        className="mt-1 h-4 w-4 shrink-0 rounded border border-input bg-muted/50 text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      />
+                      <div className="text-sm">
+                        <label htmlFor="testimonial-consent" className="font-medium">
+                          I confirm I have permission to share this review
+                        </label>
+                        <p id="consent-description" className="text-muted-foreground">
+                          I am the reviewer or have their permission, and the information I have provided is accurate.
+                        </p>
+                        {errors.consent && (
+                          <p id="consent-error" role="alert" className="text-red-500 text-xs mt-1.5">{errors.consent}</p>
+                        )}
+                      </div>
                     </div>
 
                     <button
