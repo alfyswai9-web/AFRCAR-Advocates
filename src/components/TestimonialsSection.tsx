@@ -540,7 +540,7 @@ const TestimonialsSection = () => {
                     <button
                       type="submit"
                       disabled={attempts >= 5}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gold text-primary font-sans font-semibold hover:brightness-110 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gold text-primary font-sans font-semibold hover:brightness-110 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none"
                     >
                       <Send size={18} aria-hidden="true" /> Submit Review
                     </button>
