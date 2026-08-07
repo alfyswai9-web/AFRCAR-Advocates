@@ -143,6 +143,10 @@ const TestimonialsSection = () => {
       next.name = next.name ?? "Links are not allowed in this field.";
     }
 
+    if (!formData.consent) {
+      next.consent = "Please confirm you have permission to share this review.";
+    }
+
     if (Number(captchaInput.trim()) !== challenge.answer) {
       next.captcha = "Incorrect answer. Please try the sum again.";
     }
