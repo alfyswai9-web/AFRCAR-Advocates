@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Quote, Star, Send, X, MapPin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -55,6 +55,25 @@ const testimonials = [
 
 const FIRM_EMAIL = "info@Afrcaradvocates.com";
 
+const DISPOSABLE_DOMAINS = [
+  "mailinator.com",
+  "guerrillamail.com",
+  "10minutemail.com",
+  "tempmail.com",
+  "yopmail.com",
+  "trashmail.com",
+  "sharklasers.com",
+];
+
+const LINK_PATTERN = /(https?:\/\/|www\.|<a\s|\[url)/i;
+const MIN_SECONDS_BEFORE_SUBMIT = 5;
+
+const makeChallenge = () => {
+  const a = Math.floor(Math.random() * 8) + 2;
+  const b = Math.floor(Math.random() * 8) + 2;
+  return { a, b, answer: a + b };
+};
+
 const TestimonialsSection = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [showForm, setShowForm] = useState(false);
@@ -69,6 +88,19 @@ const TestimonialsSection = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [captchaInput, setCaptchaInput] = useState("");
+  const [challenge, setChallenge] = useState(makeChallenge);
+  const [attempts, setAttempts] = useState(0);
+  const openedAtRef = useRef<number>(Date.now());
+
+  useEffect(() => {
+    if (showForm) {
+      openedAtRef.current = Date.now();
+      setChallenge(makeChallenge());
+      setCaptchaInput("");
+    }
+  }, [showForm]);
 
   const filtered =
     activeCategory === "All"
@@ -88,6 +120,8 @@ const TestimonialsSection = () => {
     }
     if (!email || email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       next.email = "Please enter a valid email address.";
+    } else if (DISPOSABLE_DOMAINS.includes(email.split("@")[1]?.toLowerCase() ?? "")) {
+      next.email = "Please use a permanent email address.";
     }
     if (!role || role.length < 2 || role.length > 100) {
       next.role = "Please enter your role or company (2–100 characters).";
@@ -97,6 +131,23 @@ const TestimonialsSection = () => {
     }
     if (!story || story.length < 20 || story.length > 1000) {
       next.story = "Please share your story (20–1,000 characters).";
+    } else if (LINK_PATTERN.test(story)) {
+      next.story = "Links and HTML are not allowed in your story.";
+    } else if (new Set(story.toLowerCase().replace(/[^a-z]/g, "")).size < 6) {
+      next.story = "Please write a genuine description of your experience.";
+    } else if (/(.)\1{5,}/.test(story)) {
+      next.story = "Please remove repeated characters from your story.";
+    }
+    if (LINK_PATTERN.test(name) || LINK_PATTERN.test(role)) {
+      next.name = next.name ?? "Links are not allowed in this field.";
+    }
+
+    if (Number(captchaInput.trim()) !== challenge.answer) {
+      next.captcha = "Incorrect answer. Please try the sum again.";
+    }
+
+    if ((Date.now() - openedAtRef.current) / 1000 < MIN_SECONDS_BEFORE_SUBMIT) {
+      next.captcha = "Please take a moment to review your submission before sending.";
     }
 
     setErrors(next);
@@ -105,7 +156,24 @@ const TestimonialsSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+
+    // Honeypot: only bots fill this hidden field.
+    if (honeypot.trim() !== "") {
+      setSubmitted(true);
+      return;
+    }
+
+    if (attempts >= 5) {
+      setErrors({ captcha: "Too many attempts. Please close the form and try again later." });
+      return;
+    }
+
+    if (!validate()) {
+      setAttempts((a) => a + 1);
+      setChallenge(makeChallenge());
+      setCaptchaInput("");
+      return;
+    }
 
     const subject = encodeURIComponent(`Client testimonial from ${formData.name.trim()}`);
     const body = encodeURIComponent(
@@ -120,6 +188,10 @@ const TestimonialsSection = () => {
     setShowForm(false);
     setSubmitted(false);
     setErrors({});
+    setHoneypot("");
+    setCaptchaInput("");
+    setAttempts(0);
+    setChallenge(makeChallenge());
     setFormData({
       name: "",
       email: "",
@@ -313,6 +385,20 @@ const TestimonialsSection = () => {
                   </p>
 
                   <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                    {/* Honeypot field — hidden from humans */}
+                    <div className="absolute left-[-9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+                      <label htmlFor="testimonial-website">Website</label>
+                      <input
+                        id="testimonial-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
+
                     <div>
                       <label htmlFor="testimonial-name" className="block text-sm font-medium mb-1.5">
                         Full Name
@@ -451,9 +537,31 @@ const TestimonialsSection = () => {
                       </div>
                     </div>
 
+                    <div>
+                      <label htmlFor="testimonial-captcha" className="block text-sm font-medium mb-1.5">
+                        Spam check: what is {challenge.a} + {challenge.b}?
+                      </label>
+                      <Input
+                        id="testimonial-captcha"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        value={captchaInput}
+                        onChange={(e) => setCaptchaInput(e.target.value)}
+                        placeholder="Enter the answer"
+                        aria-invalid={!!errors.captcha}
+                        aria-describedby={errors.captcha ? "captcha-error" : undefined}
+                        className="bg-muted/50"
+                      />
+                      {errors.captcha && (
+                        <p id="captcha-error" role="alert" className="text-red-500 text-xs mt-1.5">{errors.captcha}</p>
+                      )}
+                    </div>
+
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gold text-primary font-sans font-semibold hover:brightness-110 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                      disabled={attempts >= 5}
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gold text-primary font-sans font-semibold hover:brightness-110 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none"
                     >
                       <Send size={18} aria-hidden="true" /> Submit Review
                     </button>
