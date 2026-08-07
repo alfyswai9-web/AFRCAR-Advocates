@@ -564,6 +564,29 @@ const TestimonialsSection = () => {
                       )}
                     </div>
 
+                    <div className="flex items-start gap-3">
+                      <input
+                        id="testimonial-consent"
+                        type="checkbox"
+                        checked={formData.consent}
+                        onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                        aria-invalid={!!errors.consent}
+                        aria-describedby={errors.consent ? "consent-error" : "consent-description"}
+                        className="mt-1 h-4 w-4 shrink-0 rounded border border-input bg-muted/50 text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      />
+                      <div className="text-sm">
+                        <label htmlFor="testimonial-consent" className="font-medium">
+                          I confirm I have permission to share this review
+                        </label>
+                        <p id="consent-description" className="text-muted-foreground">
+                          I am the reviewer or have their permission, and the information I have provided is accurate.
+                        </p>
+                        {errors.consent && (
+                          <p id="consent-error" role="alert" className="text-red-500 text-xs mt-1.5">{errors.consent}</p>
+                        )}
+                      </div>
+                    </div>
+
                     <button
                       type="submit"
                       disabled={attempts >= 5}
