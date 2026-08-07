@@ -537,11 +537,30 @@ const TestimonialsSection = () => {
                       </div>
                     </div>
 
+                    <div>
+                      <label htmlFor="testimonial-captcha" className="block text-sm font-medium mb-1.5">
+                        Spam check: what is {challenge.a} + {challenge.b}?
+                      </label>
+                      <Input
+                        id="testimonial-captcha"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        value={captchaInput}
+                        onChange={(e) => setCaptchaInput(e.target.value)}
+                        placeholder="Enter the answer"
+                        aria-invalid={!!errors.captcha}
+                        aria-describedby={errors.captcha ? "captcha-error" : undefined}
+                        className="bg-muted/50"
+                      />
+                      {errors.captcha && (
+                        <p id="captcha-error" role="alert" className="text-red-500 text-xs mt-1.5">{errors.captcha}</p>
+                      )}
+                    </div>
+
                     <button
                       type="submit"
                       disabled={attempts >= 5}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gold text-primary font-sans font-semibold hover:brightness-110 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none"
-                    >
                       className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gold text-primary font-sans font-semibold hover:brightness-110 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none"
                     >
                       <Send size={18} aria-hidden="true" /> Submit Review
