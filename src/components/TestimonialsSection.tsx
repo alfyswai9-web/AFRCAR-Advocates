@@ -85,6 +85,7 @@ const TestimonialsSection = () => {
     category: categories[1],
     rating: 5,
     story: "",
+    consent: false,
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
