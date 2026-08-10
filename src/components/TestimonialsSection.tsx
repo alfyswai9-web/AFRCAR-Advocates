@@ -403,9 +403,17 @@ const TestimonialsSection = () => {
         </AnimatePresence>
 
         {filtered.length === 0 && (
-          <p className="text-center text-primary-foreground/70 mt-8">
-            No testimonials in this category yet.
-          </p>
+          <div className="text-center py-12 border border-dashed border-primary-foreground/20 rounded-lg max-w-2xl mx-auto">
+            <p className="font-serif text-xl mb-2">No testimonials match your filters</p>
+            <p className="text-sm text-primary-foreground/70 mb-4">Try a different practice area or search term.</p>
+            <button
+              type="button"
+              onClick={() => { setSearchQuery(""); setActiveCategory("All"); }}
+              className="underline text-gold hover:text-gold/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded"
+            >
+              Clear filters
+            </button>
+          </div>
         )}
 
         {/* Submit your story CTA */}
