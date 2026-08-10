@@ -581,6 +581,9 @@ const TestimonialsSection = () => {
                         <p id="consent-description" className="text-muted-foreground">
                           I am the reviewer or have their permission, and the information I have provided is accurate.
                         </p>
+                        <p className="text-xs text-muted-foreground mt-1.5">
+                          Privacy notice: your review may be displayed on our website and marketing materials. We will not share your email address or sell your personal data to third parties.
+                        </p>
                         {errors.consent && (
                           <p id="consent-error" role="alert" className="text-red-500 text-xs mt-1.5">{errors.consent}</p>
                         )}
