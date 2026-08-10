@@ -289,27 +289,62 @@ const TestimonialsSection = () => {
           <div className="w-16 h-1 bg-gold mx-auto mt-4 rounded-full" />
         </motion.div>
 
-        {/* Category filters */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12" role="tablist" aria-label="Filter testimonials by practice area">
-          {categories.map((cat) => {
-            const active = activeCategory === cat;
-            return (
+        {/* Search + practice-area filters */}
+        <div className="max-w-4xl mx-auto mb-8">
+          <div className="relative mb-6">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary-foreground/60" aria-hidden="true" />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search testimonials by name, role, city, or keyword..."
+              aria-label="Search testimonials"
+              className="pl-10 bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/50 focus-visible:ring-gold"
+            />
+          </div>
+
+          <div className="flex items-center gap-2 mb-3">
+            <Filter size={16} className="text-gold" aria-hidden="true" />
+            <span className="text-sm font-sans font-medium text-primary-foreground/80">Filter by practice area</span>
+          </div>
+
+          <div className="flex overflow-x-auto pb-2 gap-2 no-scrollbar" role="tablist" aria-label="Filter testimonials by practice area">
+            {categories.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`shrink-0 px-4 py-2 rounded-full text-sm font-sans font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
+                    active
+                      ? "bg-gold text-primary"
+                      : "bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 mt-4 text-sm text-primary-foreground/70" aria-live="polite">
+            <span>
+              Showing {filtered.length} of {testimonials.length} testimonial{testimonials.length === 1 ? "" : "s"}
+              {activeCategory !== "All" && <span className="ml-1">in <span className="text-gold">{activeCategory}</span></span>}
+            </span>
+            {(searchQuery || activeCategory !== "All") && (
               <button
-                key={cat}
                 type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-sans font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
-                  active
-                    ? "bg-gold text-primary"
-                    : "bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20"
-                }`}
+                onClick={() => { setSearchQuery(""); setActiveCategory("All"); }}
+                className="underline text-gold hover:text-gold/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded"
               >
-                {cat}
+                Clear filters
               </button>
-            );
-          })}
+            )}
+          </div>
         </div>
 
         <AnimatePresence mode="wait">
