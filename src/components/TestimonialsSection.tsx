@@ -1,17 +1,24 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Quote, Star, Send, X, MapPin } from "lucide-react";
+import { Quote, Star, Send, X, MapPin, Search, Filter } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 const categories = [
   "All",
-  "Commercial Disputes",
-  "Land & Property",
-  "Employment Law",
-  "Family Law",
+  "Real Estate",
+  "Alternative Dispute Resolution",
   "Corporate & Commercial",
+  "Banking & Finance",
+  "Employment & Immigration",
+  "Regulatory & Compliance",
+  "Energy & Natural Resources",
+  "Civil Litigation",
+  "Intellectual Property",
   "Tax Law",
+  "Family Law",
+  "Environmental Law",
+  "Telecommunications & Technology",
 ];
 
 const testimonials = [
@@ -19,7 +26,7 @@ const testimonials = [
     name: "Grace Mwakasege",
     role: "Business Owner",
     city: "Dar es Salaam",
-    category: "Commercial Disputes",
+    category: "Civil Litigation",
     quote:
       "AFRCAR Advocates guided us through a complex commercial dispute with professionalism and deep expertise. Their strategic approach saved our company significant resources and led to a favorable outcome.",
     stars: 5,
@@ -28,7 +35,7 @@ const testimonials = [
     name: "Joseph Kimaro",
     role: "Property Developer",
     city: "Arusha",
-    category: "Land & Property",
+    category: "Real Estate",
     quote:
       "I was facing a challenging land ownership dispute that had been ongoing for years. The team at AFRCAR resolved the matter efficiently and kept me informed at every stage. Truly outstanding service.",
     stars: 5,
@@ -37,7 +44,7 @@ const testimonials = [
     name: "Amina Hassan",
     role: "HR Director, TanzaCorp Ltd",
     city: "Mwanza",
-    category: "Employment Law",
+    category: "Employment & Immigration",
     quote:
       "Their employment law expertise is unmatched. AFRCAR helped us restructure our HR policies and handled several labor disputes with remarkable skill. I highly recommend their services.",
     stars: 5,
@@ -49,6 +56,51 @@ const testimonials = [
     category: "Family Law",
     quote:
       "During a very difficult family matter, the attorneys at AFRCAR were compassionate, understanding, and fiercely protective of my interests. They made a stressful process manageable.",
+    stars: 5,
+  },
+  {
+    name: "Esther Mrosso",
+    role: "Founder, Jenga Holdings",
+    city: "Dar es Salaam",
+    category: "Corporate & Commercial",
+    quote:
+      "From company registration to shareholder agreements, AFRCAR made every step of our corporate restructuring clear and compliant. Their commercial acumen is exceptional.",
+    stars: 5,
+  },
+  {
+    name: "Robert Kibona",
+    role: "CFO, Mara Microfinance",
+    city: "Mwanza",
+    category: "Banking & Finance",
+    quote:
+      "AFRCAR structured our secured lending documentation with precision and ensured BoT regulatory requirements were fully met. A trusted partner for financial transactions.",
+    stars: 5,
+  },
+  {
+    name: "Halima Said",
+    role: "Creative Director",
+    city: "Zanzibar",
+    category: "Intellectual Property",
+    quote:
+      "They registered our trademarks with BRELA and swiftly acted against counterfeiters. I finally feel our brand is protected in Tanzania.",
+    stars: 5,
+  },
+  {
+    name: "Patrick Lugendo",
+    role: "Managing Partner, Lugendo & Co",
+    city: "Dar es Salaam",
+    category: "Tax Law",
+    quote:
+      "AFRCAR represented us in a complex TRA dispute and delivered a settlement that far exceeded our expectations. Their tax knowledge is outstanding.",
+    stars: 5,
+  },
+  {
+    name: "Dr. Irene Masanja",
+    role: "Project Director, Solar Tanzania",
+    city: "Dodoma",
+    category: "Energy & Natural Resources",
+    quote:
+      "Their guidance on licensing and local content compliance was invaluable for our renewable energy project. Professional, thorough, and always available.",
     stars: 5,
   },
 ];
@@ -76,6 +128,7 @@ const makeChallenge = () => {
 
 const TestimonialsSection = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -103,10 +156,18 @@ const TestimonialsSection = () => {
     }
   }, [showForm]);
 
-  const filtered =
-    activeCategory === "All"
-      ? testimonials
-      : testimonials.filter((t) => t.category === activeCategory);
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = testimonials.filter((t) => {
+    const matchesCategory = activeCategory === "All" || t.category === activeCategory;
+    const matchesSearch =
+      !q ||
+      t.name.toLowerCase().includes(q) ||
+      t.role.toLowerCase().includes(q) ||
+      t.city.toLowerCase().includes(q) ||
+      t.category.toLowerCase().includes(q) ||
+      t.quote.toLowerCase().includes(q);
+    return matchesCategory && matchesSearch;
+  });
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -228,32 +289,67 @@ const TestimonialsSection = () => {
           <div className="w-16 h-1 bg-gold mx-auto mt-4 rounded-full" />
         </motion.div>
 
-        {/* Category filters */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12" role="tablist" aria-label="Filter testimonials by practice area">
-          {categories.map((cat) => {
-            const active = activeCategory === cat;
-            return (
+        {/* Search + practice-area filters */}
+        <div className="max-w-4xl mx-auto mb-8">
+          <div className="relative mb-6">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary-foreground/60" aria-hidden="true" />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search testimonials by name, role, city, or keyword..."
+              aria-label="Search testimonials"
+              className="pl-10 bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/50 focus-visible:ring-gold"
+            />
+          </div>
+
+          <div className="flex items-center gap-2 mb-3">
+            <Filter size={16} className="text-gold" aria-hidden="true" />
+            <span className="text-sm font-sans font-medium text-primary-foreground/80">Filter by practice area</span>
+          </div>
+
+          <div className="flex overflow-x-auto pb-2 gap-2 no-scrollbar" role="tablist" aria-label="Filter testimonials by practice area">
+            {categories.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`shrink-0 px-4 py-2 rounded-full text-sm font-sans font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
+                    active
+                      ? "bg-gold text-primary"
+                      : "bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 mt-4 text-sm text-primary-foreground/70" aria-live="polite">
+            <span>
+              Showing {filtered.length} of {testimonials.length} testimonial{testimonials.length === 1 ? "" : "s"}
+              {activeCategory !== "All" && <span className="ml-1">in <span className="text-gold">{activeCategory}</span></span>}
+            </span>
+            {(searchQuery || activeCategory !== "All") && (
               <button
-                key={cat}
                 type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-sans font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
-                  active
-                    ? "bg-gold text-primary"
-                    : "bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20"
-                }`}
+                onClick={() => { setSearchQuery(""); setActiveCategory("All"); }}
+                className="underline text-gold hover:text-gold/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded"
               >
-                {cat}
+                Clear filters
               </button>
-            );
-          })}
+            )}
+          </div>
         </div>
 
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeCategory}
+            key={`${activeCategory}-${searchQuery}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -307,9 +403,17 @@ const TestimonialsSection = () => {
         </AnimatePresence>
 
         {filtered.length === 0 && (
-          <p className="text-center text-primary-foreground/70 mt-8">
-            No testimonials in this category yet.
-          </p>
+          <div className="text-center py-12 border border-dashed border-primary-foreground/20 rounded-lg max-w-2xl mx-auto">
+            <p className="font-serif text-xl mb-2">No testimonials match your filters</p>
+            <p className="text-sm text-primary-foreground/70 mb-4">Try a different practice area or search term.</p>
+            <button
+              type="button"
+              onClick={() => { setSearchQuery(""); setActiveCategory("All"); }}
+              className="underline text-gold hover:text-gold/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded"
+            >
+              Clear filters
+            </button>
+          </div>
         )}
 
         {/* Submit your story CTA */}
