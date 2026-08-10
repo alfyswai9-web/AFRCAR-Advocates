@@ -128,6 +128,7 @@ const makeChallenge = () => {
 
 const TestimonialsSection = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -155,10 +156,18 @@ const TestimonialsSection = () => {
     }
   }, [showForm]);
 
-  const filtered =
-    activeCategory === "All"
-      ? testimonials
-      : testimonials.filter((t) => t.category === activeCategory);
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = testimonials.filter((t) => {
+    const matchesCategory = activeCategory === "All" || t.category === activeCategory;
+    const matchesSearch =
+      !q ||
+      t.name.toLowerCase().includes(q) ||
+      t.role.toLowerCase().includes(q) ||
+      t.city.toLowerCase().includes(q) ||
+      t.category.toLowerCase().includes(q) ||
+      t.quote.toLowerCase().includes(q);
+    return matchesCategory && matchesSearch;
+  });
 
   const validate = () => {
     const next: Record<string, string> = {};
