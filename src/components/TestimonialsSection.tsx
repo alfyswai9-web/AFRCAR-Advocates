@@ -1,109 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Quote, Star, Send, X, MapPin, Search, Filter } from "lucide-react";
+import { Quote, Star, Send, X, MapPin, Search, Filter, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-
-const categories = [
-  "All",
-  "Real Estate",
-  "Alternative Dispute Resolution",
-  "Corporate & Commercial",
-  "Banking & Finance",
-  "Employment & Immigration",
-  "Regulatory & Compliance",
-  "Energy & Natural Resources",
-  "Civil Litigation",
-  "Intellectual Property",
-  "Tax Law",
-  "Family Law",
-  "Environmental Law",
-  "Telecommunications & Technology",
-];
-
-const testimonials = [
-  {
-    name: "Grace Mwakasege",
-    role: "Business Owner",
-    city: "Dar es Salaam",
-    category: "Civil Litigation",
-    quote:
-      "AFRCAR Advocates guided us through a complex commercial dispute with professionalism and deep expertise. Their strategic approach saved our company significant resources and led to a favorable outcome.",
-    stars: 5,
-  },
-  {
-    name: "Joseph Kimaro",
-    role: "Property Developer",
-    city: "Arusha",
-    category: "Real Estate",
-    quote:
-      "I was facing a challenging land ownership dispute that had been ongoing for years. The team at AFRCAR resolved the matter efficiently and kept me informed at every stage. Truly outstanding service.",
-    stars: 5,
-  },
-  {
-    name: "Amina Hassan",
-    role: "HR Director, TanzaCorp Ltd",
-    city: "Mwanza",
-    category: "Employment & Immigration",
-    quote:
-      "Their employment law expertise is unmatched. AFRCAR helped us restructure our HR policies and handled several labor disputes with remarkable skill. I highly recommend their services.",
-    stars: 5,
-  },
-  {
-    name: "David Mushi",
-    role: "Family Client",
-    city: "Dodoma",
-    category: "Family Law",
-    quote:
-      "During a very difficult family matter, the attorneys at AFRCAR were compassionate, understanding, and fiercely protective of my interests. They made a stressful process manageable.",
-    stars: 5,
-  },
-  {
-    name: "Esther Mrosso",
-    role: "Founder, Jenga Holdings",
-    city: "Dar es Salaam",
-    category: "Corporate & Commercial",
-    quote:
-      "From company registration to shareholder agreements, AFRCAR made every step of our corporate restructuring clear and compliant. Their commercial acumen is exceptional.",
-    stars: 5,
-  },
-  {
-    name: "Robert Kibona",
-    role: "CFO, Mara Microfinance",
-    city: "Mwanza",
-    category: "Banking & Finance",
-    quote:
-      "AFRCAR structured our secured lending documentation with precision and ensured BoT regulatory requirements were fully met. A trusted partner for financial transactions.",
-    stars: 5,
-  },
-  {
-    name: "Halima Said",
-    role: "Creative Director",
-    city: "Zanzibar",
-    category: "Intellectual Property",
-    quote:
-      "They registered our trademarks with BRELA and swiftly acted against counterfeiters. I finally feel our brand is protected in Tanzania.",
-    stars: 5,
-  },
-  {
-    name: "Patrick Lugendo",
-    role: "Managing Partner, Lugendo & Co",
-    city: "Dar es Salaam",
-    category: "Tax Law",
-    quote:
-      "AFRCAR represented us in a complex TRA dispute and delivered a settlement that far exceeded our expectations. Their tax knowledge is outstanding.",
-    stars: 5,
-  },
-  {
-    name: "Dr. Irene Masanja",
-    role: "Project Director, Solar Tanzania",
-    city: "Dodoma",
-    category: "Energy & Natural Resources",
-    quote:
-      "Their guidance on licensing and local content compliance was invaluable for our renewable energy project. Professional, thorough, and always available.",
-    stars: 5,
-  },
-];
+import { categories, testimonials } from "@/data/testimonials";
 
 const FIRM_EMAIL = "info@Afrcaradvocates.com";
 
@@ -358,7 +259,7 @@ const TestimonialsSection = () => {
           >
             {filtered.map((t, i) => (
               <motion.div
-                key={t.name}
+                key={t.slug}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -395,6 +296,13 @@ const TestimonialsSection = () => {
                         {t.city}
                       </p>
                     )}
+                    <Link
+                      to={`/testimonials/${t.slug}`}
+                      className="mt-5 inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-gold hover:text-gold/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded"
+                      aria-label={`Read the full story from ${t.name}`}
+                    >
+                      Read full story <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
                   </CardContent>
                 </Card>
               </motion.div>

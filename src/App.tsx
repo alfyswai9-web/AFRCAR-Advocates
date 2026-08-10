@@ -7,6 +7,7 @@ import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import SectorPage from "./pages/SectorPage.tsx";
 import LawyerPage from "./pages/LawyerPage.tsx";
+import TestimonialPage from "./pages/TestimonialPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/sectors/:slug" element={<SectorPage />} />
           <Route path="/team/:slug" element={<LawyerPage />} />
+          <Route path="/testimonials/:slug" element={<TestimonialPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
