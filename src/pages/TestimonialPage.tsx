@@ -15,10 +15,14 @@ const TestimonialPage = () => {
   if (!testimonial) return <NotFound />;
 
   const t = testimonial;
-  const related = testimonials
-    .filter((o) => o.slug !== t.slug && o.category === t.category)
-    .concat(testimonials.filter((o) => o.slug !== t.slug && o.category !== t.category))
-    .slice(0, 3);
+  const sameCategory = testimonials.filter(
+    (o) => o.slug !== t.slug && o.category === t.category
+  );
+  const others = testimonials.filter(
+    (o) => o.slug !== t.slug && o.category !== t.category
+  );
+  const related = sameCategory.concat(others).slice(0, 3);
+  const relatedCount = sameCategory.length;
 
   const initials = t.name
     .replace(/^Dr\.\s*/, "")
