@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowRight, Quote, Star, MapPin, Briefcase, Calendar, CheckCircle2, ChevronRight, Home } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -31,8 +32,68 @@ const TestimonialPage = () => {
     .slice(0, 2)
     .join("");
 
+  const siteUrl = "https://afrcar-advocates.lovable.app";
+  const pageUrl = `${siteUrl}/testimonials/${t.slug}`;
+  const pageTitle = `${t.name} — ${t.category} Client Story | AFRCAR Advocates`.slice(0, 60);
+  const pageDescription = `${t.quote.replace(/\s+/g, " ").trim()}`.slice(0, 155);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Review",
+        "@id": `${pageUrl}#review`,
+        url: pageUrl,
+        name: `${t.category} client story — ${t.name}`,
+        reviewBody: t.fullStory.join(" "),
+        datePublished: t.matter.year,
+        author: {
+          "@type": "Person",
+          name: t.name,
+          jobTitle: t.role,
+          worksFor: { "@type": "Organization", name: t.author.organisation },
+          address: { "@type": "PostalAddress", addressLocality: t.city, addressCountry: "TZ" },
+        },
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: t.stars,
+          bestRating: 5,
+          worstRating: 1,
+        },
+        itemReviewed: {
+          "@type": "LegalService",
+          name: "AFRCAR Advocates",
+          url: siteUrl,
+          areaServed: "Tanzania",
+          serviceType: t.matter.service,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Testimonials", item: `${siteUrl}/#testimonials` },
+          { "@type": "ListItem", position: 3, name: t.name, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:site_name" content="AFRCAR Advocates" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
       <Navbar />
 
       <section className="bg-primary text-primary-foreground py-24">
