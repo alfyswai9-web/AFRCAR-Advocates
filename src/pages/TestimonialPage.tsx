@@ -15,10 +15,14 @@ const TestimonialPage = () => {
   if (!testimonial) return <NotFound />;
 
   const t = testimonial;
-  const related = testimonials
-    .filter((o) => o.slug !== t.slug && o.category === t.category)
-    .concat(testimonials.filter((o) => o.slug !== t.slug && o.category !== t.category))
-    .slice(0, 3);
+  const sameCategory = testimonials.filter(
+    (o) => o.slug !== t.slug && o.category === t.category
+  );
+  const others = testimonials.filter(
+    (o) => o.slug !== t.slug && o.category !== t.category
+  );
+  const related = sameCategory.concat(others).slice(0, 3);
+  const relatedCount = sameCategory.length;
 
   const initials = t.name
     .replace(/^Dr\.\s*/, "")
@@ -149,7 +153,14 @@ const TestimonialPage = () => {
 
         {/* Related */}
         <div className="container mt-16">
-          <h2 className="font-serif text-2xl font-bold mb-6">More client stories</h2>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-6">
+            <h2 className="font-serif text-2xl font-bold">Related stories</h2>
+            <span className="font-sans text-sm text-muted-foreground">
+              {relatedCount > 0
+                ? `More from ${t.category}`
+                : "Other client experiences"}
+            </span>
+          </div>
           <div className="grid md:grid-cols-3 gap-6">
             {related.map((o) => (
               <Link
