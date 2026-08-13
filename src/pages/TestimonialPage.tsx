@@ -153,7 +153,14 @@ const TestimonialPage = () => {
 
         {/* Related */}
         <div className="container mt-16">
-          <h2 className="font-serif text-2xl font-bold mb-6">More client stories</h2>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-6">
+            <h2 className="font-serif text-2xl font-bold">Related stories</h2>
+            <span className="font-sans text-sm text-muted-foreground">
+              {relatedCount > 0
+                ? `More from ${t.category}`
+                : "Other client experiences"}
+            </span>
+          </div>
           <div className="grid md:grid-cols-3 gap-6">
             {related.map((o) => (
               <Link
