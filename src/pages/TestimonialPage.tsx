@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Quote, Star, MapPin, Briefcase, Calendar, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Quote, Star, MapPin, Briefcase, Calendar, CheckCircle2, ChevronRight, Home } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
@@ -37,12 +37,35 @@ const TestimonialPage = () => {
 
       <section className="bg-primary text-primary-foreground py-24">
         <div className="container">
-          <Link
-            to="/#testimonials"
-            className="inline-flex items-center gap-2 font-sans text-sm text-primary-foreground/70 hover:text-gold transition-colors mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
-          >
-            <ArrowLeft size={16} aria-hidden="true" /> All testimonials
-          </Link>
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex flex-wrap items-center gap-1 font-sans text-sm text-primary-foreground/70">
+              <li>
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-1.5 hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1"
+                >
+                  <Home size={14} aria-hidden="true" /> Home
+                </Link>
+              </li>
+              <li aria-hidden="true" className="flex items-center">
+                <ChevronRight size={14} className="text-primary-foreground/40" />
+              </li>
+              <li>
+                <Link
+                  to="/#testimonials"
+                  className="hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1"
+                >
+                  Testimonials
+                </Link>
+              </li>
+              <li aria-hidden="true" className="flex items-center">
+                <ChevronRight size={14} className="text-primary-foreground/40" />
+              </li>
+              <li aria-current="page" className="text-gold truncate max-w-[16rem] sm:max-w-none">
+                {t.name}
+              </li>
+            </ol>
+          </nav>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
