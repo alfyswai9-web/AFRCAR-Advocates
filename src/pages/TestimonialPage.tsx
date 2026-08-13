@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Quote, Star, MapPin, Briefcase, Calendar, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Quote, Star, MapPin, Briefcase, Calendar, CheckCircle2, ChevronRight, Home } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
