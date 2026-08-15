@@ -3,7 +3,7 @@ import { writeFileSync } from "fs"
 import { resolve } from "path"
 import { testimonials } from "../src/data/testimonials"
 import { sectors } from "../src/data/sectors"
-import { teamMembers } from "../src/data/team"
+import { team } from "../src/data/team"
 
 const BASE_URL = "https://afrcar-advocates.lovable.app"
 
@@ -16,7 +16,7 @@ interface SitemapEntry {
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   ...sectors.map((s) => ({ path: `/sectors/${s.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
-  ...teamMembers.map((m) => ({ path: `/team/${m.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...team.map((m) => ({ path: `/team/${m.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...testimonials.map((t) => ({ path: `/testimonials/${t.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
 ]
 
