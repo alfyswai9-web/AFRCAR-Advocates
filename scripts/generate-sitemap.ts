@@ -1,9 +1,18 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
 import { writeFileSync } from "fs"
 import { resolve } from "path"
-import { testimonials } from "../src/data/testimonials"
-import { sectors } from "../src/data/sectors"
-import { team } from "../src/data/team"
+import { readFileSync } from "fs"
+
+// Slugs are read from the data source files so the sitemap stays in sync
+// automatically as testimonials, sectors, or team members change.
+function slugsFrom(file: string): string[] {
+  const src = readFileSync(resolve(file), "utf8")
+  return [...src.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1])
+}
+
+const testimonialSlugs = slugsFrom("src/data/testimonials.ts")
+const sectorSlugs = slugsFrom("src/data/sectors.ts")
+const teamSlugs = slugsFrom("src/data/team.ts")
 
 const BASE_URL = "https://afrcar-advocates.lovable.app"
 
@@ -15,9 +24,9 @@ interface SitemapEntry {
 
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
-  ...sectors.map((s) => ({ path: `/sectors/${s.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
-  ...team.map((m) => ({ path: `/team/${m.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
-  ...testimonials.map((t) => ({ path: `/testimonials/${t.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
+  ...sectorSlugs.map((slug) => ({ path: `/sectors/${slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...teamSlugs.map((slug) => ({ path: `/team/${slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...testimonialSlugs.map((slug) => ({ path: `/testimonials/${slug}`, changefreq: "monthly" as const, priority: "0.7" })),
 ]
 
 function generateSitemap(entries: SitemapEntry[]) {
