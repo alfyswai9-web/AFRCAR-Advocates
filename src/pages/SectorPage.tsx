@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CheckCircle2, Building2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -17,8 +18,73 @@ const SectorPage = () => {
   const Icon = sector.icon;
   const others = sectors.filter((s) => s.slug !== sector.slug).slice(0, 4);
 
+  const siteUrl = "https://afrcar-advocates.lovable.app";
+  const pageUrl = `${siteUrl}/sectors/${sector.slug}`;
+  const pageTitle = `${sector.title} Lawyers | AFRCAR Advocates`.slice(0, 60);
+  const pageDescription = sector.shortDesc.replace(/\s+/g, " ").trim().slice(0, 155);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": `${pageUrl}#service`,
+        name: sector.title,
+        description: sector.overview,
+        url: pageUrl,
+        slogan: sector.tagline,
+        areaServed: { "@type": "Country", name: "Tanzania" },
+        serviceType: sector.title,
+        provider: {
+          "@type": "LegalService",
+          name: "AFRCAR ADVOCATES",
+          url: siteUrl,
+          telephone: "+255625807831",
+          email: "info@Afrcaradvocates.com",
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: `${sector.title} services`,
+          itemListElement: sector.services.map((svc, i) => ({
+            "@type": "Offer",
+            position: i + 1,
+            itemOffered: {
+              "@type": "Service",
+              name: svc.title,
+              description: svc.desc,
+              serviceType: sector.title,
+              provider: { "@type": "LegalService", name: "AFRCAR ADVOCATES", url: siteUrl },
+              areaServed: { "@type": "Country", name: "Tanzania" },
+            },
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Sectors", item: `${siteUrl}/#sectors` },
+          { "@type": "ListItem", position: 3, name: sector.title, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:site_name" content="AFRCAR Advocates" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
       <Navbar />
 
       {/* Hero */}
