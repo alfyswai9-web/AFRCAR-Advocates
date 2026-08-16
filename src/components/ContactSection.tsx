@@ -1,5 +1,33 @@
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Clock } from "lucide-react";
+import FaqBlock, { type Faq } from "@/components/FaqBlock";
+
+const contactFaqs: Faq[] = [
+  {
+    q: "How quickly does AFRCAR Advocates respond to enquiries?",
+    a: "We aim to respond to all telephone, email and website enquiries within one working day. Urgent matters can be flagged as such and we will prioritise them accordingly.",
+  },
+  {
+    q: "Where is your office located in Dar es Salaam?",
+    a: "Our office is in Dar es Salaam, Tanzania. We represent clients across the country and can arrange meetings at our office or, where appropriate, at your premises or remotely by video call.",
+  },
+  {
+    q: "What are your working hours?",
+    a: "Our office is open Monday to Friday, 8:00 AM to 5:00 PM. Existing client matters requiring urgent attention outside these hours can be raised through the emergency contact arranged when you retain us.",
+  },
+  {
+    q: "Is the initial consultation free?",
+    a: "We offer a free initial consultation to understand your matter and explain how we can help. Once the scope of work is clear, we discuss fees transparently and agree the basis of charges before any work begins.",
+  },
+  {
+    q: "Can I contact a specific lawyer directly?",
+    a: "Yes. You can reach Alfred Lawrence Swai or Caroline Winfrid Ngailo directly through the contact details shown on their individual profile pages, or through the firm's general line and email and we will route your enquiry accordingly.",
+  },
+  {
+    q: "Do you handle matters outside Dar es Salaam?",
+    a: "Yes. While we are based in Dar es Salaam, we represent clients before courts, tribunals and regulators across all regions of Tanzania and have experience coordinating multi-jurisdictional matters.",
+  },
+];
 
 const ContactSection = () => (
   <section id="contact" className="py-24 bg-background">
@@ -43,6 +71,13 @@ const ContactSection = () => (
           referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
+
+      <FaqBlock
+        faqs={contactFaqs}
+        eyebrow="Contact"
+        heading="Contact FAQs"
+        className="mt-20 py-16 bg-muted/30"
+      />
     </div>
   </section>
 );
