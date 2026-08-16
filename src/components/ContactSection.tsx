@@ -60,6 +60,7 @@ const ContactSection = () => (
       </div>
 
       <div className="mt-12 max-w-5xl mx-auto rounded-lg overflow-hidden border border-border">
+        {/* placeholder-anchor */}
         <iframe
           title="AFRCAR Advocates – Dar Es Salaam"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126915.66399030498!2d39.1856!3d-6.7924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4bae169a3731%3A0x940f6abac62960!2sDar%20es%20Salaam%2C%20Tanzania!5e0!3m2!1sen!2s!4v1700000000000"
