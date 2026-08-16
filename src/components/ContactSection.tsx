@@ -71,6 +71,13 @@ const ContactSection = () => (
           referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
+
+      <FaqBlock
+        faqs={contactFaqs}
+        eyebrow="Contact"
+        heading="Contact FAQs"
+        className="mt-20 py-16 bg-muted/30"
+      />
     </div>
   </section>
 );
