@@ -59,6 +59,22 @@ const ContactSection = () => (
         ))}
       </div>
 
+      <div className="mt-12 max-w-5xl mx-auto rounded-lg border border-border bg-card p-8 text-center shadow-sm">
+        <h3 className="font-serif text-2xl font-bold text-foreground">
+          Book a Consultation
+        </h3>
+        <p className="mt-3 font-sans text-sm text-muted-foreground max-w-xl mx-auto">
+          Request a consultation time that suits you. We&rsquo;ll review your
+          request and send a confirmation to your email.
+        </p>
+        <a
+          href="#appointment"
+          className="mt-6 inline-flex items-center justify-center rounded-md bg-gold px-6 py-3 font-sans text-sm font-semibold text-accent-foreground transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+        >
+          Request an Appointment
+        </a>
+      </div>
+
       <div className="mt-12 max-w-5xl mx-auto rounded-lg overflow-hidden border border-border">
         <iframe
           title="AFRCAR Advocates – Dar Es Salaam"
