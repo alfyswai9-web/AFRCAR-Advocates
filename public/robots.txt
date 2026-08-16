@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://afrcar-advocates.lovable.app/sitemap.xml
