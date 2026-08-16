@@ -22,6 +22,7 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
 
 const timeSlots = [
   "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
@@ -61,7 +62,7 @@ const AppointmentForm = () => {
   const validateEmail = (val: string) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const newErrors: Record<string, string> = {};
 
@@ -86,8 +87,22 @@ const AppointmentForm = () => {
     }
 
     setSubmitting(true);
-    setTimeout(() => {
-      toast.success("Appointment request submitted! We'll confirm shortly.");
+    try {
+      const { error } = await supabase.from("appointment_requests").insert({
+        full_name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim() || null,
+        sector,
+        preferred_date: format(date!, "yyyy-MM-dd"),
+        preferred_time: time,
+        message: message.trim(),
+      });
+
+      if (error) throw error;
+
+      toast.success(
+        "Appointment request received! Our team will confirm your consultation shortly."
+      );
       setName("");
       setEmail("");
       setPhone("");
@@ -95,9 +110,15 @@ const AppointmentForm = () => {
       setDate(undefined);
       setTime("");
       setMessage("");
-      setSubmitting(false);
       setErrors({});
-    }, 1000);
+    } catch (err) {
+      console.error("Appointment request failed:", err);
+      toast.error(
+        "We couldn't submit your request. Please try again or call +255 625 807 831."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const fieldError = (key: string) =>
