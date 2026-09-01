@@ -29,6 +29,35 @@ const timeSlots = [
   "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM",
 ];
 
+// The office keeps East Africa Time (UTC+3, no daylight saving).
+const OFFICE_TZ = "Africa/Dar es Salaam";
+const OFFICE_TZ_LABEL = "East Africa Time (EAT, UTC+3)";
+
+const parseSlot = (slot: string) => {
+  const [time, meridiem] = slot.split(" ");
+  let [h, m] = time.split(":").map(Number);
+  if (meridiem === "PM" && h !== 12) h += 12;
+  if (meridiem === "AM" && h === 12) h = 0;
+  return { h, m };
+};
+
+/** Convert an EAT slot on a given date into the visitor's local time string. */
+const slotInVisitorTz = (date: Date, slot: string, visitorTz: string) => {
+  const { h, m } = parseSlot(slot);
+  // EAT is a fixed UTC+3 offset.
+  const utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), h - 3, m);
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: visitorTz,
+  }).format(new Date(utc));
+};
+
+const shortTzName = (tz: string) =>
+  new Intl.DateTimeFormat("en", { timeZoneName: "short", timeZone: tz })
+    .formatToParts(new Date())
+    .find((p) => p.type === "timeZoneName")?.value ?? tz;
+
 const AppointmentForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
