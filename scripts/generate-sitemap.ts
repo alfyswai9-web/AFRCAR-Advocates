@@ -13,6 +13,7 @@ function slugsFrom(file: string): string[] {
 const testimonialSlugs = slugsFrom("src/data/testimonials.ts")
 const sectorSlugs = slugsFrom("src/data/sectors.ts")
 const teamSlugs = slugsFrom("src/data/team.ts")
+const practiceAreaSlugs = slugsFrom("src/data/practiceAreas.ts")
 
 const BASE_URL = "https://afrcar-advocates.lovable.app"
 
@@ -25,6 +26,7 @@ interface SitemapEntry {
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   ...sectorSlugs.map((slug) => ({ path: `/sectors/${slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...practiceAreaSlugs.map((slug) => ({ path: `/practice-areas/${slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...teamSlugs.map((slug) => ({ path: `/team/${slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...testimonialSlugs.map((slug) => ({ path: `/testimonials/${slug}`, changefreq: "monthly" as const, priority: "0.7" })),
 ]

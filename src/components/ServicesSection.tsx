@@ -54,8 +54,12 @@ import telecomFallback from "@/assets/practice-telecom.jpg?w=800";
 import telecomPlaceholder from "@/assets/practice-telecom.jpg?w=24&format=webp&blur=8&as=dataurl";
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
+import { practiceAreas } from "@/data/practiceAreas";
+
+const slugFor = (title: string) => practiceAreas.find((a) => a.title === title)?.slug;
 
 const sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw";
 
@@ -400,6 +404,15 @@ const ServicesSection = () => {
                   );
                 })}
               </div>
+              {slugFor(p.title) && (
+                <Link
+                  to={`/practice-areas/${slugFor(p.title)}`}
+                  aria-label={`Learn more about our ${p.title} practice`}
+                  className="mt-5 inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-gold hover:gap-2.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+                >
+                  View practice area <ArrowRight size={14} aria-hidden />
+                </Link>
+              )}
             </div>
           </motion.article>
         ))}

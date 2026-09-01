@@ -29,7 +29,38 @@ const timeSlots = [
   "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM",
 ];
 
+// The office keeps East Africa Time (UTC+3, no daylight saving).
+const OFFICE_TZ = "Africa/Dar es Salaam";
+const OFFICE_TZ_LABEL = "East Africa Time (EAT, UTC+3)";
+
+const parseSlot = (slot: string) => {
+  const [time, meridiem] = slot.split(" ");
+  let [h, m] = time.split(":").map(Number);
+  if (meridiem === "PM" && h !== 12) h += 12;
+  if (meridiem === "AM" && h === 12) h = 0;
+  return { h, m };
+};
+
+/** Convert an EAT slot on a given date into the visitor's local time string. */
+const slotInVisitorTz = (date: Date, slot: string, visitorTz: string) => {
+  const { h, m } = parseSlot(slot);
+  // EAT is a fixed UTC+3 offset.
+  const utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), h - 3, m);
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: visitorTz,
+  }).format(new Date(utc));
+};
+
+const shortTzName = (tz: string) =>
+  new Intl.DateTimeFormat("en", { timeZoneName: "short", timeZone: tz })
+    .formatToParts(new Date())
+    .find((p) => p.type === "timeZoneName")?.value ?? tz;
+
 const AppointmentForm = () => {
+  const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const visitorTzDiffers = visitorTz !== OFFICE_TZ;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -283,11 +314,28 @@ const AppointmentForm = () => {
                 <SelectContent>
                   {timeSlots.map((t) => (
                     <SelectItem key={t} value={t}>
-                      {t}
+                      {visitorTzDiffers && date
+                        ? `${t} EAT — ${slotInVisitorTz(date, t, visitorTz)} your time`
+                        : `${t} EAT`}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
+              <p className="text-muted-foreground text-xs mt-1">
+                All times are {OFFICE_TZ_LABEL}.
+                {visitorTzDiffers && date && time && (
+                  <>
+                    {" "}Your selected slot is{" "}
+                    <span className="font-semibold text-foreground">
+                      {slotInVisitorTz(date, time, visitorTz)} {shortTzName(visitorTz)}
+                    </span>{" "}
+                    in your timezone ({visitorTz.replace(/_/g, " ")}).
+                  </>
+                )}
+                {visitorTzDiffers && !date && (
+                  <> Pick a date to see slots converted to your timezone ({visitorTz.replace(/_/g, " ")}).</>
+                )}
+              </p>
               {fieldError("time")}
             </div>
           </div>
