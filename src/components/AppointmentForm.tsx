@@ -314,11 +314,28 @@ const AppointmentForm = () => {
                 <SelectContent>
                   {timeSlots.map((t) => (
                     <SelectItem key={t} value={t}>
-                      {t}
+                      {visitorTzDiffers && date
+                        ? `${t} EAT — ${slotInVisitorTz(date, t, visitorTz)} your time`
+                        : `${t} EAT`}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
+              <p className="text-muted-foreground text-xs mt-1">
+                All times are {OFFICE_TZ_LABEL}.
+                {visitorTzDiffers && date && time && (
+                  <>
+                    {" "}Your selected slot is{" "}
+                    <span className="font-semibold text-foreground">
+                      {slotInVisitorTz(date, time, visitorTz)} {shortTzName(visitorTz)}
+                    </span>{" "}
+                    in your timezone ({visitorTz.replace(/_/g, " ")}).
+                  </>
+                )}
+                {visitorTzDiffers && !date && (
+                  <> Pick a date to see slots converted to your timezone ({visitorTz.replace(/_/g, " ")}).</>
+                )}
+              </p>
               {fieldError("time")}
             </div>
           </div>
