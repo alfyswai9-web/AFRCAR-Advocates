@@ -59,6 +59,8 @@ const shortTzName = (tz: string) =>
     .find((p) => p.type === "timeZoneName")?.value ?? tz;
 
 const AppointmentForm = () => {
+  const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const visitorTzDiffers = visitorTz !== OFFICE_TZ;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
