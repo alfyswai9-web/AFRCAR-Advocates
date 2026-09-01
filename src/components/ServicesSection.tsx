@@ -54,8 +54,12 @@ import telecomFallback from "@/assets/practice-telecom.jpg?w=800";
 import telecomPlaceholder from "@/assets/practice-telecom.jpg?w=24&format=webp&blur=8&as=dataurl";
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
+import { practiceAreas } from "@/data/practiceAreas";
+
+const slugFor = (title: string) => practiceAreas.find((a) => a.title === title)?.slug;
 
 const sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw";
 
