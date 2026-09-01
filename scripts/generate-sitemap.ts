@@ -13,6 +13,7 @@ function slugsFrom(file: string): string[] {
 const testimonialSlugs = slugsFrom("src/data/testimonials.ts")
 const sectorSlugs = slugsFrom("src/data/sectors.ts")
 const teamSlugs = slugsFrom("src/data/team.ts")
+const practiceAreaSlugs = slugsFrom("src/data/practiceAreas.ts")
 
 const BASE_URL = "https://afrcar-advocates.lovable.app"
 
