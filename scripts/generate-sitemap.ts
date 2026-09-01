@@ -26,6 +26,7 @@ interface SitemapEntry {
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   ...sectorSlugs.map((slug) => ({ path: `/sectors/${slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+  ...practiceAreaSlugs.map((slug) => ({ path: `/practice-areas/${slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...teamSlugs.map((slug) => ({ path: `/team/${slug}`, changefreq: "monthly" as const, priority: "0.8" })),
   ...testimonialSlugs.map((slug) => ({ path: `/testimonials/${slug}`, changefreq: "monthly" as const, priority: "0.7" })),
 ]
