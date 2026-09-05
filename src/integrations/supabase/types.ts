@@ -53,15 +53,144 @@ export type Database = {
         }
         Relationships: []
       }
+      practice_areas: {
+        Row: {
+          created_at: string
+          experience: string[]
+          id: string
+          key_services: Json
+          overview: string
+          slug: string
+          sort_order: number
+          tagline: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          experience?: string[]
+          id?: string
+          key_services?: Json
+          overview?: string
+          slug: string
+          sort_order?: number
+          tagline?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          experience?: string[]
+          id?: string
+          key_services?: Json
+          overview?: string
+          slug?: string
+          sort_order?: number
+          tagline?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      testimonials: {
+        Row: {
+          author_about: string
+          author_industry: string
+          author_organisation: string
+          category: string
+          city: string
+          created_at: string
+          full_story: string[]
+          id: string
+          matter_outcome: string
+          matter_service: string
+          matter_year: string
+          name: string
+          quote: string
+          role: string
+          slug: string
+          stars: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          author_about?: string
+          author_industry?: string
+          author_organisation?: string
+          category: string
+          city?: string
+          created_at?: string
+          full_story?: string[]
+          id?: string
+          matter_outcome?: string
+          matter_service?: string
+          matter_year?: string
+          name: string
+          quote: string
+          role?: string
+          slug: string
+          stars?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          author_about?: string
+          author_industry?: string
+          author_organisation?: string
+          category?: string
+          city?: string
+          created_at?: string
+          full_story?: string[]
+          id?: string
+          matter_outcome?: string
+          matter_service?: string
+          matter_year?: string
+          name?: string
+          quote?: string
+          role?: string
+          slug?: string
+          stars?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -188,6 +317,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
