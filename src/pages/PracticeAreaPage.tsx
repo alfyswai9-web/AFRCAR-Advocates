@@ -7,11 +7,12 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import NotFound from "./NotFound";
-import { getPracticeArea, practiceAreas } from "@/data/practiceAreas";
+import { usePracticeAreas } from "@/hooks/useSiteContent";
 
 const PracticeAreaPage = () => {
   const { slug } = useParams();
-  const area = slug ? getPracticeArea(slug) : undefined;
+  const practiceAreas = usePracticeAreas();
+  const area = slug ? practiceAreas.find((p) => p.slug === slug) : undefined;
 
   if (!area) return <NotFound />;
 

@@ -7,11 +7,12 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import NotFound from "./NotFound";
-import { getTestimonial, testimonials } from "@/data/testimonials";
+import { useTestimonials } from "@/hooks/useSiteContent";
 
 const TestimonialPage = () => {
   const { slug } = useParams();
-  const testimonial = slug ? getTestimonial(slug) : undefined;
+  const testimonials = useTestimonials();
+  const testimonial = slug ? testimonials.find((t) => t.slug === slug) : undefined;
 
   if (!testimonial) return <NotFound />;
 

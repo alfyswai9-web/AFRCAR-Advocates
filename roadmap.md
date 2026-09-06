@@ -3,11 +3,10 @@
 ## Done
 - [x] Per-testimonial SEO metadata (title, description, Open Graph) + JSON-LD
 - [x] Per-sector SEO metadata (title, description, Open Graph) + BreadcrumbList JSON-LD
-
-## In progress
-- [ ] Dedicated practice area pages (overview, key services, relevant experience) at /practice-areas/:slug
-- [ ] Consultation time picker: available time slots + timezone handling (EAT ↔ visitor timezone) on appointment form
-- [ ] Admin moderation page: review & approve submitted testimonials before they appear publicly
+- [x] Dedicated practice area pages at /practice-areas/:slug
+- [x] Consultation time picker with EAT slots + visitor timezone conversion
+- [x] Admin login (/admin/login) + dashboard (/admin): appointments, testimonial moderation, practice area editing
+- [x] Client story submissions saved as "pending" for approval; only approved stories show publicly
 
 ## Blocked / waiting
-- [ ] Appointment status emails (received / confirmed / cancelled) — needs a verified email domain the firm owns (e.g. Afrcaradvocates.com). Once the domain is verified, templates + send triggers get wired up.
+- [ ] Appointment status emails (received / confirmed / cancelled) — needs a verified email domain the firm owns (e.g. Afrcaradvocates.com). Once verified, templates + send triggers get wired up.
