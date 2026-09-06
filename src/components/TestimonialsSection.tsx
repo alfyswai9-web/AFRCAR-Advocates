@@ -4,7 +4,9 @@ import { Quote, Star, Send, X, MapPin, Search, Filter, ArrowRight } from "lucide
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { categories, testimonials } from "@/data/testimonials";
+import { categories } from "@/data/testimonials";
+import { useTestimonials } from "@/hooks/useSiteContent";
+import { supabase } from "@/integrations/supabase/client";
 
 const FIRM_EMAIL = "info@Afrcaradvocates.com";
 
@@ -28,6 +30,7 @@ const makeChallenge = () => {
 };
 
 const TestimonialsSection = () => {
+  const testimonials = useTestimonials();
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [showForm, setShowForm] = useState(false);
