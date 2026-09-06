@@ -124,7 +124,7 @@ const TestimonialsSection = () => {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     // Honeypot: only bots fill this hidden field.
@@ -144,6 +144,23 @@ const TestimonialsSection = () => {
       setCaptchaInput("");
       return;
     }
+
+    // Save the story for the firm to review and approve before it appears publicly.
+    const story = formData.story.trim();
+    const baseSlug =
+      formData.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") ||
+      "client-story";
+    await supabase.from("testimonials").insert({
+      slug: `${baseSlug}-${Date.now().toString(36)}`,
+      name: formData.name.trim(),
+      role: formData.role.trim(),
+      city: formData.city.trim(),
+      category: formData.category,
+      quote: story.slice(0, 280),
+      stars: Number(formData.rating) || 5,
+      full_story: story.split("\n").filter(Boolean),
+      status: "pending",
+    });
 
     const subject = encodeURIComponent(`Client testimonial from ${formData.name.trim()}`);
     const body = encodeURIComponent(
