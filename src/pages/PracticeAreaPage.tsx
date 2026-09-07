@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import NotFound from "./NotFound";
+import PracticeGallery from "@/components/PracticeGallery";
 import { usePracticeAreas } from "@/hooks/useSiteContent";
 
 const PracticeAreaPage = () => {
@@ -189,6 +190,8 @@ const PracticeAreaPage = () => {
           </aside>
         </div>
       </section>
+
+      <PracticeGallery area={area} />
 
       {/* Other practice areas */}
       <section className="py-20 bg-muted/30 border-t border-border">
