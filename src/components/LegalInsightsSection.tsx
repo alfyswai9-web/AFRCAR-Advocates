@@ -173,7 +173,24 @@ const LegalInsightsSection = () => {
                   }}
                   aria-label={`Read insight: ${item.title}`}
                 >
-                  <CardContent className="p-6 flex flex-col h-full">
+                  <CardContent className="p-0 flex flex-col h-full">
+                    <div className="relative w-full aspect-[800/512] overflow-hidden rounded-t-lg">
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        width={800}
+                        height={512}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3 flex items-center gap-2 bg-primary/85 backdrop-blur-sm text-primary-foreground rounded-full px-3 py-1.5">
+                        <item.icon size={14} aria-hidden="true" />
+                        <span className="text-[10px] font-sans font-semibold uppercase tracking-wider">
+                          {item.topic}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-6 flex flex-col flex-1">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="w-10 h-10 rounded bg-accent/15 flex items-center justify-center shrink-0">
                         <item.icon size={20} className="text-accent" aria-hidden="true" />
