@@ -10,9 +10,20 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import imgConsumer from "@/assets/sector-consumer-goods-retail.jpg";
+import imgEnergy from "@/assets/sector-energy-natural-resources.jpg";
+import imgFinancial from "@/assets/sector-financial-services.jpg";
+import imgIndustrials from "@/assets/sector-industrials.jpg";
+import imgInsurance from "@/assets/sector-insurance.jpg";
+import imgRealEstate from "@/assets/sector-real-estate.jpg";
+import imgTechnology from "@/assets/sector-technology.jpg";
+import imgOther from "@/assets/sector-other-sectors.jpg";
+
 export type Sector = {
   slug: string;
   icon: LucideIcon;
+  image: string;
+  imageAlt: string;
   title: string;
   tagline: string;
   shortDesc: string;
@@ -25,6 +36,8 @@ export type Sector = {
 export const sectors: Sector[] = [
   {
     slug: "consumer-goods-retail",
+    image: imgConsumer,
+    imageAlt: "Shoppers in a modern Tanzanian supermarket aisle stocked with consumer goods",
     icon: ShoppingBag,
     title: "Consumer Goods & Retail",
     tagline: "Counsel for FMCG, distribution, and retail across Tanzania.",
@@ -43,6 +56,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: "energy-natural-resources",
+    image: imgEnergy,
+    imageAlt: "Solar farm and power transmission lines across the Tanzanian savannah at sunset",
     icon: Zap,
     title: "Energy & Natural Resources",
     tagline: "Oil, gas, mining, and renewables — from licence to litigation.",
@@ -61,6 +76,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: "financial-services",
+    image: imgFinancial,
+    imageAlt: "Modern bank tower in the Dar es Salaam city skyline",
     icon: Landmark,
     title: "Financial Services",
     tagline: "Banking, capital markets, fintech, and microfinance counsel.",
@@ -79,6 +96,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: "industrials",
+    image: imgIndustrials,
+    imageAlt: "Workers in safety gear inside a Tanzanian manufacturing plant",
     icon: Factory,
     title: "Industrials",
     tagline: "Manufacturing, construction, and infrastructure advisory.",
@@ -97,6 +116,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: "insurance",
+    image: imgInsurance,
+    imageAlt: "Container ships and cranes at Dar es Salaam port",
     icon: ShieldCheck,
     title: "Insurance",
     tagline: "Insurance regulation, claims, and reinsurance counsel.",
@@ -115,6 +136,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: "real-estate",
+    image: imgRealEstate,
+    imageAlt: "Apartment towers under construction in Dar es Salaam",
     icon: Building,
     title: "Real Estate",
     tagline: "Land, development, and property dispute counsel.",
@@ -133,6 +156,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: "technology",
+    image: imgTechnology,
+    imageAlt: "Young Tanzanian tech professionals working on laptops in a coworking space",
     icon: Cpu,
     title: "Technology",
     tagline: "Data, IP, e-commerce, and emerging tech regulation.",
@@ -151,6 +176,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: "other-sectors",
+    image: imgOther,
+    imageAlt: "Freight trucks on a highway beside green farmland in rural Tanzania",
     icon: MoreHorizontal,
     title: "Other Sectors",
     tagline: "Tailored counsel across agriculture, transport, hospitality, healthcare, and beyond.",

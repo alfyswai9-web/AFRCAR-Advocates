@@ -89,7 +89,15 @@ const SectorPage = () => {
 
       {/* Hero */}
       <section className="relative bg-primary text-primary-foreground py-24">
-        <div className="container">
+        <img
+          src={sector.image}
+          alt={sector.imageAlt}
+          width={1280}
+          height={720}
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/60" />
+        <div className="container relative">
           <Link
             to="/#sectors"
             className="inline-flex items-center gap-2 font-sans text-sm text-primary-foreground/70 hover:text-gold transition-colors mb-8"
