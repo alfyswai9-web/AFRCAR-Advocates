@@ -3,12 +3,20 @@ import { motion } from "framer-motion";
 import { Scale, Landmark, Banknote, Briefcase, ShieldCheck, Gavel, Calendar, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import regulatoryImg from "@/assets/insights/regulatory.jpg";
+import landImg from "@/assets/insights/land.jpg";
+import bankingImg from "@/assets/insights/banking.jpg";
+import employmentImg from "@/assets/insights/employment.jpg";
+import disputeImg from "@/assets/insights/dispute.jpg";
+import corporateImg from "@/assets/insights/corporate.jpg";
 
 interface Insight {
   title: string;
   topic: string;
   date: string;
   icon: typeof Scale;
+  image: string;
+  imageAlt: string;
   excerpt: string;
   content: string;
 }
