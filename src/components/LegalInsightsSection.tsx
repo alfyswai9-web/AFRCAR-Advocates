@@ -241,7 +241,15 @@ const LegalInsightsSection = () => {
                   {selected.title}
                 </DialogTitle>
               </DialogHeader>
-              <div className="mt-4 prose prose-sm max-w-none">
+              <img
+                src={selected.image}
+                alt={selected.imageAlt}
+                loading="lazy"
+                width={800}
+                height={512}
+                className="w-full rounded-lg object-cover mt-4 mb-2 aspect-[800/512]"
+              />
+              <div className="mt-2 prose prose-sm max-w-none">
                 {selected.content.split("\n\n").map((paragraph, i) => {
                   if (paragraph.startsWith("**") && paragraph.endsWith("**")) {
                     return (
