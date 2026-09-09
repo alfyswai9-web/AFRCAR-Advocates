@@ -52,6 +52,7 @@ const SectorsSection = () => (
                   Explore sector
                   <ArrowUpRight size={14} />
                 </span>
+                </div>
               </Link>
             </motion.div>
           );
