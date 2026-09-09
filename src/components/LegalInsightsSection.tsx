@@ -209,6 +209,7 @@ const LegalInsightsSection = () => {
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent mt-4 group-hover:gap-2 transition-all">
                       Read insight <ArrowRight size={12} aria-hidden="true" />
                     </span>
+                    </div>
                   </CardContent>
                 </Card>
               </motion.div>
