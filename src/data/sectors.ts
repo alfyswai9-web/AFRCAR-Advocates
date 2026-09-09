@@ -10,9 +10,20 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import imgConsumer from "@/assets/sector-consumer-goods-retail.jpg";
+import imgEnergy from "@/assets/sector-energy-natural-resources.jpg";
+import imgFinancial from "@/assets/sector-financial-services.jpg";
+import imgIndustrials from "@/assets/sector-industrials.jpg";
+import imgInsurance from "@/assets/sector-insurance.jpg";
+import imgRealEstate from "@/assets/sector-real-estate.jpg";
+import imgTechnology from "@/assets/sector-technology.jpg";
+import imgOther from "@/assets/sector-other-sectors.jpg";
+
 export type Sector = {
   slug: string;
   icon: LucideIcon;
+  image: string;
+  imageAlt: string;
   title: string;
   tagline: string;
   shortDesc: string;
