@@ -35,10 +35,10 @@ const Navbar = () => {
       <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
         <div className="container flex items-center justify-between py-4">
           <a href="#home" className="flex items-center gap-3">
-            <img src={scalesIcon} alt="AFRCAR Advocates" width={40} height={40} />
-            <div>
+            <img src={afrcarLogo} alt="AFRCAR Advocates logo" width={44} height={48} className="shrink-0" />
+            <div className="leading-none">
               <span className="font-serif text-xl font-bold tracking-wide text-primary">AFRCAR</span>
-              <span className="block text-[10px] font-sans uppercase tracking-[0.3em] text-muted-foreground">Advocates</span>
+              <span className="block text-[10px] font-sans uppercase tracking-[0.3em] text-muted-foreground mt-0.5">Advocates</span>
             </div>
           </a>
 
