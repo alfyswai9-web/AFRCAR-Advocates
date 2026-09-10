@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, X, Phone, Mail } from "lucide-react";
-import scalesIcon from "@/assets/scales-icon.png";
+import afrcarLogo from "@/assets/afrcar-logo.png";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
