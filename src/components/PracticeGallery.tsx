@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MapPin, Images } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { team } from "@/data/team";
 import type { PracticeArea } from "@/data/practiceAreas";
+import { caseStudiesForArea } from "@/data/caseStudies";
 
 import realEstateImg from "@/assets/practice-real-estate.jpg";
 import adrImg from "@/assets/practice-adr.jpg";
@@ -48,13 +49,15 @@ interface GalleryItem {
 
 const PracticeGallery = ({ area }: { area: PracticeArea }) => {
   const [active, setActive] = useState<GalleryItem | null>(null);
+  const navigate = useNavigate();
   const areaImg = practiceImages[area.slug] ?? corporateImg;
 
-  const caseStudies: GalleryItem[] = area.experience.slice(0, 3).map((e, i) => ({
-    src: [areaImg, litigationImg, corporateImg][i % 3],
-    label: `Case study ${i + 1}`,
-    caption: e,
+  const caseStudies: GalleryItem[] = caseStudiesForArea(area.slug).map((c) => ({
+    src: c.image,
+    label: c.title,
+    caption: `${c.period} · ${c.location} — ${c.outcome[0] ?? c.summary}`,
     kind: "Case study",
+    href: `/case-studies/${c.slug}`,
   }));
 
   const teamPhotos: GalleryItem[] = team.map((m) => ({
@@ -107,13 +110,13 @@ const PracticeGallery = ({ area }: { area: PracticeArea }) => {
                   <motion.button
                     key={item.label + i}
                     type="button"
-                    onClick={() => setActive(item)}
+                    onClick={() => (item.kind === "Case study" && item.href ? navigate(item.href) : setActive(item))}
                     initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.05 }}
                     className="group text-left rounded-lg overflow-hidden border border-border bg-card hover:border-gold/60 hover:shadow-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-                    aria-label={`View larger: ${item.label}`}
+                    aria-label={item.kind === "Case study" ? `Read case study: ${item.label}` : `View larger: ${item.label}`}
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                       <img
