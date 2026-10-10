@@ -3,9 +3,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Newspaper, BookOpen, FileText, ArrowRight, X, Calendar } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import landActImg from "@/assets/resources/land-act.jpg";
+import arbitrationWinImg from "@/assets/resources/arbitration-win.jpg";
+import botForexImg from "@/assets/resources/bot-forex.jpg";
+import employmentLawImg from "@/assets/resources/employment-law.jpg";
+import foreignInvestmentImg from "@/assets/resources/foreign-investment.jpg";
+import villageLandImg from "@/assets/resources/village-land.jpg";
+import arbitrationLitImg from "@/assets/resources/arbitration-vs-litigation.jpg";
+import corporateGovImg from "@/assets/resources/corporate-governance.jpg";
+import dataProtectionImg from "@/assets/resources/data-protection.jpg";
 
 interface ResourceItem {
   title: string;
+  image: string;
+  imageAlt: string;
   date: string;
   category: string;
   excerpt: string;
@@ -19,6 +30,8 @@ const resources = [
     items: [
       {
         title: "New Amendments to Tanzania's Land Act 2024",
+        image: landActImg,
+        imageAlt: "Tanzanian land registry official reviewing Land Act amendment documents and survey maps in Dodoma",
         date: "March 15, 2026",
         category: "News",
         excerpt: "Key changes affecting property ownership and land rights across Tanzania, with implications for commercial and residential transactions.",
@@ -26,6 +39,8 @@ const resources = [
       },
       {
         title: "AFRCAR Advocates Wins Landmark Commercial Dispute",
+        image: arbitrationWinImg,
+        imageAlt: "Arbitration hearing at the Tanzania Arbitration Centre in Dar es Salaam with the city skyline behind",
         date: "February 28, 2026",
         category: "News",
         excerpt: "Our team successfully represented a major corporate client in a multi-million dollar arbitration case in Dar es Salaam.",
@@ -33,6 +48,8 @@ const resources = [
       },
       {
         title: "BoT Issues Revised Foreign Exchange Regulations 2026",
+        image: botForexImg,
+        imageAlt: "Bank of Tanzania headquarters in Dar es Salaam with a Tanzanian flag and a businessperson checking exchange rates on a tablet",
         date: "April 22, 2026",
         category: "News",
         excerpt: "The Bank of Tanzania has gazetted new foreign exchange controls affecting export proceeds repatriation, FX retention, and cross-border payments.",
@@ -46,6 +63,8 @@ const resources = [
     items: [
       {
         title: "Understanding Employment Law in Tanzania",
+        image: employmentLawImg,
+        imageAlt: "Tanzanian employees and an HR adviser reviewing an employment contract in a Dar es Salaam office",
         date: "January 2026",
         category: "Publications",
         excerpt: "A comprehensive guide to employer obligations, employee rights, and dispute resolution under the Employment and Labour Relations Act.",
@@ -53,6 +72,8 @@ const resources = [
       },
       {
         title: "Guide to Foreign Investment in East Africa",
+        image: foreignInvestmentImg,
+        imageAlt: "A foreign investor and a Tanzanian adviser shaking hands at the Dar es Salaam port with the city skyline behind",
         date: "December 2025",
         category: "Publications",
         excerpt: "Navigating regulatory frameworks, tax incentives, and compliance requirements for foreign investors entering the Tanzanian market.",
@@ -60,6 +81,8 @@ const resources = [
       },
       {
         title: "Resolving Land Disputes Under Tanzania's Village Land Act",
+        image: villageLandImg,
+        imageAlt: "A Tanzanian lawyer and village elders reviewing a Certificate of Customary Right of Occupancy at a village land council meeting",
         date: "March 2026",
         category: "Publications",
         excerpt: "Practical guidance on customary tenure, ward tribunals, and the District Land and Housing Tribunal pathway for land disputes in rural and peri-urban Tanzania.",
@@ -73,6 +96,8 @@ const resources = [
     items: [
       {
         title: "Dispute Resolution: Arbitration vs Litigation",
+        image: arbitrationLitImg,
+        imageAlt: "Gavel and arbitration clause document in front of the High Court of Tanzania Commercial Division in Dar es Salaam",
         date: "March 5, 2026",
         category: "Articles",
         excerpt: "Comparing the advantages and considerations of arbitration and court litigation for commercial disputes in Tanzania.",
@@ -80,6 +105,8 @@ const resources = [
       },
       {
         title: "Corporate Governance Best Practices",
+        image: corporateGovImg,
+        imageAlt: "Tanzanian company directors reviewing corporate governance reports in a Dar es Salaam boardroom",
         date: "February 10, 2026",
         category: "Articles",
         excerpt: "Essential governance standards for Tanzanian companies to ensure compliance and attract investment opportunities.",
@@ -87,6 +114,8 @@ const resources = [
       },
       {
         title: "Data Protection Compliance Under the Personal Data Protection Act, 2022",
+        image: dataProtectionImg,
+        imageAlt: "Tanzanian compliance officer reviewing a data protection policy under the Personal Data Protection Act in a Dar es Salaam office",
         date: "May 12, 2026",
         category: "Articles",
         excerpt: "What Tanzanian businesses must do to comply with the PDPA, the Personal Data Protection Commission, and 2026 enforcement priorities.",
@@ -163,7 +192,18 @@ const ResourcesSection = () => {
                       }}
                       aria-label={`Read article: ${item.title}`}
                     >
-                      <CardContent className="p-5">
+                      <CardContent className="p-0">
+                        <div className="relative w-full aspect-[800/512] overflow-hidden rounded-t-lg">
+                          <img
+                            src={item.image}
+                            alt={item.imageAlt}
+                            loading="lazy"
+                            width={800}
+                            height={512}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </div>
+                        <div className="p-5">
                         <p className="text-xs font-sans text-muted-foreground mb-2">{item.date}</p>
                         <h4 className="font-serif text-base font-semibold text-foreground group-hover:text-accent transition-colors leading-snug mb-2">
                           {item.title}
@@ -172,6 +212,7 @@ const ResourcesSection = () => {
                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent mt-3 group-hover:gap-2 transition-all">
                           Read more <ArrowRight size={12} />
                         </span>
+                        </div>
                       </CardContent>
                     </Card>
                   ))}
@@ -206,6 +247,14 @@ const ResourcesSection = () => {
                   {selected.title}
                 </DialogTitle>
               </DialogHeader>
+              <img
+                src={selected.image}
+                alt={selected.imageAlt}
+                loading="lazy"
+                width={800}
+                height={512}
+                className="w-full rounded-lg object-cover mt-4 mb-2 aspect-[800/512]"
+              />
               <div className="mt-4 prose prose-sm max-w-none">
                 {selected.content.split("\n\n").map((paragraph, i) => {
                   if (paragraph.startsWith("**") && paragraph.endsWith("**")) {
