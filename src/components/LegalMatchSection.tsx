@@ -24,7 +24,7 @@ const LegalMatchSection = () => {
     const { data, error: fnErr } = await supabase.functions.invoke("legal-match", {
       body: {
         issue,
-        areas: areas.map((a) => ({ slug: a.slug, title: a.title, summary: a.overview?.[0] ?? "" })),
+        areas: areas.map((a) => ({ slug: a.slug, title: a.title, summary: a.tagline })),
         cases: caseStudies.map((c) => ({ slug: c.slug, title: c.title, summary: c.summary })),
       },
     });
