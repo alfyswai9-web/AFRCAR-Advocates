@@ -53,6 +53,45 @@ export type Database = {
         }
         Relationships: []
       }
+      case_enquiries: {
+        Row: {
+          case_slug: string
+          case_title: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string
+          organisation: string | null
+          phone: string | null
+          status: string
+        }
+        Insert: {
+          case_slug: string
+          case_title: string
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message: string
+          organisation?: string | null
+          phone?: string | null
+          status?: string
+        }
+        Update: {
+          case_slug?: string
+          case_title?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string
+          organisation?: string | null
+          phone?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       practice_areas: {
         Row: {
           created_at: string
