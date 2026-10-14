@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { Loader2, LogOut, Plus, RefreshCw, Trash2, Pencil, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
 import { useAdmin } from "@/hooks/useAdmin";
 import { practiceAreas as staticAreas } from "@/data/practiceAreas";
 import { testimonials as staticTestimonials, categories } from "@/data/testimonials";
@@ -81,6 +82,7 @@ const Admin = () => {
   const { session, isAdmin, loading } = useAdmin();
   const [claiming, setClaiming] = useState(false);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [enquiries, setEnquiries] = useState<Tables<"case_enquiries">[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialRow[]>([]);
   const [areas, setAreas] = useState<AreaRow[]>([]);
   const [fetching, setFetching] = useState(false);
@@ -94,14 +96,16 @@ const Admin = () => {
 
   const loadAll = useCallback(async () => {
     setFetching(true);
-    const [a, t, p] = await Promise.all([
+    const [a, t, p, e] = await Promise.all([
       supabase.from("appointment_requests").select("*").order("created_at", { ascending: false }),
       supabase.from("testimonials").select("*").order("created_at", { ascending: false }),
       supabase.from("practice_areas").select("*").order("sort_order", { ascending: true }),
+      supabase.from("case_enquiries").select("*").order("created_at", { ascending: false }),
     ]);
     if (a.data) setAppointments(a.data as Appointment[]);
     if (t.data) setTestimonials(t.data as TestimonialRow[]);
     if (p.data) setAreas(p.data as unknown as AreaRow[]);
+    if (e.data) setEnquiries(e.data);
     setFetching(false);
   }, []);
 
@@ -168,12 +172,13 @@ const Admin = () => {
     toast.success(`Request marked ${status}.`);
   };
 
-  const removeRow = async (table: "appointment_requests" | "testimonials" | "practice_areas", id: string) => {
+  const removeRow = async (table: "appointment_requests" | "testimonials" | "practice_areas" | "case_enquiries", id: string) => {
     const { error } = await supabase.from(table).delete().eq("id", id);
     if (error) return toast.error(error.message);
     if (table === "appointment_requests") setAppointments((p) => p.filter((r) => r.id !== id));
     if (table === "testimonials") setTestimonials((p) => p.filter((r) => r.id !== id));
     if (table === "practice_areas") setAreas((p) => p.filter((r) => r.id !== id));
+    if (table === "case_enquiries") setEnquiries((p) => p.filter((r) => r.id !== id));
     toast.success("Deleted.");
   };
 
@@ -289,7 +294,33 @@ const Admin = () => {
               Testimonials ({testimonials.length})
             </TabsTrigger>
             <TabsTrigger value="areas">Practice areas ({areas.length})</TabsTrigger>
+            <TabsTrigger value="enquiries">Case enquiries ({enquiries.length})</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="enquiries" className="mt-6 space-y-4">
+            {enquiries.length === 0 && (
+              <p className="font-sans text-sm text-muted-foreground">No case enquiries yet.</p>
+            )}
+            {enquiries.map((q) => (
+              <article key={q.id} className="bg-card border border-border rounded-lg p-5 space-y-2">
+                <h2 className="font-serif text-lg font-semibold">{q.full_name}</h2>
+                <p className="font-sans text-sm text-muted-foreground">
+                  {q.email}{q.phone ? ` · ${q.phone}` : ""}{q.organisation ? ` · ${q.organisation}` : ""}
+                </p>
+                <p className="font-sans text-sm">
+                  Re: <Link className="underline" to={`/case-studies/${q.case_slug}`}>{q.case_title}</Link> ·{" "}
+                  {new Date(q.created_at).toLocaleString("en-GB", { timeZone: "Africa/Dar_es_Salaam" })} (EAT)
+                </p>
+                <p className="font-sans text-sm text-muted-foreground whitespace-pre-wrap">{q.message}</p>
+                <div className="flex gap-2 pt-2">
+                  <Button variant="outline" size="sm" asChild><a href={`mailto:${q.email}`}>Email client</a></Button>
+                  <Button variant="ghost" size="sm" className="text-destructive" onClick={() => removeRow("case_enquiries", q.id)}>
+                    <Trash2 className="h-4 w-4 mr-1" aria-hidden="true" /> Delete
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </TabsContent>
 
           {/* Appointments */}
           <TabsContent value="appointments" className="mt-6 space-y-4">
