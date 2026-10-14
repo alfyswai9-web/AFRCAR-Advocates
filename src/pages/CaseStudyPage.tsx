@@ -9,6 +9,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import NotFound from "./NotFound";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { usePracticeAreas } from "@/hooks/useSiteContent";
+import CaseEnquiryDialog from "@/components/CaseEnquiryDialog";
 
 const SITE = "https://afrcar-advocates.lovable.app";
 
@@ -151,10 +152,7 @@ const CaseStudyPage = () => {
             className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-primary hover:text-gold">
             <ArrowLeft size={16} aria-hidden /> Back to {areaTitle}
           </Link>
-          <Link to="/#contact"
-            className="block text-center rounded-md bg-gold px-6 py-3 font-sans font-semibold text-primary hover:opacity-90">
-            Discuss a similar matter
-          </Link>
+          <CaseEnquiryDialog caseSlug={cs.slug} caseTitle={cs.title} />
         </aside>
       </main>
 
