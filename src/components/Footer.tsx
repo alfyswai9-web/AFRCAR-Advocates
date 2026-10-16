@@ -111,7 +111,7 @@ const Footer = () => (
     </div>
 
     <div className="border-t border-primary-foreground/10">
-      <div className="container flex flex-col md:flex-row justify-between items-center gap-4 py-6">
+      <div className="container flex flex-col md:flex-row justify-between items-center gap-4 pt-6 pb-28 md:pb-6">
         <p className="font-sans text-sm text-primary-foreground/50">
           © {new Date().getFullYear()} AFRCAR Advocates. All rights reserved.
         </p>
