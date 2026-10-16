@@ -1,17 +1,25 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import afrcarLogo from "@/assets/afrcar-logo.png";
 
+const navLinkClass =
+  "font-sans text-sm font-medium text-foreground hover:text-gold transition-colors";
+const ctaClass =
+  "ml-2 px-5 py-2 bg-gold text-accent-foreground font-sans text-sm font-semibold rounded hover:brightness-110 transition";
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const onHome = pathname === "/";
 
-  const links = [
+  const links: { label: string; href: string; route?: boolean }[] = [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
     { label: "Practice Areas", href: "#services" },
     { label: "Our Team", href: "#team" },
     { label: "Resources", href: "#resources" },
-    { label: "Contact", href: "#contact" },
+    { label: "Contact", href: "/contact", route: true },
   ];
 
   return (
@@ -34,7 +42,7 @@ const Navbar = () => {
       {/* Main nav */}
       <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
         <div className="container flex items-center justify-between py-4">
-          <a href="#home" className="flex items-center gap-3">
+          <a href={onHome ? "#home" : "/#home"} className="flex items-center gap-3">
             <img src={afrcarLogo} alt="AFRCAR Advocates logo" width={44} height={48} className="shrink-0" />
             <div className="leading-none">
               <span className="font-serif text-xl font-bold tracking-wide text-primary">AFRCAR</span>
@@ -43,14 +51,30 @@ const Navbar = () => {
           </a>
 
           <div className="hidden md:flex items-center gap-8">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} className="font-sans text-sm font-medium text-foreground hover:text-gold transition-colors">
-                {l.label}
+            {links.map((l) =>
+              l.route ? (
+                <Link key={l.href} to={l.href} className={navLinkClass}>
+                  {l.label}
+                </Link>
+              ) : (
+                <a
+                  key={l.href}
+                  href={onHome ? l.href : `/${l.href}`}
+                  className={navLinkClass}
+                >
+                  {l.label}
+                </a>
+              )
+            )}
+            {onHome ? (
+              <a href="#contact" className={ctaClass}>
+                Free Consultation
               </a>
-            ))}
-            <a href="#contact" className="ml-2 px-5 py-2 bg-gold text-accent-foreground font-sans text-sm font-semibold rounded hover:brightness-110 transition">
-              Free Consultation
-            </a>
+            ) : (
+              <Link to="/contact" className={ctaClass}>
+                Free Consultation
+              </Link>
+            )}
           </div>
 
           <button onClick={() => setOpen(!open)} className="md:hidden text-foreground">
@@ -60,11 +84,27 @@ const Navbar = () => {
 
         {open && (
           <div className="md:hidden border-t border-border bg-background pb-4">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block px-6 py-3 font-sans text-sm text-foreground hover:bg-muted">
-                {l.label}
-              </a>
-            ))}
+            {links.map((l) =>
+              l.route ? (
+                <Link
+                  key={l.href}
+                  to={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block px-6 py-3 font-sans text-sm text-foreground hover:bg-muted"
+                >
+                  {l.label}
+                </Link>
+              ) : (
+                <a
+                  key={l.href}
+                  href={onHome ? l.href : `/${l.href}`}
+                  onClick={() => setOpen(false)}
+                  className="block px-6 py-3 font-sans text-sm text-foreground hover:bg-muted"
+                >
+                  {l.label}
+                </a>
+              )
+            )}
           </div>
         )}
       </nav>
