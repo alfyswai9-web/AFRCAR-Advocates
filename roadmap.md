@@ -7,6 +7,7 @@
 - [x] Consultation time picker with EAT slots + visitor timezone conversion
 - [x] Admin login (/admin/login) + dashboard (/admin): appointments, testimonial moderation, practice area editing
 - [x] Client story submissions saved as "pending" for approval; only approved stories show publicly
+- [x] Dedicated contact page at /contact (office, phone, WhatsApp, email, map, partners, appointment form) linked from navbar and footer
 
 ## Blocked / waiting
 - [ ] Appointment status emails (received / confirmed / cancelled) — needs a verified email domain the firm owns (e.g. Afrcaradvocates.com). Once verified, templates + send triggers get wired up.
