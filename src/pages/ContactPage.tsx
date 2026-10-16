@@ -376,7 +376,7 @@ const ContactPage = () => (
                 width={88}
                 height={88}
                 loading="lazy"
-                className="h-22 w-22 shrink-0 rounded-full object-cover border border-border"
+                className="h-[88px] w-[88px] shrink-0 rounded-full object-cover border border-border"
                 style={{ height: 88, width: 88 }}
               />
               <div className="min-w-0">
