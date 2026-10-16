@@ -111,16 +111,10 @@ const Footer = () => (
     </div>
 
     <div className="border-t border-primary-foreground/10">
-      <div className="container flex flex-col md:flex-row justify-between items-center gap-4 pt-6 pb-24">
+      <div className="container flex justify-center md:justify-start pt-6 pb-24 md:pb-12 md:pl-24">
         <p className="font-sans text-sm text-primary-foreground/50">
           © {new Date().getFullYear()} AFRCAR Advocates. All rights reserved.
         </p>
-        <Link
-          to="/contact"
-          className="font-sans text-sm text-primary-foreground/50 hover:text-gold transition-colors"
-        >
-          Contact
-        </Link>
       </div>
     </div>
   </footer>
