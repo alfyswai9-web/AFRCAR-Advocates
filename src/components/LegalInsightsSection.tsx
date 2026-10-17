@@ -176,13 +176,14 @@ const LegalInsightsSection = () => {
             {visible.map((item, i) => (
               <motion.div
                 key={item.title}
+                className="flex flex-col"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
               >
                 <Card
-                  className="group h-full cursor-pointer hover:shadow-lg transition-all border-border hover:border-accent/40"
+                  className="group flex-1 cursor-pointer hover:shadow-lg transition-all border-border hover:border-accent/40"
                   onClick={(e) => openItem(item, e.currentTarget as HTMLDivElement)}
                   role="button"
                   tabIndex={0}

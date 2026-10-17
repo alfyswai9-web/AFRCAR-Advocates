@@ -1,9 +1,7 @@
 # AFRCAR Advocates — Roadmap
 
-## In progress
-- [ ] Tanzania-focused homepage, Legal Insights and case study search wording, metadata, internal links and verification
-
 ## Done
+- [x] Tanzania-focused homepage, Legal Insights and case study search wording, metadata, internal links and verification
 - [x] Per-testimonial SEO metadata (title, description, Open Graph) + JSON-LD
 - [x] Per-sector SEO metadata (title, description, Open Graph) + BreadcrumbList JSON-LD
 - [x] Dedicated practice area pages at /practice-areas/:slug
