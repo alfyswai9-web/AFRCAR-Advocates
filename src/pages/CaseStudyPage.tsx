@@ -10,6 +10,7 @@ import NotFound from "./NotFound";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { usePracticeAreas } from "@/hooks/useSiteContent";
 import CaseEnquiryDialog from "@/components/CaseEnquiryDialog";
+import { caseStudySearchTopics } from "@/data/caseStudySeo";
 
 const SITE = "https://afrcar-advocates.lovable.app";
 
@@ -25,15 +26,22 @@ const CaseStudyPage = () => {
     .concat(caseStudies.filter((c) => c.areaSlug !== cs.areaSlug))
     .slice(0, 3);
   const url = `${SITE}/case-studies/${cs.slug}`;
+  const searchTopic = caseStudySearchTopics[cs.slug] ?? cs.title;
+  const searchTitle = `${searchTopic} in Tanzania | AFRCAR`;
+  const searchDescription = `${searchTopic} in Tanzania: an AFRCAR Advocates case study in ${cs.location}. Read the challenge, approach and outcomes.`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Article",
         headline: cs.title,
-        description: cs.summary,
+        description: searchDescription,
         datePublished: cs.date,
         url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        publisher: { "@id": `${SITE}/#organization` },
+        inLanguage: "en",
+        contentLocation: { "@type": "Place", name: cs.location },
         author: { "@type": "LegalService", name: "AFRCAR ADVOCATES", url: SITE },
         about: areaTitle,
       },
@@ -58,11 +66,13 @@ const CaseStudyPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>{`${cs.title.slice(0, 45)} | AFRCAR Case Study`}</title>
-        <meta name="description" content={cs.summary.slice(0, 155)} />
+        <title>{searchTitle}</title>
+        <meta name="description" content={searchDescription} />
         <link rel="canonical" href={url} />
-        <meta property="og:title" content={cs.title} />
-        <meta property="og:description" content={cs.summary} />
+        <meta property="og:title" content={searchTitle} />
+        <meta property="og:description" content={searchDescription} />
+        <meta name="twitter:title" content={searchTitle} />
+        <meta name="twitter:description" content={searchDescription} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={url} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -80,6 +90,7 @@ const CaseStudyPage = () => {
             <ChevronRight size={14} aria-hidden />
             <span className="text-gold">Case study</span>
           </nav>
+          <p className="mt-6 font-sans text-sm text-gold">{areaTitle} · Tanzania case study</p>
           <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             className="mt-6 max-w-4xl font-serif text-4xl md:text-5xl font-bold text-primary-foreground leading-tight">
             {cs.title}
