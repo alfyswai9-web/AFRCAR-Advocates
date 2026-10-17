@@ -17,10 +17,10 @@ const HeroSection = () => (
           AFRCAR<br />Advocates
         </h1>
         <p className="mt-6 font-sans text-lg md:text-xl text-cream/80 font-light">
-          We Provide Legal Solutions
+          Lawyers in Dar es Salaam, Tanzania
         </p>
         <p className="mt-4 font-sans text-cream/60 max-w-lg leading-relaxed">
-          Trusted legal counsel in Dar Es Salaam, Tanzania. Our dedicated team delivers results-driven advocacy across corporate, civil, and criminal law.
+          Legal advice and representation for individuals and businesses in Tanzania. Speak to our advocates about land and property disputes, corporate law, civil litigation or family law.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <a href="#contact" className="px-8 py-3 bg-gold text-accent-foreground font-sans font-semibold rounded hover:brightness-110 transition">
