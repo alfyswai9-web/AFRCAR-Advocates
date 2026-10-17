@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Scale, Landmark, Banknote, Briefcase, ShieldCheck, Gavel, Calendar, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -92,6 +93,26 @@ const insights: Insight[] = [
 
 const topics = ["All", "Regulatory", "Land & Real Estate", "Banking & Finance", "Employment & Immigration", "Dispute Resolution", "Corporate & Commercial"];
 
+const relatedReading: Record<string, { practice: string; label: string; caseSlug: string; caseLabel: string }> = {
+  "Regulatory": { practice: "tax-law", label: "Tax lawyers in Tanzania", caseSlug: "tra-tax-assessment-objection-and-settlement", caseLabel: "TRA tax assessment objection case study" },
+  "Land & Real Estate": { practice: "real-estate", label: "Land and property lawyers in Tanzania", caseSlug: "kigamboni-double-allocation-title-dispute", caseLabel: "Kigamboni land title dispute case study" },
+  "Banking & Finance": { practice: "banking-finance", label: "Banking and finance legal services in Tanzania", caseSlug: "mortgage-enforcement-commercial-property", caseLabel: "Commercial mortgage enforcement case study" },
+  "Employment & Immigration": { practice: "employment-immigration", label: "Employment and immigration lawyers in Tanzania", caseSlug: "class-b-work-permits-energy-contractor", caseLabel: "Work permit case study" },
+  "Dispute Resolution": { practice: "alternative-dispute-resolution", label: "Arbitration and mediation in Tanzania", caseSlug: "board-level-mediation-family-owned-business", caseLabel: "Shareholder mediation case study" },
+  "Corporate & Commercial": { practice: "corporate-commercial", label: "Corporate and commercial lawyers in Tanzania", caseSlug: "brela-beneficial-ownership-group-restructuring", caseLabel: "BRELA beneficial ownership case study" },
+};
+
+const RelatedReading = ({ topic }: { topic: string }) => {
+  const reading = relatedReading[topic];
+  if (!reading) return null;
+  return (
+    <nav aria-label={`Related ${topic} reading`} className="mt-4 flex flex-col gap-2 font-sans text-sm">
+      <Link to={`/practice-areas/${reading.practice}`} className="text-primary hover:text-accent underline underline-offset-4">{reading.label}</Link>
+      <Link to={`/case-studies/${reading.caseSlug}`} className="text-primary hover:text-accent underline underline-offset-4">{reading.caseLabel}</Link>
+    </nav>
+  );
+};
+
 const LegalInsightsSection = () => {
   const [filter, setFilter] = useState<string>("All");
   const [selected, setSelected] = useState<Insight | null>(null);
@@ -124,12 +145,12 @@ const LegalInsightsSection = () => {
           >
             <span className="font-sans text-sm uppercase tracking-[0.25em] text-accent">Tanzania Legal Insights</span>
             <h2 id="legal-insights-heading" className="font-serif text-3xl md:text-4xl font-bold text-primary mt-3">
-              The Best Legal Insight in Tanzania
+              Tanzania Legal Insights: Land, Business & Disputes
             </h2>
             <div className="w-16 h-0.5 bg-accent mx-auto mt-4" />
             <p className="font-sans text-base text-muted-foreground max-w-2xl mx-auto mt-5">
-              Practical, current commentary from our partners on the legislative, regulatory, and judicial developments
-              shaping business and disputes across mainland Tanzania and Zanzibar.
+              Explore legal commentary on land disputes in Dar es Salaam, Tanzania tax law, work permits,
+              banking regulation, commercial mediation and BRELA company compliance.
             </p>
           </motion.div>
 
@@ -212,6 +233,7 @@ const LegalInsightsSection = () => {
                     </div>
                   </CardContent>
                 </Card>
+                <RelatedReading topic={item.topic} />
               </motion.div>
             ))}
           </div>
@@ -274,6 +296,9 @@ const LegalInsightsSection = () => {
                   );
                 })}
               </div>
+              <RelatedReading topic={selected.topic} />
+              <p className="font-sans text-xs text-muted-foreground">General information, not legal advice. Requirements may change; contact our advocates for advice on your circumstances.</p>
+              <Link to="/contact" className="font-sans text-sm font-semibold text-primary hover:text-accent">Discuss your matter with our lawyers in Dar es Salaam →</Link>
             </>
           )}
         </DialogContent>
