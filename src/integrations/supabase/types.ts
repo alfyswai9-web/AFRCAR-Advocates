@@ -92,6 +92,112 @@ export type Database = {
         }
         Relationships: []
       }
+      client_matters: {
+        Row: {
+          client_email: string
+          client_name: string
+          created_at: string
+          enquiry_id: string | null
+          id: string
+          practice_area: string | null
+          reference: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          client_email: string
+          client_name: string
+          created_at?: string
+          enquiry_id?: string | null
+          id?: string
+          practice_area?: string | null
+          reference?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          client_email?: string
+          client_name?: string
+          created_at?: string
+          enquiry_id?: string | null
+          id?: string
+          practice_area?: string | null
+          reference?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      matter_documents: {
+        Row: {
+          created_at: string
+          file_name: string
+          file_path: string
+          id: string
+          matter_id: string
+          uploaded_by: string
+          uploaded_by_firm: boolean
+        }
+        Insert: {
+          created_at?: string
+          file_name: string
+          file_path: string
+          id?: string
+          matter_id: string
+          uploaded_by: string
+          uploaded_by_firm?: boolean
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          matter_id?: string
+          uploaded_by?: string
+          uploaded_by_firm?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "matter_documents_matter_id_fkey"
+            columns: ["matter_id"]
+            isOneToOne: false
+            referencedRelation: "client_matters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      matter_updates: {
+        Row: {
+          created_at: string
+          id: string
+          matter_id: string
+          message: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          matter_id: string
+          message: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          matter_id?: string
+          message?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "matter_updates_matter_id_fkey"
+            columns: ["matter_id"]
+            isOneToOne: false
+            referencedRelation: "client_matters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       practice_areas: {
         Row: {
           created_at: string
@@ -220,6 +326,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_access_matter: { Args: { _matter_id: string }; Returns: boolean }
       claim_admin: { Args: never; Returns: boolean }
       has_role: {
         Args: {
@@ -228,6 +335,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_matter_client: { Args: { _matter_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"
