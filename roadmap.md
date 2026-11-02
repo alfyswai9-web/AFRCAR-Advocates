@@ -11,5 +11,8 @@
 - [x] Client story submissions saved as "pending" for approval; only approved stories show publicly
 - [x] Dedicated contact page at /contact (office, phone, WhatsApp, email, map, partners, appointment form) linked from navbar and footer
 
+## In progress
+- [ ] Connect new enquiries to portal account setup, automatic matters and status timelines; verify client access
+
 ## Blocked / waiting
 - [ ] Appointment status emails (received / confirmed / cancelled) — needs a verified email domain the firm owns (e.g. Afrcaradvocates.com). Once verified, templates + send triggers get wired up.
