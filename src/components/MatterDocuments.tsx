@@ -20,7 +20,8 @@ const MatterDocuments = ({ matterId, docs, asFirm = false, onChange }: Props) =>
   const upload = async (file: File) => {
     if (file.size > MAX_UPLOAD_BYTES) return toast.error("Files must be 20 MB or smaller.");
     setBusy(true);
-    const { data: u } = await supabase.auth.getUser();
+    const { data: u, error: authError } = await supabase.auth.getUser();
+    if (authError || !u.user) { setBusy(false); return toast.error("Please sign in again before uploading."); }
     const path = documentPath(matterId, file.name);
     const up = await supabase.storage.from("matter-documents").upload(path, file);
     if (up.error) {
@@ -31,7 +32,7 @@ const MatterDocuments = ({ matterId, docs, asFirm = false, onChange }: Props) =>
       matter_id: matterId,
       file_path: path,
       file_name: file.name.slice(0, 255),
-      uploaded_by: u.user!.id,
+      uploaded_by: u.user.id,
       uploaded_by_firm: asFirm,
     });
     setBusy(false);
