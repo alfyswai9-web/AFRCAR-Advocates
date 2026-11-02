@@ -3,3 +3,5 @@
 - Keep homepage canonical and page metadata in Helmet, with sitewide static metadata in index.html; one canonical per rendered route avoids conflicting search signals.
 - Use caseStudySeo subject labels for case search titles without changing the underlying case facts or outcome claims.
 - Keep Legal Insights in the homepage with modal reading and related practice/case links; this preserves the site's single-page editorial experience.
+- Create enquiry-linked matters and status timeline entries with database triggers in the same transaction; never rely on a visitor or admin making a second write.
+- Portal access requires a confirmed authenticated email matching the enquiry email; account signup is separate from saving the enquiry so signup failures never lose or duplicate matters.
