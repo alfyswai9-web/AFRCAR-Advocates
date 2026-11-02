@@ -26,7 +26,6 @@ const AdminPortalTab = ({ reloadKey }: { reloadKey: number }) => {
   const setStatus = async (id: string, status: string) => {
     const { error } = await supabase.from("client_matters").update({ status }).eq("id", id);
     if (error) return toast.error(error.message);
-    await supabase.from("matter_updates").insert({ matter_id: id, message: `Status changed to: ${statusLabel(status)}` });
     toast.success("Status updated."); load();
   };
 
@@ -39,7 +38,7 @@ const AdminPortalTab = ({ reloadKey }: { reloadKey: number }) => {
   };
 
   if (matters.length === 0)
-    return <p className="font-sans text-sm text-muted-foreground">No portal matters yet. Open one from a case enquiry using “Open in client portal”.</p>;
+    return <p className="font-sans text-sm text-muted-foreground">No portal matters yet.</p>;
 
   return (
     <div className="space-y-4">

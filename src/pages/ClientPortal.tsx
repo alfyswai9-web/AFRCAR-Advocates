@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import type { Session } from "@supabase/supabase-js";
 import { toast } from "sonner";
-import { Loader2, LogOut } from "lucide-react";
+import { Loader2, LogOut, RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import Navbar from "@/components/Navbar";
@@ -19,8 +19,10 @@ const fmt = (d: string) => new Date(d).toLocaleString("en-GB", { timeZone: "Afri
 
 const AuthCard = () => {
   const [params] = useSearchParams();
+  const location = useLocation();
+  const enquiryEmail = typeof location.state?.enquiryEmail === "string" ? location.state.enquiryEmail : "";
   const [mode, setMode] = useState<"signin" | "signup">(params.get("new") ? "signup" : "signin");
-  const [email, setEmail] = useState(params.get("email") ?? "");
+  const [email, setEmail] = useState(enquiryEmail);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -56,9 +58,9 @@ const AuthCard = () => {
       <div className="space-y-1.5"><Label htmlFor="p-email">Email</Label><Input id="p-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
       <div className="space-y-1.5"><Label htmlFor="p-pass">Password</Label><Input id="p-pass" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
       <Button type="submit" className="w-full" disabled={busy}>{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{mode === "signup" ? "Create account" : "Sign in"}</Button>
-      <button type="button" className="w-full font-sans text-sm text-primary hover:text-gold" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
+      <Button variant="ghost" type="button" className="w-full font-sans text-sm" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
         {mode === "signup" ? "Already have an account? Sign in" : "New client? Create an account"}
-      </button>
+      </Button>
     </form>
   );
 };
@@ -82,30 +84,47 @@ const Portal = ({ session }: { session: Session }) => {
   const [matters, setMatters] = useState<Matter[] | null>(null);
   const [updates, setUpdates] = useState<Tables<"matter_updates">[]>([]);
   const [docs, setDocs] = useState<Tables<"matter_documents">[]>([]);
+  const [loadError, setLoadError] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
+    setRefreshing(true);
     const [m, u, d] = await Promise.all([
       supabase.from("client_matters").select("*").order("created_at", { ascending: false }),
       supabase.from("matter_updates").select("*").order("created_at", { ascending: false }),
       supabase.from("matter_documents").select("*").order("created_at", { ascending: false }),
     ]);
+    setRefreshing(false);
+    if (m.error || u.error || d.error) { setLoadError(true); return; }
+    setLoadError(false);
     setMatters(m.data ?? []);
     setUpdates(u.data ?? []);
     setDocs(d.data ?? []);
   }, []);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+    const timer = window.setInterval(load, 30000);
+    const refresh = () => { if (document.visibilityState === "visible") load(); };
+    document.addEventListener("visibilitychange", refresh);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", refresh); };
+  }, [load]);
 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-sans text-sm text-muted-foreground">Signed in as {session.user.email}</p>
-        <Button variant="ghost" size="sm" onClick={() => supabase.auth.signOut()}><LogOut className="mr-1 h-4 w-4" /> Sign out</Button>
+        <div className="flex gap-2">
+          <Button variant="outline" size="icon" aria-label="Refresh matters" title="Refresh matters" disabled={refreshing} onClick={load}><RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} /></Button>
+          <Button variant="ghost" size="sm" onClick={() => supabase.auth.signOut()}><LogOut className="mr-1 h-4 w-4" /> Sign out</Button>
+        </div>
       </div>
-      {matters === null && <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" />}
+      {loadError && <p role="alert" className="text-destructive">We couldn’t load your matters. Please refresh or sign in again.</p>}
+      {matters === null && !loadError && <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" />}
       {matters?.length === 0 && (
         <div className="rounded-lg border border-border bg-card p-8 text-center">
           <h2 className="font-serif text-2xl font-bold text-primary">No matters yet</h2>
-          <p className="mt-2 font-sans text-sm text-muted-foreground">Once our advocates open your matter, its status, updates and documents will appear here. This usually takes one working day after your enquiry.</p>
+          <p className="mt-2 font-sans text-sm text-muted-foreground">Matters appear after you submit an enquiry using this email address.</p>
+          <Button asChild variant="outline" className="mt-4"><Link to="/">Return to AFRCAR Advocates</Link></Button>
         </div>
       )}
       {matters?.map((m) => (
@@ -118,7 +137,7 @@ const Portal = ({ session }: { session: Session }) => {
           <Steps status={m.status} />
           <div className="grid gap-8 md:grid-cols-2">
             <section>
-              <h3 className="mb-3 font-serif text-lg font-semibold text-primary">Updates</h3>
+              <h3 className="mb-3 font-serif text-lg font-semibold text-primary">Timeline</h3>
               {updates.filter((u) => u.matter_id === m.id).length === 0 && <p className="font-sans text-sm text-muted-foreground">No updates yet.</p>}
               <ul className="space-y-4 border-l border-gold/40 pl-4">
                 {updates.filter((u) => u.matter_id === m.id).map((u) => (

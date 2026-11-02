@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { useAdmin } from "@/hooks/useAdmin";
+import AdminPortalTab from "@/components/AdminPortalTab";
 import { practiceAreas as staticAreas } from "@/data/practiceAreas";
 import { testimonials as staticTestimonials, categories } from "@/data/testimonials";
 import { Button } from "@/components/ui/button";
@@ -89,6 +90,7 @@ const Admin = () => {
   const [editArea, setEditArea] = useState<Partial<AreaRow> | null>(null);
   const [editTestimonial, setEditTestimonial] = useState<TestimonialRow | null>(null);
   const [importing, setImporting] = useState(false);
+  const [portalReloadKey, setPortalReloadKey] = useState(0);
 
   useEffect(() => {
     if (!loading && !session) navigate("/admin/login", { replace: true });
@@ -106,6 +108,7 @@ const Admin = () => {
     if (t.data) setTestimonials(t.data as TestimonialRow[]);
     if (p.data) setAreas(p.data as unknown as AreaRow[]);
     if (e.data) setEnquiries(e.data);
+    setPortalReloadKey((key) => key + 1);
     setFetching(false);
   }, []);
 
@@ -286,7 +289,7 @@ const Admin = () => {
 
       <main className="container py-8">
         <Tabs defaultValue="appointments">
-          <TabsList>
+          <TabsList className="h-auto flex flex-wrap justify-start">
             <TabsTrigger value="appointments">
               Appointments ({appointments.length})
             </TabsTrigger>
@@ -295,7 +298,10 @@ const Admin = () => {
             </TabsTrigger>
             <TabsTrigger value="areas">Practice areas ({areas.length})</TabsTrigger>
             <TabsTrigger value="enquiries">Case enquiries ({enquiries.length})</TabsTrigger>
+            <TabsTrigger value="portal">Client matters</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="portal" className="mt-6"><AdminPortalTab reloadKey={portalReloadKey} /></TabsContent>
 
           <TabsContent value="enquiries" className="mt-6 space-y-4">
             {enquiries.length === 0 && (

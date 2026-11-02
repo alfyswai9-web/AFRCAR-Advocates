@@ -10,6 +10,8 @@
 - [x] Admin login (/admin/login) + dashboard (/admin): appointments, testimonial moderation, practice area editing
 - [x] Client story submissions saved as "pending" for approval; only approved stories show publicly
 - [x] Dedicated contact page at /contact (office, phone, WhatsApp, email, map, partners, appointment form) linked from navbar and footer
+- [x] Connect new enquiries to portal account setup, automatic matters and status timelines; verified enquiry saving, portal navigation and automatic timeline writes
 
 ## Blocked / waiting
+- [ ] Verify signed-in client portal end-to-end — needs a client account with confirmed email; no accounts currently exist
 - [ ] Appointment status emails (received / confirmed / cancelled) — needs a verified email domain the firm owns (e.g. Afrcaradvocates.com). Once verified, templates + send triggers get wired up.
