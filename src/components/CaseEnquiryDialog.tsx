@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Loader2, CheckCircle2 } from "lucide-react";
@@ -64,16 +65,18 @@ const CaseEnquiryDialog = ({ caseSlug, caseTitle }: Props) => {
   return (
     <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setDone(false); }}>
       <DialogTrigger asChild>
-        <button className="block w-full text-center rounded-md bg-gold px-6 py-3 font-sans font-semibold text-primary hover:opacity-90">
+        <Button className="block h-auto w-full text-center bg-gold px-6 py-3 font-sans font-semibold text-primary hover:opacity-90">
           Discuss a similar matter
-        </button>
+        </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         {done ? (
           <div className="py-6 text-center space-y-3">
             <CheckCircle2 className="mx-auto h-10 w-10 text-gold" aria-hidden />
             <DialogTitle className="font-serif text-2xl text-primary">Thank you</DialogTitle>
-            <DialogDescription>Your enquiry has been received. One of our advocates will contact you shortly.</DialogDescription>
+            <DialogDescription>Your enquiry and portal matter have been saved with status “Enquiry received”. One of our advocates will contact you shortly.</DialogDescription>
+            <Button asChild className="w-full"><Link to="/portal?new=1" state={{ enquiryEmail: form.email.trim() }} onClick={() => setOpen(false)}>Set up your client portal</Link></Button>
+            <Button asChild variant="outline" className="w-full"><Link to="/portal" state={{ enquiryEmail: form.email.trim() }} onClick={() => setOpen(false)}>Already registered? Sign in</Link></Button>
             <Button onClick={() => setOpen(false)}>Close</Button>
           </div>
         ) : (

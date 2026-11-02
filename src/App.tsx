@@ -13,6 +13,7 @@ import CaseStudyPage from "./pages/CaseStudyPage.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
+import ClientPortal from "./pages/ClientPortal.tsx";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/practice-areas/:slug" element={<PracticeAreaPage />} />
           <Route path="/case-studies/:slug" element={<CaseStudyPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/portal" element={<ClientPortal />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<Admin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
