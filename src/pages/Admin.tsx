@@ -91,6 +91,7 @@ const Admin = () => {
   const [editTestimonial, setEditTestimonial] = useState<TestimonialRow | null>(null);
   const [importing, setImporting] = useState(false);
   const [portalReloadKey, setPortalReloadKey] = useState(0);
+  const [matterByEnquiry, setMatterByEnquiry] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (!loading && !session) navigate("/admin/login", { replace: true });
@@ -104,6 +105,8 @@ const Admin = () => {
       supabase.from("practice_areas").select("*").order("sort_order", { ascending: true }),
       supabase.from("case_enquiries").select("*").order("created_at", { ascending: false }),
     ]);
+    const m = await supabase.from("client_matters").select("id, enquiry_id");
+    if (m.data) setMatterByEnquiry(Object.fromEntries(m.data.filter((r) => r.enquiry_id).map((r) => [r.enquiry_id as string, r.id])));
     if (a.data) setAppointments(a.data as Appointment[]);
     if (t.data) setTestimonials(t.data as TestimonialRow[]);
     if (p.data) setAreas(p.data as unknown as AreaRow[]);
@@ -320,6 +323,11 @@ const Admin = () => {
                 <p className="font-sans text-sm text-muted-foreground whitespace-pre-wrap">{q.message}</p>
                 <div className="flex gap-2 pt-2">
                   <Button variant="outline" size="sm" asChild><a href={`mailto:${q.email}`}>Email client</a></Button>
+                  {matterByEnquiry[q.id] ? (
+                    <Button size="sm" asChild><Link to={`/portal?matter=${matterByEnquiry[q.id]}`}>Open portal page</Link></Button>
+                  ) : (
+                    <Button size="sm" disabled title="No portal matter linked to this enquiry">No portal matter</Button>
+                  )}
                   <Button variant="ghost" size="sm" className="text-destructive" onClick={() => removeRow("case_enquiries", q.id)}>
                     <Trash2 className="h-4 w-4 mr-1" aria-hidden="true" /> Delete
                   </Button>
