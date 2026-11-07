@@ -86,6 +86,8 @@ const Portal = ({ session }: { session: Session }) => {
   const [docs, setDocs] = useState<Tables<"matter_documents">[]>([]);
   const [loadError, setLoadError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [params] = useSearchParams();
+  const focusId = params.get("matter");
 
   const load = useCallback(async () => {
     setRefreshing(true);
@@ -127,7 +129,13 @@ const Portal = ({ session }: { session: Session }) => {
           <Button asChild variant="outline" className="mt-4"><Link to="/">Return to AFRCAR Advocates</Link></Button>
         </div>
       )}
-      {matters?.map((m) => (
+      {focusId && matters && (
+        <p className="font-sans text-sm">
+          {matters.some((m) => m.id === focusId) ? "Showing one matter." : "This matter isn’t available to your account."}{" "}
+          <Link className="underline text-gold" to="/portal">Show all matters</Link>
+        </p>
+      )}
+      {matters?.filter((m) => !focusId || m.id === focusId).map((m) => (
         <article key={m.id} className="space-y-6 rounded-lg border border-border bg-card p-6 md:p-8">
           <header>
             <p className="font-sans text-xs uppercase tracking-[0.15em] text-gold">{m.reference}{m.practice_area ? ` · ${m.practice_area}` : ""}</p>

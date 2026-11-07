@@ -20,6 +20,7 @@ const Navbar = () => {
     { label: "Our Team", href: "#team" },
     { label: "Resources", href: "#resources" },
     { label: "Contact", href: "/contact", route: true },
+    { label: "Client Portal", href: "/portal", route: true },
   ];
 
   return (
