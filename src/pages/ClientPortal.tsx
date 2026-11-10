@@ -9,6 +9,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MatterDocuments from "@/components/MatterDocuments";
+import AdminPortalTab from "@/components/AdminPortalTab";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -167,6 +168,34 @@ const Portal = ({ session }: { session: Session }) => {
   );
 };
 
+const AdminPortal = ({ session }: { session: Session }) => {
+  const [params] = useSearchParams();
+  const focusId = params.get("matter");
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-sans text-xs uppercase tracking-[0.15em] text-gold">Firm admin</p>
+          <h2 className="font-serif text-2xl font-bold text-primary">Manage client matters</h2>
+          <p className="font-sans text-sm text-muted-foreground">Change a matter's status or post an update — clients see it on their timeline. Signed in as {session.user.email}</p>
+        </div>
+        <Button variant="ghost" size="sm" onClick={() => supabase.auth.signOut()}><LogOut className="mr-1 h-4 w-4" /> Sign out</Button>
+      </div>
+      {focusId && <p className="font-sans text-sm">Showing one matter. <Link className="underline text-gold" to="/portal">Show all matters</Link></p>}
+      <AdminPortalTab focusId={focusId} />
+    </div>
+  );
+};
+
+const SignedIn = ({ session }: { session: Session }) => {
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  useEffect(() => {
+    supabase.rpc("has_role", { _user_id: session.user.id, _role: "admin" }).then(({ data }) => setIsAdmin(data === true));
+  }, [session.user.id]);
+  if (isAdmin === null) return <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" />;
+  return isAdmin ? <AdminPortal session={session} /> : <Portal session={session} />;
+};
+
 const ClientPortal = () => {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   useEffect(() => {
@@ -190,7 +219,7 @@ const ClientPortal = () => {
         </div>
       </header>
       <main className="container py-12">
-        {session === undefined ? <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" /> : session ? <Portal session={session} /> : <AuthCard />}
+        {session === undefined ? <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" /> : session ? <SignedIn session={session} /> : <AuthCard />}
       </main>
       <Footer />
     </div>
