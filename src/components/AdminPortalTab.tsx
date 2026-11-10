@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { matterStatuses, statusLabel } from "@/data/matterStatus";
 
-const AdminPortalTab = ({ reloadKey }: { reloadKey: number }) => {
+const AdminPortalTab = ({ reloadKey = 0, focusId }: { reloadKey?: number; focusId?: string | null }) => {
   const [matters, setMatters] = useState<Tables<"client_matters">[]>([]);
   const [updates, setUpdates] = useState<Tables<"matter_updates">[]>([]);
   const [docs, setDocs] = useState<Tables<"matter_documents">[]>([]);
@@ -42,7 +42,7 @@ const AdminPortalTab = ({ reloadKey }: { reloadKey: number }) => {
 
   return (
     <div className="space-y-4">
-      {matters.map((m) => (
+      {matters.filter((m) => !focusId || m.id === focusId).map((m) => (
         <article key={m.id} className="space-y-4 rounded-lg border border-border bg-card p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
