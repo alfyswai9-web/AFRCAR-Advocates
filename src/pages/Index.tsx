@@ -40,6 +40,7 @@ const Index = () => (
     <TeamSection />
     <TeamRolesSection />
     <ResourcesSection />
+    <ResourcesSection articlesOnly />
       <LegalInsightsSection />
     <TestimonialsSection />
     <NewsDealsSection />

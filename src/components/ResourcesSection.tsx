@@ -125,7 +125,7 @@ const resources = [
   },
 ];
 
-const ResourcesSection = () => {
+const ResourcesSection = ({ articlesOnly = false }: { articlesOnly?: boolean }) => {
   const [selected, setSelected] = useState<ResourceItem | null>(null);
   const triggerRef = useRef<HTMLDivElement | null>(null);
 
@@ -146,7 +146,7 @@ const ResourcesSection = () => {
 
   return (
     <>
-      <section id="resources" className="py-20 bg-secondary">
+      <section id={articlesOnly ? "articles" : "resources"} className={`py-20 scroll-mt-28 ${articlesOnly ? "bg-background" : "bg-secondary"}`} aria-label={articlesOnly ? "Tanzania legal articles" : "Resource Center"}>
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -156,12 +156,12 @@ const ResourcesSection = () => {
             className="text-center mb-14"
           >
             <span className="font-sans text-sm uppercase tracking-[0.25em] text-accent">Knowledge &amp; Insights</span>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mt-3">Resource Center</h2>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mt-3">{articlesOnly ? "Tanzania Legal Articles" : "Resource Center"}</h2>
             <div className="w-16 h-0.5 bg-accent mx-auto mt-4" />
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {resources.map((section, si) => (
+          <div className={articlesOnly ? "space-y-6" : "grid md:grid-cols-2 gap-8"}>
+            {resources.filter((section) => articlesOnly ? section.category === "Articles" : section.category !== "Articles").map((section, si) => (
               <motion.div
                 key={section.category}
                 initial={{ opacity: 0, y: 30 }}
@@ -169,14 +169,14 @@ const ResourcesSection = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: si * 0.15 }}
               >
-                <div className="flex items-center gap-3 mb-6">
+                {!articlesOnly && <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 rounded bg-accent/15 flex items-center justify-center">
                     <section.icon size={20} className="text-accent" />
                   </div>
                   <h3 className="font-serif text-xl font-bold text-primary">{section.category}</h3>
-                </div>
+                </div>}
 
-                <div className="space-y-4">
+                <div className={articlesOnly ? "grid gap-6 md:grid-cols-3" : "space-y-4"}>
                   {section.items.map((item) => (
                     <Card
                       key={item.title}
@@ -279,6 +279,7 @@ const ResourcesSection = () => {
                   );
                 })}
               </div>
+              <p className="font-sans text-xs text-muted-foreground">General information, not legal advice. Contact our advocates for advice on your circumstances.</p>
             </>
           )}
         </DialogContent>

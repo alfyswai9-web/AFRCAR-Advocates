@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import afrcarLogo from "@/assets/afrcar-logo.png";
+import { Button } from "@/components/ui/button";
 
 const navLinkClass =
   "font-sans text-sm font-medium text-foreground hover:text-gold transition-colors";
@@ -19,6 +20,7 @@ const Navbar = () => {
     { label: "Practice Areas", href: "#services" },
     { label: "Our Team", href: "#team" },
     { label: "Resources", href: "#resources" },
+    { label: "Articles", href: "#articles" },
     { label: "Contact", href: "/contact", route: true },
     { label: "Client Portal", href: "/portal", route: true },
   ];
@@ -51,7 +53,7 @@ const Navbar = () => {
             </div>
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden xl:flex items-center gap-5">
             {links.map((l) =>
               l.route ? (
                 <Link key={l.href} to={l.href} className={navLinkClass}>
@@ -78,13 +80,13 @@ const Navbar = () => {
             )}
           </div>
 
-          <button onClick={() => setOpen(!open)} className="md:hidden text-foreground">
+          <Button variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="xl:hidden text-foreground">
             {open ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </Button>
         </div>
 
         {open && (
-          <div className="md:hidden border-t border-border bg-background pb-4">
+          <div className="xl:hidden border-t border-border bg-background pb-4">
             {links.map((l) =>
               l.route ? (
                 <Link

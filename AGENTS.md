@@ -5,3 +5,4 @@
 - Keep Legal Insights in the homepage with modal reading and related practice/case links; this preserves the site's single-page editorial experience.
 - Create enquiry-linked matters and status timeline entries with database triggers in the same transaction; never rely on a visitor or admin making a second write.
 - Portal access requires a confirmed authenticated email matching the enquiry email; account signup is separate from saving the enquiry so signup failures never lose or duplicate matters.
+- Render resource articles through the shared resource reader in a separate homepage section; this avoids duplicate article content and keeps modal reading consistent.

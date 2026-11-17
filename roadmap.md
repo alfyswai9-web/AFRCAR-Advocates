@@ -1,6 +1,7 @@
 # AFRCAR Advocates — Roadmap
 
 ## Done
+- [ ] Set up a dedicated homepage articles section and test signed-in portal status changes and timeline updates
 - [x] Prepared Contact page, appointment form and Tanzania search updates for requested publication
 - [x] Tanzania-focused homepage, Legal Insights and case study search wording, metadata, internal links and verification
 - [x] Per-testimonial SEO metadata (title, description, Open Graph) + JSON-LD
