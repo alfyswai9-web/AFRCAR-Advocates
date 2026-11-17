@@ -12,6 +12,7 @@ import villageLandImg from "@/assets/resources/village-land.jpg";
 import arbitrationLitImg from "@/assets/resources/arbitration-vs-litigation.jpg";
 import corporateGovImg from "@/assets/resources/corporate-governance.jpg";
 import dataProtectionImg from "@/assets/resources/data-protection.jpg";
+import artificialIntelligenceImg from "@/assets/resources/artificial-intelligence.jpg";
 
 interface ResourceItem {
   title: string;
@@ -94,6 +95,49 @@ const resources = [
     category: "Articles",
     icon: FileText,
     items: [
+      {
+        title: "Artificial Intelligence in Tanzania: Opportunities and Legal Risks",
+        image: artificialIntelligenceImg,
+        imageAlt: "Laptop displaying an artificial intelligence illustration beside legal documents and scales of justice",
+        date: "November 17, 2026",
+        category: "Articles",
+        excerpt: "How Tanzanian businesses can use AI responsibly while managing personal data, contracts, intellectual property and human oversight.",
+        content: `Artificial intelligence (AI) is changing how businesses research information, communicate with customers and make decisions. For organisations in Dar es Salaam and across Tanzania, these tools offer practical opportunities—but their use also raises questions about privacy, ownership, accountability and fairness. Adopting AI responsibly means considering both its capabilities and its limitations.
+
+**What Is Artificial Intelligence?**
+
+AI refers to computer systems that perform tasks such as recognising patterns, analysing information and generating text or images. Generative AI produces new content in response to instructions. Its answers can sound convincing even when they contain errors, invented facts or misleading references. An AI-generated answer is not a substitute for verified evidence or professional legal advice.
+
+**Opportunities for Tanzanian Businesses**
+
+AI can assist with routine correspondence, translation, document organisation and customer enquiries. It can also help teams identify issues for further investigation. However, outputs should be checked for accuracy, context and language quality, including where English and Kiswahili are used. Decisions affecting a person's employment, finances or legal rights warrant particular care and meaningful human review.
+
+**Personal Data and Confidentiality**
+
+Tanzania's Personal Data Protection Act, 2022 is an important starting point when an AI service handles personal information. Before uploading customer records, employee details or identification documents, assess which legal requirements apply, why the processing is necessary, and whether the provider offers appropriate safeguards. Check whether information is retained, used to train models, shared with other providers or transferred outside Tanzania. Applicable territorial rules and sector requirements should be reviewed for the specific activity.
+
+Avoid entering confidential legal correspondence, sensitive personal information or trade secrets into public AI tools without an appropriate assessment and authorisation. Removing a name alone may not make a document anonymous if other details still identify the person.
+
+**Contracts and Responsibility**
+
+Review an AI supplier's terms before adoption. Important questions include ownership and permitted use of inputs and outputs, confidentiality, security, service reliability, data deletion, dispute resolution and liability limits. Agree who reviews AI-generated work and who responds if the service makes an error. Using an outside tool does not remove the need to consider your organisation's own contractual and professional duties.
+
+**Intellectual Property and Generated Content**
+
+AI-generated marketing, software and documents may raise copyright, licensing and third-party rights issues. Do not assume that every output is original, free to use or exclusively owned by your business. Review supplier terms, check the source and licence of material used as input, and seek advice where ownership or commercial use is important. The legal position can depend on the content, human contribution and applicable law.
+
+**Employment, Fairness and Human Oversight**
+
+When introducing AI into recruitment, performance assessment or workplace monitoring, consider privacy, fairness and applicable employment obligations. Test for biased or inaccurate results and ensure a responsible person can review disputed decisions. Staff should understand which tools are approved and when they must escalate a matter rather than rely on an automated answer.
+
+**A Practical Starting Checklist**
+
+Identify the intended task and the information the tool will receive. Review the supplier's terms and data practices. Limit access to approved users and minimise personal data. Assign a human reviewer for significant outputs. Record important decisions, train staff, and establish a process for correcting errors or reporting incidents. Reassess the arrangement when the tool, its terms or its use changes.
+
+**When to Seek Legal Advice**
+
+Obtain advice before deploying AI in sensitive or regulated activities, sharing client or employee data with a new provider, or relying on generated content in significant contracts or disputes. AFRCAR Advocates can help assess the legal issues relevant to your circumstances in Tanzania. This article is a general overview, not a statement that any particular AI system or business practice complies with the law.`,
+      },
       {
         title: "Dispute Resolution: Arbitration vs Litigation",
         image: arbitrationLitImg,
