@@ -1,5 +1,9 @@
 # AFRCAR Advocates — Roadmap
 
+## In progress
+- [ ] Build dedicated About Us, Services, Team and FAQs pages with navbar/footer links
+- [ ] Add Tanzania-focused page metadata and sitemap entries; verify desktop/mobile navigation
+
 ## Done
 - [x] Verify signed-in admin-to-client status, timeline and document flow using temporary accounts; client updates automatically within 30 seconds and document download works
 - [x] Set up a dedicated homepage articles section; verified desktop/mobile navigation and full article reading

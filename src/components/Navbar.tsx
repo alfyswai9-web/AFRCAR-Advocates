@@ -16,9 +16,10 @@ const Navbar = () => {
 
   const links: { label: string; href: string; route?: boolean }[] = [
     { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Practice Areas", href: "#services" },
-    { label: "Our Team", href: "#team" },
+    { label: "About Us", href: "/about", route: true },
+    { label: "Services", href: "/services", route: true },
+    { label: "Team", href: "/team", route: true },
+    { label: "FAQs", href: "/faqs", route: true },
     { label: "Resources", href: "#resources" },
     { label: "Articles", href: "#articles" },
     { label: "Contact", href: "/contact", route: true },
@@ -53,7 +54,7 @@ const Navbar = () => {
             </div>
           </a>
 
-          <div className="hidden xl:flex items-center gap-5">
+          <div className="hidden 2xl:flex items-center gap-4">
             {links.map((l) =>
               l.route ? (
                 <Link key={l.href} to={l.href} className={navLinkClass}>
@@ -80,13 +81,13 @@ const Navbar = () => {
             )}
           </div>
 
-          <Button variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="xl:hidden text-foreground">
+          <Button variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="2xl:hidden text-foreground">
             {open ? <X size={24} /> : <Menu size={24} />}
           </Button>
         </div>
 
         {open && (
-          <div className="xl:hidden border-t border-border bg-background pb-4">
+          <div className="2xl:hidden max-h-[70vh] overflow-y-auto border-t border-border bg-background pb-4">
             {links.map((l) =>
               l.route ? (
                 <Link

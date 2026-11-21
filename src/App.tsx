@@ -14,6 +14,7 @@ import Admin from "./pages/Admin.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
 import ClientPortal from "./pages/ClientPortal.tsx";
+import FirmPage from "./pages/FirmPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,10 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/about" element={<FirmPage page="about" />} />
+          <Route path="/services" element={<FirmPage page="services" />} />
+          <Route path="/team" element={<FirmPage page="team" />} />
+          <Route path="/faqs" element={<FirmPage page="faqs" />} />
           <Route path="/sectors/:slug" element={<SectorPage />} />
           <Route path="/team/:slug" element={<LawyerPage />} />
           <Route path="/testimonials/:slug" element={<TestimonialPage />} />

@@ -7,8 +7,10 @@ const WHATSAPP_HREF = `https://wa.me/255625807831?text=${encodeURIComponent(
 )}`;
 
 const quickLinks = [
-  { label: "Practice Areas", href: "/#services" },
-  { label: "Our Team", href: "/#team" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Team", href: "/team" },
+  { label: "FAQs", href: "/faqs" },
   { label: "Resources", href: "/#resources" },
   { label: "Request an Appointment", href: "/#appointment" },
 ];
@@ -98,12 +100,12 @@ const Footer = () => (
           </li>
           {quickLinks.map((l) => (
             <li key={l.label}>
-              <a
-                href={l.href}
+              <Link
+                to={l.href}
                 className="font-sans text-sm text-primary-foreground/70 hover:text-gold transition-colors"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
