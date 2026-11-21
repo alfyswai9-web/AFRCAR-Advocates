@@ -1,6 +1,7 @@
 # AFRCAR Advocates — Roadmap
 
 ## Done
+- [x] Verify signed-in admin-to-client status, timeline and document flow using temporary accounts; client updates automatically within 30 seconds and document download works
 - [x] Set up a dedicated homepage articles section; verified desktop/mobile navigation and full article reading
 - [x] Run portal rule tests and verify deployed matter/status timeline triggers and portal sign-in screen
 - [x] Prepared Contact page, appointment form and Tanzania search updates for requested publication
@@ -15,5 +16,4 @@
 - [x] Connect new enquiries to portal account setup, automatic matters and status timelines; verified enquiry saving, portal navigation and automatic timeline writes
 
 ## Blocked / waiting
-- [ ] Verify signed-in admin-to-client status and timeline flow — temporary confirmed test account creation in the shared live backend was declined; needs approved test access or a signed-in account
 - [ ] Appointment status emails (received / confirmed / cancelled) — needs a verified email domain the firm owns (e.g. Afrcaradvocates.com). Once verified, templates + send triggers get wired up.
