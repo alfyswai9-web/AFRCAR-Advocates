@@ -18,7 +18,7 @@ const quickLinks = [
 const contactLines = [
   {
     icon: MapPin,
-    text: "Dar es Salaam, Tanzania",
+    text: "Mavuno House, 4th Floor, Posta Mpya (near Askari Monument), Dar es Salaam, Tanzania",
     href: undefined as string | undefined,
     external: false,
   },

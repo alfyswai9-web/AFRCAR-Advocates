@@ -52,6 +52,8 @@ const jsonLd = {
         url: SITE,
         address: {
           "@type": "PostalAddress",
+          streetAddress: "Mavuno House, 4th Floor, Posta Mpya",
+          "@type": "PostalAddress",
           addressLocality: "Dar es Salaam",
           addressRegion: "Dar es Salaam",
           addressCountry: "TZ",
@@ -80,7 +82,7 @@ const methods = [
   {
     icon: MapPin,
     label: "Office",
-    value: "Dar es Salaam, Tanzania",
+    value: "Mavuno House, 4th Floor, Posta Mpya (near Askari Monument), Dar es Salaam, Tanzania",
     note: "Meetings by appointment. We also attend your premises or meet remotely by video call.",
     href: "#office",
     hrefLabel: "See on map",
