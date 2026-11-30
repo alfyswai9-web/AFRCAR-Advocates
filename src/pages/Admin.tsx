@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { useAdmin } from "@/hooks/useAdmin";
 import AdminPortalTab from "@/components/AdminPortalTab";
+import AdminArticlesTab from "@/components/AdminArticlesTab";
 import { practiceAreas as staticAreas } from "@/data/practiceAreas";
 import { testimonials as staticTestimonials, categories } from "@/data/testimonials";
 import { Button } from "@/components/ui/button";
@@ -302,8 +303,10 @@ const Admin = () => {
             <TabsTrigger value="areas">Practice areas ({areas.length})</TabsTrigger>
             <TabsTrigger value="enquiries">Case enquiries ({enquiries.length})</TabsTrigger>
             <TabsTrigger value="portal">Client matters</TabsTrigger>
+            <TabsTrigger value="articles">Articles</TabsTrigger>
           </TabsList>
 
+          <TabsContent value="articles" className="mt-6"><AdminArticlesTab /></TabsContent>
           <TabsContent value="portal" className="mt-6"><AdminPortalTab reloadKey={portalReloadKey} /></TabsContent>
 
           <TabsContent value="enquiries" className="mt-6 space-y-4">

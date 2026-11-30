@@ -5,6 +5,7 @@
 - [ ] Add Tanzania-focused page metadata and sitemap entries; verify desktop/mobile navigation
 
 ## Done
+- [x] Admin article editor (draft/publish/edit/delete) feeding the homepage articles section
 - [x] Verify signed-in admin-to-client status, timeline and document flow using temporary accounts; client updates automatically within 30 seconds and document download works
 - [x] Set up a dedicated homepage articles section; verified desktop/mobile navigation and full article reading
 - [x] Run portal rule tests and verify deployed matter/status timeline triggers and portal sign-in screen
@@ -20,4 +21,5 @@
 - [x] Connect new enquiries to portal account setup, automatic matters and status timelines; verified enquiry saving, portal navigation and automatic timeline writes
 
 ## Blocked / waiting
+- [ ] Google Business listing — needs exact office street address, postcode and whether clients can visit
 - [ ] Appointment status emails (received / confirmed / cancelled) — needs a verified email domain the firm owns (e.g. Afrcaradvocates.com). Once verified, templates + send triggers get wired up.

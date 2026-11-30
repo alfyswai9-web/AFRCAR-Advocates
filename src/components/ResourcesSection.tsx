@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
 import { Newspaper, BookOpen, FileText, ArrowRight, X, Calendar } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -173,6 +174,17 @@ const ResourcesSection = ({ articlesOnly = false }: { articlesOnly?: boolean }) 
   const [selected, setSelected] = useState<ResourceItem | null>(null);
   const triggerRef = useRef<HTMLDivElement | null>(null);
 
+  const [dbArticles, setDbArticles] = useState<ResourceItem[]>([]);
+  useEffect(() => {
+    if (!articlesOnly) return;
+    supabase.from("blog_posts").select("title,excerpt,content,image_url,image_alt,published_at,category").eq("status", "published").order("published_at", { ascending: false })
+      .then(({ data }) => setDbArticles((data ?? []).map((p) => ({
+        title: p.title, excerpt: p.excerpt, content: p.content, category: "Articles",
+        image: p.image_url || artificialIntelligenceImg, imageAlt: p.image_alt || p.title,
+        date: new Date(p.published_at ?? Date.now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Dar_es_Salaam" }),
+      }))));
+  }, [articlesOnly]);
+
   const openItem = (item: ResourceItem, el: HTMLDivElement | null) => {
     triggerRef.current = el;
     setSelected(item);
@@ -221,7 +233,7 @@ const ResourcesSection = ({ articlesOnly = false }: { articlesOnly?: boolean }) 
                 </div>}
 
                 <div className={articlesOnly ? "grid gap-6 md:grid-cols-3" : "space-y-4"}>
-                  {section.items.map((item) => (
+                  {(section.category === "Articles" ? [...dbArticles, ...section.items] : section.items).map((item) => (
                     <Card
                       key={item.title}
                       className="group cursor-pointer hover:shadow-md transition-shadow border-border"
