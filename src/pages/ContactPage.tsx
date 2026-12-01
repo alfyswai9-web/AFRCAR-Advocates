@@ -53,7 +53,6 @@ const jsonLd = {
         address: {
           "@type": "PostalAddress",
           streetAddress: "Mavuno House, 4th Floor, Posta Mpya",
-          "@type": "PostalAddress",
           addressLocality: "Dar es Salaam",
           addressRegion: "Dar es Salaam",
           addressCountry: "TZ",
@@ -246,7 +245,7 @@ const ContactPage = () => (
                   Address
                 </dt>
                 <dd className="mt-1 font-sans text-sm text-foreground">
-                  Dar es Salaam, Tanzania
+                  Mavuno House, 4th Floor, Posta Mpya (near Askari Monument), Dar es Salaam, Tanzania
                 </dd>
                 <dd className="mt-1 font-sans text-xs text-muted-foreground">
                   We represent clients before courts, tribunals and regulators
