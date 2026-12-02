@@ -3,7 +3,7 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import type { Session } from "@supabase/supabase-js";
 import { toast } from "sonner";
-import { Loader2, LogOut, RefreshCw } from "lucide-react";
+import { Loader2, LogOut, RefreshCw, BriefcaseBusiness, FileText, Clock, Bell } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import Navbar from "@/components/Navbar";
@@ -14,6 +14,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { statusLabel, statusStep } from "@/data/matterStatus";
+import MatterWorkspace from "@/components/MatterWorkspace";
+import PortalAccountSettings, { PortalPasswordReset, sendPortalReset } from "@/components/PortalAccountSettings";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { portalOverview, portalDate } from "@/data/portalOverview";
 
 type Matter = Tables<"client_matters">;
 const fmt = (d: string) => new Date(d).toLocaleString("en-GB", { timeZone: "Africa/Dar_es_Salaam", dateStyle: "medium", timeStyle: "short" });
@@ -27,6 +31,14 @@ const AuthCard = () => {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+  const resetPassword = async () => {
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return toast.error("Enter your email address first.");
+    setBusy(true);
+    const { error } = await sendPortalReset(email.trim()); setBusy(false);
+    if (error) return toast.error("Could not send a reset link. Please try again later.");
+    setResetSent(true);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,6 +71,8 @@ const AuthCard = () => {
       <div className="space-y-1.5"><Label htmlFor="p-email">Email</Label><Input id="p-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
       <div className="space-y-1.5"><Label htmlFor="p-pass">Password</Label><Input id="p-pass" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
       <Button type="submit" className="w-full" disabled={busy}>{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{mode === "signup" ? "Create account" : "Sign in"}</Button>
+      {mode === "signin" && <Button variant="link" type="button" disabled={busy} onClick={resetPassword}>Forgot password?</Button>}
+      {resetSent && <p role="status" className="font-sans text-sm text-muted-foreground">If an account exists for this email, you will receive a password reset link.</p>}
       <Button variant="ghost" type="button" className="w-full font-sans text-sm" onClick={() => setMode(mode === "signup" ? "signin" : "signup")}>
         {mode === "signup" ? "Already have an account? Sign in" : "New client? Create an account"}
       </Button>
@@ -87,22 +101,26 @@ const Portal = ({ session }: { session: Session }) => {
   const [docs, setDocs] = useState<Tables<"matter_documents">[]>([]);
   const [loadError, setLoadError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [search, setSearch] = useState("");
+  const [events, setEvents] = useState<Tables<"matter_events">[]>([]);
   const [params] = useSearchParams();
   const focusId = params.get("matter");
 
   const load = useCallback(async () => {
     setRefreshing(true);
-    const [m, u, d] = await Promise.all([
+    const [m, u, d, e] = await Promise.all([
       supabase.from("client_matters").select("*").order("created_at", { ascending: false }),
       supabase.from("matter_updates").select("*").order("created_at", { ascending: false }),
       supabase.from("matter_documents").select("*").order("created_at", { ascending: false }),
+      supabase.from("matter_events").select("*").gte("starts_at", new Date().toISOString()).order("starts_at"),
     ]);
     setRefreshing(false);
-    if (m.error || u.error || d.error) { setLoadError(true); return; }
+    if (m.error || u.error || d.error || e.error) { setLoadError(true); return; }
     setLoadError(false);
     setMatters(m.data ?? []);
     setUpdates(u.data ?? []);
     setDocs(d.data ?? []);
+    setEvents(e.data ?? []);
   }, []);
   useEffect(() => {
     load();
@@ -111,6 +129,14 @@ const Portal = ({ session }: { session: Session }) => {
     document.addEventListener("visibilitychange", refresh);
     return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", refresh); };
   }, [load]);
+
+  const overview = portalOverview(matters ?? [], docs, updates);
+  const summary = [
+    { label: "Active matters", value: overview.active, icon: BriefcaseBusiness },
+    { label: "Waiting for your input", value: overview.awaiting, icon: Clock },
+    { label: "Documents", value: overview.documents, icon: FileText },
+    { label: "Timeline updates", value: overview.updates, icon: Bell },
+  ];
 
   return (
     <div className="space-y-8">
@@ -123,6 +149,16 @@ const Portal = ({ session }: { session: Session }) => {
       </div>
       {loadError && <p role="alert" className="text-destructive">We couldn’t load your matters. Please refresh or sign in again.</p>}
       {matters === null && !loadError && <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" />}
+      {matters && <>
+        <section aria-label="Case overview" className="grid grid-cols-2 gap-4 border-y border-border py-6 md:grid-cols-4">
+          {summary.map(({ label, value, icon: Icon }) => <div key={label} className="min-w-0"><Icon className="mb-2 h-5 w-5 text-gold" /><p className="font-serif text-3xl font-bold text-primary">{value}</p><p className="font-sans text-sm text-muted-foreground">{label}</p></div>)}
+        </section>
+        <div className="grid gap-8 md:grid-cols-2">
+          <section><h2 className="mb-3 font-serif text-xl font-semibold text-primary">Recent activity</h2><ul className="space-y-3">{updates.slice(0, 3).map((u) => <li key={u.id} className="border-l-2 border-gold pl-3"><Link className="font-sans text-sm font-semibold text-primary underline" to={`/portal?matter=${u.matter_id}`}>{matters.find((m) => m.id === u.matter_id)?.title ?? "View matter"}</Link><p className="line-clamp-2 break-words font-sans text-sm">{u.message}</p><p className="font-sans text-xs text-muted-foreground">{fmt(u.created_at)} EAT</p></li>)}</ul>{updates.length === 0 && <p className="font-sans text-sm text-muted-foreground">No recent activity.</p>}</section>
+          <section><h2 className="mb-3 font-serif text-xl font-semibold text-primary">Upcoming dates</h2><ul className="space-y-3">{events.slice(0, 3).map((e) => <li key={e.id} className="border-l-2 border-border pl-3"><Link className="break-words font-sans text-sm font-semibold text-primary underline" to={`/portal?matter=${e.matter_id}`}>{e.title}</Link><p className="font-sans text-sm text-muted-foreground">{portalDate(e.starts_at)} EAT</p></li>)}</ul>{events.length === 0 && <p className="font-sans text-sm text-muted-foreground">No upcoming appointments or deadlines.</p>}</section>
+        </div>
+        <div className="max-w-lg space-y-2"><Label htmlFor="matter-search">Find a matter</Label><Input id="matter-search" type="search" placeholder="Title, reference or practice area" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
+      </>}
       {matters?.length === 0 && (
         <div className="rounded-lg border border-border bg-card p-8 text-center">
           <h2 className="font-serif text-2xl font-bold text-primary">No matters yet</h2>
@@ -136,11 +172,12 @@ const Portal = ({ session }: { session: Session }) => {
           <Link className="underline text-gold" to="/portal">Show all matters</Link>
         </p>
       )}
-      {matters?.filter((m) => !focusId || m.id === focusId).map((m) => (
+      {matters && matters.length > 0 && !matters.some((m) => (!focusId || m.id === focusId) && `${m.title} ${m.reference} ${m.practice_area ?? ""}`.toLowerCase().includes(search.toLowerCase())) && <p role="status" className="font-sans text-sm text-muted-foreground">No matching matters.</p>}
+      {matters?.filter((m) => (!focusId || m.id === focusId) && `${m.title} ${m.reference ?? ""} ${m.practice_area ?? ""}`.toLowerCase().includes(search.toLowerCase())).map((m) => (
         <article key={m.id} className="space-y-6 rounded-lg border border-border bg-card p-6 md:p-8">
           <header>
             <p className="font-sans text-xs uppercase tracking-[0.15em] text-gold">{m.reference}{m.practice_area ? ` · ${m.practice_area}` : ""}</p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-primary">{m.title}</h2>
+            <h2 className="mt-1 break-words font-serif text-2xl font-bold text-primary">{m.title}</h2>
             <p className="mt-1 font-sans text-sm text-foreground">Current status: <strong>{statusLabel(m.status)}</strong></p>
           </header>
           <Steps status={m.status} />
@@ -162,6 +199,7 @@ const Portal = ({ session }: { session: Session }) => {
               <MatterDocuments matterId={m.id} docs={docs.filter((d) => d.matter_id === m.id)} onChange={load} />
             </section>
           </div>
+          <MatterWorkspace matterId={m.id} />
         </article>
       ))}
     </div>
@@ -193,13 +231,19 @@ const SignedIn = ({ session }: { session: Session }) => {
     supabase.rpc("has_role", { _user_id: session.user.id, _role: "admin" }).then(({ data }) => setIsAdmin(data === true));
   }, [session.user.id]);
   if (isAdmin === null) return <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" />;
-  return isAdmin ? <AdminPortal session={session} /> : <Portal session={session} />;
+  return <Tabs defaultValue="matters" className="space-y-6">
+    <TabsList><TabsTrigger value="matters">{isAdmin ? "Manage matters" : "My matters"}</TabsTrigger><TabsTrigger value="account">Account settings</TabsTrigger></TabsList>
+    <TabsContent value="matters">{isAdmin ? <AdminPortal session={session} /> : <Portal session={session} />}</TabsContent>
+    <TabsContent value="account"><PortalAccountSettings session={session} /></TabsContent>
+  </Tabs>;
 };
 
 const ClientPortal = () => {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [params, setParams] = useSearchParams();
+  const [recovering, setRecovering] = useState(params.get("reset") === "1");
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => { setSession(s); if (event === "PASSWORD_RECOVERY") setRecovering(true); });
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     return () => sub.subscription.unsubscribe();
   }, []);
@@ -219,7 +263,7 @@ const ClientPortal = () => {
         </div>
       </header>
       <main className="container py-12">
-        {session === undefined ? <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" /> : session ? <SignedIn session={session} /> : <AuthCard />}
+        {session === undefined ? <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" /> : session ? recovering ? <PortalPasswordReset onDone={() => { setRecovering(false); const next = new URLSearchParams(params); next.delete("reset"); setParams(next, { replace: true }); }} /> : <SignedIn session={session} /> : <AuthCard />}
       </main>
       <Footer />
     </div>

@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import MatterDocuments from "@/components/MatterDocuments";
+import MatterWorkspace from "@/components/MatterWorkspace";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { matterStatuses, statusLabel } from "@/data/matterStatus";
@@ -71,6 +72,7 @@ const AdminPortalTab = ({ reloadKey = 0, focusId }: { reloadKey?: number; focusI
             </div>
             <MatterDocuments matterId={m.id} docs={docs.filter((d) => d.matter_id === m.id)} asFirm onChange={load} />
           </div>
+          <MatterWorkspace matterId={m.id} asFirm />
         </article>
       ))}
     </div>

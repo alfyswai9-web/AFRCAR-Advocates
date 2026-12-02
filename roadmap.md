@@ -1,6 +1,8 @@
 # AFRCAR Advocates — Roadmap
 
 ## In progress
+- [ ] Expand client portal: private matter messages, appointments/deadlines, case overview and account settings
+- [ ] Verify client/admin exchanges, calendar management, account settings and private access
 - [ ] Build dedicated About Us, Services, Team and FAQs pages with navbar/footer links
 - [ ] Add Tanzania-focused page metadata and sitemap entries; verify desktop/mobile navigation
 

@@ -27,6 +27,7 @@ export type Database = {
           sector: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -67,6 +68,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content?: string
@@ -108,6 +110,7 @@ export type Database = {
           phone: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           case_slug: string
           case_title: string
@@ -147,6 +150,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_email: string
           client_name: string
@@ -183,6 +187,7 @@ export type Database = {
           uploaded_by: string
           uploaded_by_firm: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_name: string
@@ -211,6 +216,81 @@ export type Database = {
           },
         ]
       }
+      matter_events: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          location: string
+          matter_id: string
+          notes: string
+          starts_at: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind?: string
+          location?: string
+          matter_id: string
+          notes?: string
+          starts_at: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          location?: string
+          matter_id?: string
+          notes?: string
+          starts_at?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "matter_events_matter_id_fkey"
+            columns: ["matter_id"]
+            isOneToOne: false
+            referencedRelation: "client_matters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      matter_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          matter_id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          matter_id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          matter_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "matter_messages_matter_id_fkey"
+            columns: ["matter_id"]
+            isOneToOne: false
+            referencedRelation: "client_matters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       matter_updates: {
         Row: {
           created_at: string
@@ -218,6 +298,7 @@ export type Database = {
           matter_id: string
           message: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -245,7 +326,7 @@ export type Database = {
           created_at: string
           experience: string[]
           id: string
-          key_services: Json
+          key_services: NonNullable<Json>
           overview: string
           slug: string
           sort_order: number
@@ -253,11 +334,12 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           experience?: string[]
           id?: string
-          key_services?: Json
+          key_services?: NonNullable<Json>
           overview?: string
           slug: string
           sort_order?: number
@@ -269,13 +351,32 @@ export type Database = {
           created_at?: string
           experience?: string[]
           id?: string
-          key_services?: Json
+          key_services?: NonNullable<Json>
           overview?: string
           slug?: string
           sort_order?: number
           tagline?: string
           title?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          full_name: string
+          id: string
+          phone: string
+        }
+        ComputedFields: never
+        Insert: {
+          full_name?: string
+          id: string
+          phone?: string
+        }
+        Update: {
+          full_name?: string
+          id?: string
+          phone?: string
         }
         Relationships: []
       }
@@ -300,6 +401,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_about?: string
           author_industry?: string
@@ -349,6 +451,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -369,7 +472,7 @@ export type Database = {
     }
     Functions: {
       can_access_matter: { Args: { _matter_id: string }; Returns: boolean }
-      claim_admin: { Args: never; Returns: boolean }
+      claim_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
