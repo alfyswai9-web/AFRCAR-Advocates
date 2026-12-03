@@ -265,6 +265,7 @@ export type Database = {
           id: string
           matter_id: string
           sender_id: string
+          sender_is_firm: boolean
         }
         ComputedFields: never
         Insert: {
@@ -273,6 +274,7 @@ export type Database = {
           id?: string
           matter_id: string
           sender_id: string
+          sender_is_firm?: boolean
         }
         Update: {
           body?: string
@@ -280,6 +282,7 @@ export type Database = {
           id?: string
           matter_id?: string
           sender_id?: string
+          sender_is_firm?: boolean
         }
         Relationships: [
           {

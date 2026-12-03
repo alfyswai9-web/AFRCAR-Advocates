@@ -1,12 +1,12 @@
 # AFRCAR Advocates — Roadmap
 
 ## In progress
-- [ ] Expand client portal: private matter messages, appointments/deadlines, case overview and account settings
-- [ ] Verify client/admin exchanges, calendar management, account settings and private access
 - [ ] Build dedicated About Us, Services, Team and FAQs pages with navbar/footer links
 - [ ] Add Tanzania-focused page metadata and sitemap entries; verify desktop/mobile navigation
 
 ## Done
+- [x] Expanded client portal with private messages, admin-managed appointments/court dates/deadlines, case overview/search and private name/phone settings with password recovery
+- [x] Verified signed-in client/admin messages, calendar create/edit/delete propagation within 30 seconds, persisted contact details, protected writes and mobile layout
 - [x] Admin article editor (draft/publish/edit/delete) feeding the homepage articles section
 - [x] Verify signed-in admin-to-client status, timeline and document flow using temporary accounts; client updates automatically within 30 seconds and document download works
 - [x] Set up a dedicated homepage articles section; verified desktop/mobile navigation and full article reading
@@ -23,5 +23,6 @@
 - [x] Connect new enquiries to portal account setup, automatic matters and status timelines; verified enquiry saving, portal navigation and automatic timeline writes
 
 ## Blocked / waiting
+- [ ] Verify portal password-reset email delivery — temporary test addresses cannot receive mail; password-change form was verified
 - [ ] Google Business listing — needs exact office street address, postcode and whether clients can visit
 - [ ] Appointment status emails (received / confirmed / cancelled) — needs a verified email domain the firm owns (e.g. Afrcaradvocates.com). Once verified, templates + send triggers get wired up.

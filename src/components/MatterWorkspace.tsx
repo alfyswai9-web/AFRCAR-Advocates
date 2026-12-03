@@ -82,7 +82,7 @@ const MatterWorkspace = ({ matterId, asFirm = false }: { matterId: string; asFir
       {!loading && !error && messages.length === 0 && <p className="font-sans text-sm text-muted-foreground">No messages yet.</p>}
       <ol aria-label="Matter messages" className="max-h-80 space-y-4 overflow-y-auto pr-2" aria-live="polite">
         {messages.map((message) => <li key={message.id} className={`border-l-2 pl-4 ${message.sender_id === userId ? "border-gold" : "border-border"}`}>
-          <p className="font-sans text-xs text-muted-foreground"><strong className="text-primary">{message.sender_id === userId ? "You" : asFirm ? "Client / advocate" : "AFRCAR Advocates"}</strong> · {portalDate(message.created_at)} EAT</p>
+          <p className="font-sans text-xs text-muted-foreground"><strong className="text-primary">{message.sender_id === userId ? "You" : message.sender_is_firm ? "AFRCAR Advocates" : "Client"}</strong> · {portalDate(message.created_at)} EAT</p>
           <p className="mt-1 whitespace-pre-wrap break-words font-sans text-sm text-foreground">{message.body}</p>
         </li>)}
       </ol>
