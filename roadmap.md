@@ -1,10 +1,12 @@
 # AFRCAR Advocates — Roadmap
 
 ## In progress
-- [ ] Build dedicated About Us, Services, Team and FAQs pages with navbar/footer links
-- [ ] Add Tanzania-focused page metadata and sitemap entries; verify desktop/mobile navigation
+- [ ] Publish the site so About, Services, Team, FAQs and the business law article are live
 
 ## Done
+- [x] Built dedicated About Us, Services, Team and FAQs pages with navbar/footer links
+- [x] Added Tanzania-focused page metadata and sitemap entries; verified desktop/mobile navigation
+- [x] Fixed duplicate search descriptions: each route now carries exactly one description, og:title, og:description, og:url and canonical
 - [x] Expanded client portal with private messages, admin-managed appointments/court dates/deadlines, case overview/search and private name/phone settings with password recovery
 - [x] Verified signed-in client/admin messages, calendar create/edit/delete propagation within 30 seconds, persisted contact details, protected writes and mobile layout
 - [x] Admin article editor (draft/publish/edit/delete) feeding the homepage articles section

@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Mail, Phone, Briefcase, GraduationCap, Scale, Globe, ArrowLeft, Calendar, Download } from "lucide-react";
 import { team } from "@/data/team";
@@ -7,6 +8,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
+
+const SITE = "https://afrcar-advocates.lovable.app";
 
 const LawyerPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -29,8 +32,37 @@ const LawyerPage = () => {
     );
   }
 
+  const url = `${SITE}/team/${member.slug}`;
+  const title = `${member.name} | ${member.role} at AFRCAR Advocates, Dar es Salaam`;
+  const description = `${member.name}, ${member.role} at AFRCAR Advocates in Dar es Salaam, Tanzania. Practice areas: ${member.specialties.join(", ")}.`;
+
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={url} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        <meta property="og:type" content="profile" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org", "@graph": [
+            { "@type": "Person", "@id": `${url}#person`, name: member.name, jobTitle: member.role, url,
+              email: member.email, telephone: member.phone, knowsAbout: member.specialties,
+              knowsLanguage: member.languages, worksFor: { "@id": `${SITE}/#organization` },
+              alumniOf: member.education.map((e) => ({ "@type": "EducationalOrganization", name: e.institution })) },
+            { "@type": "BreadcrumbList", itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+              { "@type": "ListItem", position: 2, name: "Team", item: `${SITE}/team` },
+              { "@type": "ListItem", position: 3, name: member.name, item: url },
+            ] },
+          ],
+        })}</script>
+      </Helmet>
       <Navbar />
 
       {/* Hero Banner */}

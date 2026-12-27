@@ -1,6 +1,6 @@
 # Project conventions
 
-- Keep homepage canonical and page metadata in Helmet, with sitewide static metadata in index.html; one canonical per rendered route avoids conflicting search signals.
+- Keep per-route text metadata (title, description, canonical, og/twitter text) in Helmet only; index.html holds just sitewide non-conflicting metadata (og:image, twitter:card, organization JSON-LD). One canonical and one description per rendered route avoids conflicting search signals.
 - Use caseStudySeo subject labels for case search titles without changing the underlying case facts or outcome claims.
 - Keep Legal Insights in the homepage with modal reading and related practice/case links; this preserves the site's single-page editorial experience.
 - Create enquiry-linked matters and status timeline entries with database triggers in the same transaction; never rely on a visitor or admin making a second write.
